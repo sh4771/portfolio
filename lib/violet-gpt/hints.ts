@@ -4,8 +4,6 @@ export const HOME_HINT = "Want to get to know Violet? I can help 👋"
 export const PAGE_HINTS: Record<string, string> = {
   "/work/vendelux":
     "Vendelux is where Violet's work first shipped to real customers. Her segment filters were queried nearly 2,000 times in week one.",
-  "/work/vendelux-locked":
-    "Vendelux is where Violet's work first shipped to real customers. Her segment filters were queried nearly 2,000 times in week one.",
   "/work/passiton":
     "PASSIT ON is Violet's capstone, featured on Columbia GSAPP's thesis archive. She surveyed 50 Gen Z users before designing a single screen.",
   "/work/games4peace":

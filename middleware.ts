@@ -1,38 +1,30 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { SITE_COOKIE, accessCodes, accessToken } from "@/lib/site-access"
 
-const PROTECTED_PREFIX = "/work/vendelux"
-const COOKIE_NAME = "vendelux_access"
+/** Paths anyone can load: the lock screen, its sign-in route, and what link previews need. */
+const OPEN = [/^\/locked(\/|$)/, /^\/api\/site-auth$/, /^\/(opengraph|twitter)-image/, /^\/(favicon|icon|apple-icon)/, /^\/robots\.txt$/]
 
-export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
+export async function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+  if (OPEN.some((re) => re.test(pathname))) return NextResponse.next()
 
-  // Allow the lock screen and its API route through untouched.
-  if (
-    pathname.startsWith("/work/vendelux-locked") ||
-    pathname.startsWith("/api/vendelux-auth")
-  ) {
-    return NextResponse.next()
-  }
+  // No password configured: leave the site open rather than locking everyone out.
+  if (accessCodes().size === 0) return NextResponse.next()
 
-  if (!pathname.startsWith(PROTECTED_PREFIX)) {
-    return NextResponse.next()
-  }
+  if (request.cookies.get(SITE_COOKIE)?.value === (await accessToken())) return NextResponse.next()
 
-  const hasAccess = request.cookies.get(COOKIE_NAME)?.value === "granted"
-  if (hasAccess) {
-    return NextResponse.next()
-  }
+  if (pathname.startsWith("/api/")) return NextResponse.json({ ok: false, reason: "locked" }, { status: 401 })
 
-  // Keep the query (e.g. ?project=campaign-admin) so visitors land on the tab they clicked.
-  const from = pathname + request.nextUrl.search
+  // Show the lock screen in place; after unlocking, the visitor lands on the page they asked for.
   const url = request.nextUrl.clone()
-  url.pathname = "/work/vendelux-locked"
+  url.pathname = "/locked"
   url.search = ""
-  url.searchParams.set("from", from)
+  url.searchParams.set("from", pathname + search)
   return NextResponse.rewrite(url)
 }
 
 export const config = {
-  matcher: ["/work/vendelux", "/work/vendelux/:path*"],
+  // Everything except Next's own build files.
+  matcher: ["/((?!_next/static|_next/image).*)"],
 }
