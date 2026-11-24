@@ -1,10 +1,10 @@
-/** Shared by the middleware (edge) and the auth route (node): one password unlocks the whole site. */
+/** Shared by the middleware (edge) and the auth route (node): one password unlocks the Vendelux case studies. */
 
 export const SITE_COOKIE = "site_access"
 
 // VENDELUX_PASSWORD is the shared password (logged as "General").
 // VENDELUX_CODES adds one code per person or company, so the visit log shows who
-// opened the site: "Palantir:palantir-26, Google Maps:gmaps-26"
+// opened the Vendelux work: "Palantir:palantir-26, Google Maps:gmaps-26"
 export function accessCodes() {
   const codes = new Map<string, string>()
   const shared = process.env.VENDELUX_PASSWORD?.trim()

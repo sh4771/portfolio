@@ -4,6 +4,8 @@ import type React from "react"
 import { Suspense, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Lock } from "lucide-react"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
 function LockedForm() {
   const [password, setPassword] = useState("")
@@ -12,7 +14,7 @@ function LockedForm() {
   const router = useRouter()
   const from = useSearchParams().get("from")
   // Only send visitors back to a page on this site.
-  const destination = from && from.startsWith("/") && !from.startsWith("//") && !from.startsWith("/locked") ? from : "/"
+  const destination = from && from.startsWith("/") && !from.startsWith("//") && !from.startsWith("/locked") ? from : "/work/vendelux"
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -34,18 +36,15 @@ function LockedForm() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center px-6 py-16">
-      {/* Mini Violet and the hint bubble wait until the visitor is in. */}
-      <style>{"[data-violet-gpt]{display:none!important}"}</style>
-      <div className="flex w-full max-w-sm flex-col items-center gap-6 text-center">
+    <main className="pt-40 pb-24">
+      <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-6 px-6 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border/60 text-foreground/60">
           <Lock className="h-5 w-5" aria-hidden />
         </div>
 
         <div className="space-y-2">
-          <p className="cs-eyebrow">Violet Hyun · Product Designer</p>
-          <h1 className="text-xl font-medium text-foreground">This portfolio is private</h1>
-          <p className="text-sm text-muted-foreground">Some of my work covers unreleased product details, so the site is password-protected. Reach out if you&rsquo;d like access.</p>
+          <h1 className="text-xl font-medium text-foreground">This case study is private</h1>
+          <p className="text-sm text-muted-foreground">My Vendelux work covers unreleased product details, so this section is password-protected. Reach out if you&rsquo;d like access.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
@@ -79,8 +78,12 @@ function LockedForm() {
 
 export default function LockedPage() {
   return (
-    <Suspense fallback={null}>
-      <LockedForm />
-    </Suspense>
+    <>
+      <Navigation />
+      <Suspense fallback={null}>
+        <LockedForm />
+      </Suspense>
+      <Footer />
+    </>
   )
 }
