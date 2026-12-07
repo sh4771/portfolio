@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Order of the work grid below Vendelux when nothing is picked. */
-export const DEFAULT_ORDER = ["reconcile", "along-xr", "mini-violet", "adhd-planner", "greener-routes", "along", "passiton", "games4peace", "schedulink"]
+export const DEFAULT_ORDER = ["reconcile", "mini-violet", "adhd-planner", "along", "along-xr", "greener-routes", "passiton", "games4peace", "schedulink"]
 
 /** Fields a visitor can pick. Picking one shows only that field's work, each with a short reason. */
 /** Vendelux projects (pinned above the picker) that also belong to a field. */

@@ -347,24 +347,11 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
 
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
 
-/** Along and Along XR are sister projects: one group, laid out like Vendelux, in the full list. */
-const ALONG_SISTERS = ["along", "along-xr"]
-const ALONG_GROUP: CaseStudy = {
-  ...bySlug("along-xr")!,
-  name: "Along: making an everyday walk worth slowing down for",
-  readMins: 9,
-  group: {
-    label: "Along",
-    meta: "Designathon team project, then a solo continuation · 2026",
-    href: "/work/along-xr",
-    items: [
-      { slug: "along", href: "/work/along", readMins: 3, title: "Along · Team", challenge: "A walking app with sidequests on the route you already take", image: "/images/along/hero.webp" },
-      { slug: "along-xr", href: "/work/along-xr", readMins: 6, title: "Along XR · Solo", challenge: "The same walk, beyond the screen, as AR glasses", image: "/images/along-xr/checkin.webp" },
-    ],
-  },
+/** Along and Along XR are sister projects: side by side in the list, each pointing to the other. */
+const SISTERS: Record<string, { href: string; label: string }> = {
+  along: { href: "/work/along-xr", label: "Sister project: Along XR" },
+  "along-xr": { href: "/work/along", label: "Sister project: Along" },
 }
-/** In the full list, the Along group sits after this many cards. */
-const ALONG_AT = 3
 const ALL_SLUGS = [...new Set([...DEFAULT_ORDER, ...FIELDS.flatMap((f) => f.top.map((t) => t.slug))])]
 
 /** A work card that can carry a rank and a short reason when a field is picked. */
@@ -377,6 +364,11 @@ function RankedCard({ project, rank, why }: { project: CaseStudy; rank?: number;
         </span>
       ) : null}
       <CaseStudyCard project={project} />
+      {SISTERS[project.slug] ? (
+        <Link href={SISTERS[project.slug].href} className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-[#f7dc6f] px-2.5 py-1 text-[11px] font-semibold text-[#1c1a16] transition-opacity hover:opacity-80">
+          <span aria-hidden>↔</span> {SISTERS[project.slug].label}
+        </Link>
+      ) : null}
       {why ? <p className="mt-1 text-sm font-medium text-[#4a0e4e] dark:text-[#d9a6dd]">{why}</p> : null}
     </div>
   )
@@ -405,9 +397,9 @@ export function CaseStudyGrid() {
   const top = FIELDS[field].top
   const rest = DEFAULT_ORDER.filter((slug) => !top.some((t) => t.slug === slug))
   // A picked field shows only its own work; "all my work" shows the full list.
-  const ordered = field === 0 ? rest.filter((slug) => !ALONG_SISTERS.includes(slug)).map((slug) => ({ slug, rank: 0, why: "" })) : top.map((t) => ({ slug: t.slug, rank: 0, why: t.why }))
-  // Grid order: 0 Vendelux, 1 picker, 2 "Also at Vendelux", then cards, with the Along group after the first few.
-  const orderOf = (pos: number) => (field === 0 && pos >= ALONG_AT ? pos + 4 : pos + 3)
+  const ordered = field === 0 ? rest.map((slug) => ({ slug, rank: 0, why: "" })) : top.map((t) => ({ slug: t.slug, rank: 0, why: t.why }))
+  // Grid order: 0 Vendelux, 1 picker, 2 "Also at Vendelux", then cards.
+  const orderOf = (pos: number) => pos + 3
 
   return (
     <section id="work" className="pb-24 pt-6">
@@ -418,9 +410,6 @@ export function CaseStudyGrid() {
           </div>
           <div style={{ order: 1 }} className="-mb-4 sm:col-span-2 lg:col-span-3">
             <WorkPicker value={field} onChange={pick} />
-          </div>
-          <div data-flip="along-group" hidden={field !== 0} style={{ order: ALONG_AT + 3 }} className="sm:col-span-2 lg:col-span-3">
-            <GroupedCaseStudy project={ALONG_GROUP} />
           </div>
           {/* Every card stays mounted in one fixed DOM order; only CSS order changes, so covers never reload. */}
           {ALL_SLUGS.map((slug) => {

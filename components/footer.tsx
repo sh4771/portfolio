@@ -17,7 +17,7 @@ export function Footer() {
             <p className="m-0 rounded-[22px] rounded-bl-md border border-border/60 bg-card px-5 py-4 text-[clamp(1.5rem,3.4vw,2.25rem)] leading-tight font-semibold tracking-tight text-balance">
               Bring me your messy ideas.
             </p>
-            <p className="m-0 max-w-[40ch] text-lg text-foreground/60">I like making complicated things feel simple. Especially with good people.</p>
+            <p className="m-0 max-w-[40ch] text-lg text-foreground/60">I like making complicated things feel simple. Especially with good people <span aria-label="heart">💜</span></p>
             <div className="flex flex-wrap gap-2 pt-1">
               <a href="mailto:violethyun@nyu.edu" className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-85">
                 Say hi <ArrowUpRight className="h-4 w-4" aria-hidden />
