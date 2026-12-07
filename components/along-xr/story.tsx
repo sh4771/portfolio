@@ -108,7 +108,12 @@ export function AlongXRStory() {
             Read the original team case study <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>
-        <Frame src={IMG("activate-3-lolo")} alt="Along XR: a Venice canal seen through the glasses, with Lolo floating at the edge of view" priority />
+        <figure className="m-0 space-y-2">
+          <div className="overflow-hidden rounded-2xl border border-border/50 bg-neutral-900">
+            <video src="/videos/along-xr-lolo.mp4" poster={IMG("lolo-hello")} autoPlay muted loop playsInline preload="metadata" className="block aspect-[8/5] w-full object-cover" aria-label="Along switches on, the street comes into focus, Lolo wakes and says good morning, then a mood is picked" />
+          </div>
+          <figcaption className="cs-caption">Recorded in the browser prototype: Along switches on, Lolo wakes up, then I pick today&rsquo;s mood.</figcaption>
+        </figure>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border/60 pt-5 text-sm sm:grid-cols-4">
           {[
             ["Role", "Solo, independent"],
