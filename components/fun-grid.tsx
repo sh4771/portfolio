@@ -36,7 +36,7 @@ const SNIFFR: PanelProject = {
 }
 
 // Moved here from the main grid.
-const MOVED = ["clinical-trials", "cast"]
+const MOVED = ["clinical-trials", "cast", "ebud"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => !!p)
 

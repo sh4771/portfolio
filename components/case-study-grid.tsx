@@ -218,6 +218,19 @@ const projects: CaseStudy[] = [
     aiTools: ["ChatGPT", "Perplexity", "Gemini"],
   },
   {
+    slug: "ebud",
+    name: "E-Bud: Ear protection that keeps the street audible",
+    cover: COVERS["ebud"],
+    readMins: 3,
+    showOnHomepage: false, // shown in For Fun
+    title: "E-Bud: Protecting My Ears Without Losing the Street",
+    description: "An ear cuff with an inflatable mylar air pocket that protects hearing without going in the ear canal, so warnings on the street still get through.",
+    tags: ["Wearable", "Physical prototype"],
+    category: "Wearable Design",
+    softSkills: ["Research", "Physical prototyping", "3D printing"],
+    image: "/images/ebud/worn.webp",
+  },
+  {
     slug: "clinical-trials",
     name: "Altrovia: Trustworthy AI signals for clinical trials",
     cover: COVERS["clinical-trials"],

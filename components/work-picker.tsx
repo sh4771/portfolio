@@ -48,6 +48,7 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
     top: [
       { slug: "adhd-planner", why: "Planner built around ADHD research" },
       { slug: "cast", why: "Designed with people with spinal cord injuries" },
+      { slug: "ebud", why: "Hearing protection that keeps warnings audible" },
       { slug: "clinical-trials", why: "Clinical decision tools" },
     ],
   },
@@ -71,6 +72,7 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
     top: [
       { slug: "cast", why: "Wearable vest and controls" },
       { slug: "passiton", why: "NFC garment passports" },
+      { slug: "ebud", why: "Inflatable ear cuff, pumps and a 3D print" },
     ],
   },
 ]

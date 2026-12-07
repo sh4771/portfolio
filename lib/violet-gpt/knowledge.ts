@@ -152,6 +152,16 @@ export const PROJECTS: Project[] = [
     priority: 9,
   },
   {
+    id: "ebud",
+    title: "E-Bud",
+    summary: "An ear cuff that protects hearing without blocking street warnings",
+    evidence:
+      "Solo wearable prototype: research on hearing awareness and headphone-related pedestrian injuries, then a mylar air pocket on an ear cuff, an inflation test with air pumps, and a 3D-printed build. A Blender redesign is next.",
+    skills: ["research", "ownership"],
+    href: "/work/ebud",
+    priority: 6,
+  },
+  {
     id: "adhd-planner",
     title: "ADHD Planner",
     summary: "An ADHD day planner where capturing a task costs one sentence",
