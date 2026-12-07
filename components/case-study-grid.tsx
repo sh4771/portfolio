@@ -41,7 +41,10 @@ export interface CaseStudy {
     label: string
     meta: string
     locked?: boolean
-    items: { slug: string; title: string; challenge: string; image?: string; soon?: boolean; readMins?: number }[]
+    /** Where the big cover links; defaults to the project's own page. */
+    href?: string
+    /** Sub-projects open as tabs of the parent page unless an item has its own href. */
+    items: { slug: string; title: string; challenge: string; image?: string; soon?: boolean; readMins?: number; href?: string }[]
   }
 }
 
@@ -259,7 +262,7 @@ export function CaseStudyCard({ project, inGroup = false }: { project: CaseStudy
 
 /* A Vendelux sub-project tile, opening its own panel. */
 function GroupTile({ parent, item, index }: { parent: CaseStudy; item: NonNullable<CaseStudy["group"]>["items"][number]; index: number }) {
-  const href = `/work/${parent.slug}?project=${item.slug}`
+  const href = item.href ?? `/work/${parent.slug}?project=${item.slug}`
   return (
     <>
       <Link
@@ -314,7 +317,7 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
       </div>
       {/* The cover spans two grid columns and the tiles fill the third, so both share one height and the grid's edges. */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <Link href={`/work/${project.slug}`} className="group block lg:col-span-2">
+        <Link href={g.href ?? `/work/${project.slug}`} className="group block lg:col-span-2">
           <ProjectCover spec={project.cover!} alt={`${project.name ?? project.title} cover`} large className="h-full" />
         </Link>
         <ol className="flex flex-col gap-3">
@@ -324,7 +327,7 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
             </li>
           ))}
         </ol>
-        <Link href={`/work/${project.slug}`} className="group -mt-3 block lg:col-span-2">
+        <Link href={g.href ?? `/work/${project.slug}`} className="group -mt-3 block lg:col-span-2">
           <CoverMeta
             year={project.tags[0] ?? ""}
             title={project.name ?? project.title}
@@ -343,6 +346,25 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
 }
 
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
+
+/** Along and Along XR are sister projects: one group, laid out like Vendelux, in the full list. */
+const ALONG_SISTERS = ["along", "along-xr"]
+const ALONG_GROUP: CaseStudy = {
+  ...bySlug("along-xr")!,
+  name: "Along: making an everyday walk worth slowing down for",
+  readMins: 9,
+  group: {
+    label: "Along",
+    meta: "Designathon team project, then a solo continuation · 2026",
+    href: "/work/along-xr",
+    items: [
+      { slug: "along", href: "/work/along", readMins: 3, title: "Along · Team", challenge: "A walking app with sidequests on the route you already take", image: "/images/along/hero.webp" },
+      { slug: "along-xr", href: "/work/along-xr", readMins: 6, title: "Along XR · Solo", challenge: "The same walk, beyond the screen, as AR glasses", image: "/images/along-xr/checkin.webp" },
+    ],
+  },
+}
+/** In the full list, the Along group sits after this many cards. */
+const ALONG_AT = 3
 const ALL_SLUGS = [...new Set([...DEFAULT_ORDER, ...FIELDS.flatMap((f) => f.top.map((t) => t.slug))])]
 
 /** A work card that can carry a rank and a short reason when a field is picked. */
@@ -383,7 +405,9 @@ export function CaseStudyGrid() {
   const top = FIELDS[field].top
   const rest = DEFAULT_ORDER.filter((slug) => !top.some((t) => t.slug === slug))
   // A picked field shows only its own work; "all my work" shows the full list.
-  const ordered = field === 0 ? rest.map((slug) => ({ slug, rank: 0, why: "" })) : top.map((t) => ({ slug: t.slug, rank: 0, why: t.why }))
+  const ordered = field === 0 ? rest.filter((slug) => !ALONG_SISTERS.includes(slug)).map((slug) => ({ slug, rank: 0, why: "" })) : top.map((t) => ({ slug: t.slug, rank: 0, why: t.why }))
+  // Grid order: 0 Vendelux, 1 picker, 2 "Also at Vendelux", then cards, with the Along group after the first few.
+  const orderOf = (pos: number) => (field === 0 && pos >= ALONG_AT ? pos + 4 : pos + 3)
 
   return (
     <section id="work" className="pb-24 pt-6">
@@ -395,6 +419,9 @@ export function CaseStudyGrid() {
           <div style={{ order: 1 }} className="-mb-4 sm:col-span-2 lg:col-span-3">
             <WorkPicker value={field} onChange={pick} />
           </div>
+          <div data-flip="along-group" hidden={field !== 0} style={{ order: ALONG_AT + 3 }} className="sm:col-span-2 lg:col-span-3">
+            <GroupedCaseStudy project={ALONG_GROUP} />
+          </div>
           {/* Every card stays mounted in one fixed DOM order; only CSS order changes, so covers never reload. */}
           {ALL_SLUGS.map((slug) => {
             const project = bySlug(slug)
@@ -402,7 +429,7 @@ export function CaseStudyGrid() {
             const pos = ordered.findIndex((o) => o.slug === slug)
             const o = ordered[pos]
             return (
-              <div key={slug} data-flip={slug} hidden={pos < 0} style={{ order: pos < 0 ? 999 : pos + 3 }}>
+              <div key={slug} data-flip={slug} hidden={pos < 0} style={{ order: pos < 0 ? 999 : orderOf(pos) }}>
                 <RankedCard project={project} rank={o?.rank || undefined} why={o?.why || undefined} />
               </div>
             )
