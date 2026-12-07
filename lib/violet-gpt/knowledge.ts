@@ -152,6 +152,16 @@ export const PROJECTS: Project[] = [
     priority: 9,
   },
   {
+    id: "bloom",
+    title: "Bloom",
+    summary: "A phone case that grows a flower on its back while you stay present",
+    evidence:
+      "Five research questions about FOMO and screen-time tools led to five decisions: reward instead of restrict, and put the reward on the case back where the table can see it. Violet designed a 3D-printed case with a slide-out display cartridge in Fusion 360 and prototyped three app directions.",
+    skills: ["research", "interaction", "ownership"],
+    href: "/work/bloom",
+    priority: 8,
+  },
+  {
     id: "ebud",
     title: "E-Bud",
     summary: "An ear cuff that protects hearing without blocking street warnings",

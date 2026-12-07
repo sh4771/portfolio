@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Order of the work grid below Vendelux when nothing is picked. */
-export const DEFAULT_ORDER = ["reconcile", "mini-violet", "adhd-planner", "along", "along-xr", "greener-routes", "passiton", "games4peace", "schedulink"]
+export const DEFAULT_ORDER = ["reconcile", "mini-violet", "adhd-planner", "bloom", "along", "along-xr", "greener-routes", "passiton", "games4peace", "schedulink"]
 
 /** Fields a visitor can pick. Picking one shows only that field's work, each with a short reason. */
 /** Vendelux projects (pinned above the picker) that also belong to a field. */
@@ -56,6 +56,7 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
     label: "Consumer mobile",
     top: [
       { slug: "adhd-planner", why: "Working prototypes, 4 versions" },
+      { slug: "bloom", why: "Companion app, 3 directions to try" },
       { slug: "along", why: "Companion-led walking app" },
       { slug: "greener-routes", why: "Map-first mobile flow" },
     ],
@@ -70,6 +71,7 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
   {
     label: "Hardware / IoT",
     top: [
+      { slug: "bloom", why: "Phone case with a built-in display" },
       { slug: "cast", why: "Wearable vest and controls" },
       { slug: "passiton", why: "NFC garment passports" },
       { slug: "ebud", why: "Inflatable ear cuff, pumps and a 3D print" },

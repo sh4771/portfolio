@@ -43,6 +43,7 @@ export const COVERS: Record<string, CoverSpec> = {
     ],
   },
   "along-xr": { kind: "video", bg: "#a59d94", video: "/videos/along-xr-cover.mp4", screens: ["/images/along-xr/cover-poster.webp"] },
+  "bloom": { kind: "image", bg: "#f6dde4", screens: ["/images/bloom/hero.webp"] },
   "ebud": { kind: "video", bg: "#1d1d1f", video: "/videos/ebud-cover.mp4", screens: ["/images/ebud/cover-poster.webp"] },
   "mini-violet": {
     kind: "desktop",

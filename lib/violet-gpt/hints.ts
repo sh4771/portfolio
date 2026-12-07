@@ -20,6 +20,8 @@ export const PAGE_HINTS: Record<string, string> = {
     "Reconcile is Violet's fintech project. She mapped 45 edge cases so every dollar in a seller payout could be explained.",
   "/work/along-xr":
     "After the designathon, Violet kept going on her own and took Along off the phone. You can walk it yourself 👓",
+  "/work/bloom":
+    "Bloom flips FOMO around: put your phone face-down and a flower grows on the back for the whole table 🌸 Try the prototype below.",
   "/work/ebud":
     "E-Bud started with Violet's own headphones habit: how do you block city noise and still hear a car horn? 🎧",
   "/work/mini-violet":
