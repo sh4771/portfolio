@@ -132,6 +132,16 @@ export const PROJECTS: Project[] = [
     priority: 7,
   },
   {
+    id: "along-xr",
+    title: "Along XR",
+    summary: "Along, beyond the screen: an AR eyewear concept",
+    evidence:
+      "After the Along designathon, Violet independently explored AR eyewear: gaze for curiosity, voice for intention, a temple tap to decide, a quiet mode at crossings, and Lolo as a 3D companion. She built it as a browser simulation people can walk through.",
+    skills: ["interaction", "research", "ownership"],
+    href: "/work/along-xr",
+    priority: 9,
+  },
+  {
     id: "mini-violet",
     title: "Mini Violet",
     summary: "Designing the AI guide on this portfolio",

@@ -42,6 +42,18 @@ export const COVERS: Record<string, CoverSpec> = {
       { src: "/images/covers/adhd-planner/3.webp", hold: 1800 },
     ],
   },
+  "along-xr": {
+    kind: "desktop",
+    bg: "#f7dc6f",
+    screens: ["/images/along-xr/activate-3-lolo.webp"],
+    flow: [
+      { src: "/images/along-xr/activate-1-glasses.webp", hold: 1200 },
+      { src: "/images/along-xr/activate-2-world.webp", hold: 900 },
+      { src: "/images/along-xr/checkin.webp", hold: 1600 },
+      { src: "/images/along-xr/gaze-3-tap.webp", hold: 1600 },
+      { src: "/images/along-xr/lolo-grew.webp", hold: 2000 },
+    ],
+  },
   "mini-violet": {
     kind: "desktop",
     bg: "#ece2ee",

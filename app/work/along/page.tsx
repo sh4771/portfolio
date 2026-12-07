@@ -62,6 +62,19 @@ export default function Page() {
             summary="Map apps get you there fast. Along adds a reason to slow down: a few sidequests on your way, and a companion, Lolo, who grows with every walk."
           />
 
+          <Link href="/work/along-xr" className="group -mt-12 flex items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:border-foreground/25 sm:p-5">
+            <span className="flex items-center gap-4">
+              <span className="relative block h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-neutral-900">
+                <Image src="/images/along-xr/checkin.webp" alt="" fill sizes="80px" className="object-cover" />
+              </span>
+              <span>
+                <span className="cs-eyebrow block">Continued independently</span>
+                <span className="block text-sm font-medium text-foreground">Along XR: what if looking up was the interface?</span>
+              </span>
+            </span>
+            <span className="shrink-0 text-sm text-foreground/60 transition-colors group-hover:text-foreground">Read →</span>
+          </Link>
+
           {/* Problem */}
           <Section id="problem" eyebrow="The problem" title="Map apps get you there fast. None care what happens on the way.">
             <div className="grid gap-4 sm:grid-cols-[240px_1fr]">
@@ -121,6 +134,12 @@ export default function Page() {
           <Section id="next" eyebrow="Next" title="Test it on real walks.">
             <p className="max-w-xl text-sm text-foreground/60">
               10 answers are an early signal, not proof. Next: how often people accept a sidequest, and whether they check in again tomorrow.
+            </p>
+            <p className="max-w-xl text-sm text-foreground/60">
+              After the designathon, I kept going on my own and took Along off the phone.{" "}
+              <Link href="/work/along-xr" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4">
+                Read Along XR →
+              </Link>
             </p>
           </Section>
 
