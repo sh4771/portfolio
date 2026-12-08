@@ -468,6 +468,25 @@ export function BloomCaseStudy() {
             </figure>
           ))}
         </div>
+        <figure className={cn(card, "grid overflow-hidden sm:grid-cols-[minmax(0,280px)_1fr]")}>
+          <div className="relative aspect-[4/5] bg-foreground/[0.04] sm:aspect-auto sm:min-h-[300px]">
+            <Image
+              src="/images/bloom/failed-print.webp"
+              alt="Two failed black 3D-printed phone case backs, patchy and thin with gaps in the back wall"
+              fill
+              sizes="(min-width: 640px) 280px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="flex flex-col justify-center gap-2 p-5">
+            <p className="text-[11px] tracking-[0.12em] text-foreground/55 uppercase">What didn&apos;t work</p>
+            <p className="text-lg leading-snug font-medium">The first prints failed: the case was too thin</p>
+            <p className="text-sm text-foreground/70">
+              The backs came out patchy and flimsy, with gaps in the wall. I traced it to the thickness, redesigned the case with
+              thicker walls, and printed it again.
+            </p>
+          </figcaption>
+        </figure>
         <Versions />
         <figure className={cn(card, "overflow-hidden")}>
           <Embed only="stl" title="3D model of the bare Bloom shell, drag to rotate" minH={360} className="h-[360px]" />
