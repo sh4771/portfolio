@@ -5,8 +5,8 @@ import Link from "next/link"
 import { Recommendations } from "@/components/recommendations"
 import { Hourglass, Lock } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { DEFAULT_ORDER, FIELDS, VENDELUX_ALSO, WorkPicker, useFlip } from "@/components/work-picker"
-import { ArrowUp } from "lucide-react"
+import { DEFAULT_ORDER, FIELDS, useFlip } from "@/components/work-picker"
+import { SeedPackets } from "@/components/seed-packets"
 import { CoverMeta, ProjectCover, type CoverSpec } from "@/components/project-cover"
 import { COVERS } from "@/lib/covers"
 
@@ -424,18 +424,19 @@ export function CaseStudyGrid() {
   const rest = DEFAULT_ORDER.filter((slug) => !top.some((t) => t.slug === slug))
   // A picked field shows only its own work; "all my work" shows the full list.
   const ordered = field === 0 ? rest.map((slug) => ({ slug, rank: 0, why: "" })) : top.map((t) => ({ slug: t.slug, rank: 0, why: t.why }))
-  // Grid order: 0 Vendelux, 1 picker, 2 "Also at Vendelux", then cards.
+  // Grid order: 0 packets, 1 Vendelux (Everything only), then cards; after a pick Vendelux moves to the end.
   const orderOf = (pos: number) => pos + 3
 
   return (
     <section id="work" className="pb-24 pt-6">
       <div className="site-col">
         <div ref={gridRef} className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          <div style={{ order: 0 }} className="sm:col-span-2 lg:col-span-3">
-            <GroupedCaseStudy project={vendelux} />
+          <div style={{ order: 0 }} className="-mb-4 sm:col-span-2 lg:col-span-3">
+            <SeedPackets value={field} onChange={pick} />
           </div>
-          <div style={{ order: 1 }} className="-mb-4 sm:col-span-2 lg:col-span-3">
-            <WorkPicker value={field} onChange={pick} />
+          {/* Vendelux leads "Everything"; after a pick it moves below that field's work. */}
+          <div data-flip="vendelux-group" style={{ order: field === 0 ? 1 : 997 }} className="sm:col-span-2 lg:col-span-3">
+            <GroupedCaseStudy project={vendelux} />
           </div>
           {/* Every card stays mounted in one fixed DOM order; only CSS order changes, so covers never reload. */}
           {ALL_SLUGS.map((slug) => {
@@ -449,30 +450,15 @@ export function CaseStudyGrid() {
               </div>
             )
           })}
-          {field !== 0 && VENDELUX_ALSO[FIELDS[field].label] && (
-            <div style={{ order: 2 }} className="-mt-4 space-y-2 sm:col-span-2 lg:col-span-3">
-              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-foreground/50 uppercase">
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden /> Also at Vendelux
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {VENDELUX_ALSO[FIELDS[field].label].map((v) => (
-                  <Link key={v.slug} href={`/work/vendelux?project=${v.slug}`} className="group flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-2.5 transition-colors hover:border-foreground/25 motion-safe:animate-in motion-safe:fade-in">
-                    <span className="relative block h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-white">
-                      <Image src={`/images/vendelux/thumbs/${v.slug}.jpg`} alt="" fill sizes="64px" className="object-cover object-left-top" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium text-foreground group-hover:underline">{v.title}</span>
-                      <span className="block text-xs text-[#4a0e4e] dark:text-[#d9a6dd]">{v.why}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+          {field !== 0 && (
+            <p style={{ order: 996 }} className="-mb-8 text-xs font-semibold tracking-wide text-foreground/50 uppercase sm:col-span-2 lg:col-span-3">
+              And my main work
+            </p>
           )}
           {field !== 0 && (
             <div style={{ order: 998 }} className="flex items-center sm:col-span-2 lg:col-span-3">
               <button type="button" onClick={() => pick(0)} className="text-sm text-foreground/60 underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground">
-                Show me all my work
+                Show me everything
               </button>
             </div>
           )}

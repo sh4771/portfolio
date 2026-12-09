@@ -158,6 +158,8 @@ export function useFlip(container: React.RefObject<HTMLElement | null>, key: unk
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const items = Array.from(el.querySelectorAll<HTMLElement>("[data-flip]")).filter((i) => !i.hidden)
     items.forEach((i) => i.getAnimations().forEach((a) => a.cancel()))
+    // New cards grow up like sprouts, one after another in reading order.
+    const entering = items.filter((i) => !(prev.get(i.dataset.flip!)?.width)).sort((a, b) => Number(a.style.order) - Number(b.style.order))
     items.forEach((item) => {
       const from = prev.get(item.dataset.flip!)
       const to = item.getBoundingClientRect()
@@ -167,7 +169,15 @@ export function useFlip(container: React.RefObject<HTMLElement | null>, key: unk
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return
         item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }], { duration: 480, easing: "cubic-bezier(.22,.8,.24,1)" })
       } else {
-        item.animate([{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 120, easing: "ease-out", fill: "backwards" })
+        item.style.transformOrigin = "50% 100%"
+        item.animate(
+          [
+            { opacity: 0, transform: "translateY(28px) scale(.86, .6)" },
+            { opacity: 1, transform: "translateY(-6px) scale(1.01, 1.03)", offset: 0.7 },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 560, delay: 260 + entering.indexOf(item) * 90, easing: "cubic-bezier(.3,1.1,.5,1)", fill: "backwards" },
+        )
       }
     })
   }, [container, key])
