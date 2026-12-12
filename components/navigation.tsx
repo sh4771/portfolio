@@ -50,10 +50,6 @@ export function Navigation() {
 
   return (
     <div data-site-nav>
-      <Link href="/" aria-label="Home" className="fixed left-6 top-6 z-50 block transition-opacity duration-300 hover:opacity-70">
-        <Image src="/vh_logo.png" alt="VH logo" width={32} height={32} className="h-8 w-8 object-contain" priority />
-      </Link>
-
       <nav
         aria-label="Main"
         className="fixed left-1/2 z-50 flex -translate-x-1/2 items-center rounded-full bg-white/85 shadow-[0_10px_40px_-8px_rgba(0,0,0,0.22)] ring-1 ring-black/5 backdrop-blur-xl dark:bg-neutral-900/85 dark:ring-white/10"

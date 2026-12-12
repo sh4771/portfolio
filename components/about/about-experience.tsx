@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { RESUME_PDF } from "@/lib/resume"
 import { ResumeDeck } from "@/components/about/resume-deck"
@@ -182,46 +182,6 @@ function useIntroFlight(slotRef: React.RefObject<HTMLDivElement | null>) {
   return { phase, flight }
 }
 
-function TypedIntro({ start }: { start: boolean }) {
-  const [n, setN] = useState(0)
-  const first = INTRO[0]
-  useEffect(() => {
-    if (!start) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(first.length)
-      return
-    }
-    let i = 0
-    const t = setInterval(() => {
-      i += 2
-      setN(Math.min(i, first.length))
-      if (i >= first.length) clearInterval(t)
-    }, 22)
-    return () => clearInterval(t)
-  }, [start, first])
-  const done = n >= first.length
-  return (
-    <div className="space-y-3 text-[15px] leading-relaxed text-foreground/80">
-      {/* Full text for screen readers; the typed copy is decorative */}
-      <p className="sr-only">{INTRO.join(" ")}</p>
-      <p aria-hidden className="text-base font-medium leading-snug text-foreground">
-        {first.slice(0, n)}
-        <span className="opacity-0">{first.slice(n)}</span>
-      </p>
-      {INTRO.slice(1).map((p, i) => (
-        <p
-          key={i}
-          aria-hidden
-          className={cn("transition-all duration-700", done ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0")}
-          style={{ transitionDelay: done ? `${i * 250}ms` : "0ms" }}
-        >
-          {p}
-        </p>
-      ))}
-    </div>
-  )
-}
-
 /* ---------- sections ---------- */
 
 function Hello() {
@@ -246,23 +206,13 @@ function Hello() {
         {flight}
       </div>
 
-      <div className="max-w-[560px] space-y-6">
-        <div className="space-y-3">
-          <Eyebrow>About</Eyebrow>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">Violet Hyun</h1>
-        </div>
-        <div
-          className={cn(
-            "relative rounded-3xl rounded-bl-md border border-border/60 bg-card p-5 shadow-[0_16px_40px_rgba(28,26,22,0.08)] transition-all duration-500 sm:p-6",
-            phase === "landed" ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
-          )}
-        >
-          <p className="mb-3 flex items-center gap-2 text-xs font-medium text-foreground/50">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Mini Violet
+      <div className="max-w-[640px] space-y-6">
+        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">About me</h1>
+        {INTRO.map((line) => (
+          <p key={line} className="text-lg leading-relaxed text-foreground/80 sm:text-xl sm:leading-relaxed">
+            {line}
           </p>
-          <TypedIntro start={phase === "landed"} />
-        </div>
+        ))}
         {/* The fastest way to the resume: right under the intro */}
         <div className="flex flex-wrap gap-2">
           <a href="#resume" className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85">
@@ -360,72 +310,9 @@ const SECTIONS: [string, () => React.JSX.Element][] = [
 ]
 
 export function AboutExperience() {
-  const [active, setActive] = useState(NAV[0].id)
-  const chipsRef = useRef<HTMLElement>(null)
-
-  // Mobile: keep the active chip visible in the horizontal chip bar.
-  useEffect(() => {
-    const bar = chipsRef.current
-    const chip = bar?.querySelector<HTMLElement>(`a[href="#${active}"]`)
-    if (!bar || !chip || bar.scrollWidth <= bar.clientWidth) return
-    bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.offsetWidth / 2, behavior: "smooth" })
-  }, [active])
-
-  // Highlight the section that crosses a line about a third of the way down the screen.
-  useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[]
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const line = window.innerHeight * 0.35
-      let cur = NAV[0].id
-      for (const el of els) if (el.getBoundingClientRect().top <= line) cur = el.id
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = NAV[NAV.length - 1].id
-      setActive(cur)
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
-  const goTo = useCallback((e: React.MouseEvent, id: string) => {
-    const el = document.getElementById(id)
-    if (!el) return
-    e.preventDefault()
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
-    history.replaceState(null, "", `#${id}`)
-  }, [])
-
   return (
     <div className="site-col pb-28 pt-24">
       <div className="min-w-0">
-        {/* Mobile: sticky chip bar */}
-        <nav ref={chipsRef} aria-label="On this page" className="sticky top-0 z-30 -mx-6 mb-10 flex gap-1 overflow-x-auto border-b border-border/60 bg-background/90 py-4 pl-[72px] pr-6 backdrop-blur [scrollbar-width:none] ">
-          {NAV.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              onClick={(e) => goTo(e, n.id)}
-              aria-current={active === n.id ? "location" : undefined}
-              className={cn(
-                "shrink-0 rounded-full px-3 py-1.5 text-xs transition-colors",
-                active === n.id ? "bg-foreground text-background" : "text-foreground/60",
-              )}
-            >
-              {n.label}
-            </a>
-          ))}
-        </nav>
-
         <div className="space-y-20 lg:space-y-24">
           {SECTIONS.map(([id, S]) => (
             <section key={id} id={id} aria-label={NAV.find((n) => n.id === id)?.label} className="scroll-mt-32">
