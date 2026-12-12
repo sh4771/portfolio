@@ -1,5 +1,6 @@
 "use client"
 
+import { YarnFlower } from "@/components/yarn-flower"
 import { useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 
@@ -178,14 +179,14 @@ export function Hero() {
 
   return (
     <section ref={sectionRef} className="relative overflow-x-clip pt-32 pb-16 lg:pt-40 lg:pb-20">
-      {/* One row on desktop: intro on the left, the flower on the right. */}
-      <div ref={containerRef} className="site-col text-center lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-10 lg:text-left">
+      {/* One row on desktop: intro on the left, the yarn flower on the right. */}
+      <div ref={containerRef} className="site-col text-center lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:items-center lg:gap-10 lg:text-left">
         <div data-animate className="lg:order-last">
-          <FlowerStats />
+          <YarnFlower />
         </div>
 
         <div>
-        <h1 data-animate className="mt-14 text-3xl font-extrabold leading-tight tracking-tight text-foreground lg:mt-0 lg:text-[2.75rem]">
+        <h1 data-animate className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground lg:mt-0 lg:text-[2.75rem]">
           Hi, I&apos;m Violet Hyun
         </h1>
 
