@@ -10,7 +10,7 @@ const RECOMMENDATIONS = [
     tone: "bg-[#2f6f73]",
     name: "Gina Bochis",
     role: "Product Manager, Vendelux",
-    pull: "Our campaign tooling rebuild would not have shipped without her.",
+    pull: "Quickly became the person I trusted with some of our most challenging design projects.",
     full: "Violet joined Vendelux as a product design intern and quickly became the person I trusted with some of our most challenging design projects: Segments (ICP targeting system), our internal outreach campaign management tool, and a full event planner redesign. She didn’t wait for a perfect spec: she sat with our internal teams to find where the old tools were failing them and their customers, prototyped fast, and came to every review with a clear view of what we should build, not just how it should look. She handled shifting priorities, a design system in flux, tight engineering constraints, and a lot of stakeholders with grace. Our campaign tooling rebuild would not have shipped without her.",
   },
   {
