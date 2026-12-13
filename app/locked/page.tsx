@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Lock } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { Recommendations } from "@/components/recommendations"
 
 function LockedForm() {
   const [password, setPassword] = useState("")
@@ -71,6 +72,11 @@ function LockedForm() {
         <p className="text-xs text-muted-foreground">
           Request access: <span className="select-all">violethyun@nyu.edu</span>
         </p>
+      </div>
+
+      {/* While the work stays private, show what the team said about it */}
+      <div className="site-col mt-24 text-left">
+        <Recommendations />
       </div>
     </main>
   )
