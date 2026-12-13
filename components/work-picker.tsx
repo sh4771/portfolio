@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Order of the work grid below Vendelux when nothing is picked. */
-export const DEFAULT_ORDER = ["reconcile", "mini-violet", "adhd-planner", "bloom", "along", "along-xr", "greener-routes", "passiton", "games4peace", "schedulink"]
+export const DEFAULT_ORDER = ["along", "along-xr", "passiton", "bloom", "reconcile"]
 
 /** Fields a visitor can pick. Picking one shows only that field's work, each with a short reason. */
 /** Vendelux projects (pinned above the picker) that also belong to a field. */
@@ -20,14 +20,8 @@ export const VENDELUX_ALSO: Record<string, { slug: string; title: string; why: s
 }
 
 export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] = [
-  { label: "all my work", top: [] },
-  {
-    label: "B2B / SaaS",
-    top: [
-      { slug: "reconcile", why: "Finance ops workflow" },
-      { slug: "clinical-trials", why: "Enterprise data screens" },
-    ],
-  },
+  { label: "featured work", top: [] },
+  { label: "B2B / SaaS", top: [{ slug: "reconcile", why: "Finance ops workflow" }] },
   {
     label: "Spatial / XR",
     top: [
@@ -35,51 +29,25 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
       { slug: "along", why: "The original mobile app it grew from" },
     ],
   },
-  {
-    label: "AI products",
-    top: [
-      { slug: "mini-violet", why: "A guardrailed AI guide, live on this site" },
-      { slug: "clinical-trials", why: "Making AI signals trustworthy" },
-    ],
-  },
   { label: "Fintech", top: [{ slug: "reconcile", why: "Payout reconciliation, 45 edge cases" }] },
-  {
-    label: "Health / accessibility",
-    top: [
-      { slug: "adhd-planner", why: "Planner built around ADHD research" },
-      { slug: "cast", why: "Designed with people with spinal cord injuries" },
-      { slug: "ebud", why: "Hearing protection that keeps warnings audible" },
-      { slug: "clinical-trials", why: "Clinical decision tools" },
-    ],
-  },
   {
     label: "Consumer mobile",
     top: [
-      { slug: "adhd-planner", why: "Working prototypes, 4 versions" },
       { slug: "bloom", why: "Companion app, 3 directions to try" },
       { slug: "along", why: "Companion-led walking app" },
-      { slug: "greener-routes", why: "Map-first mobile flow" },
     ],
   },
-  {
-    label: "Maps / data viz",
-    top: [
-      { slug: "greener-routes", why: "Grasshopper route scoring" },
-      { slug: "along", why: "Routes with sidequests" },
-    ],
-  },
+  { label: "Maps / data viz", top: [{ slug: "along", why: "Routes with sidequests" }] },
   {
     label: "Hardware / IoT",
     top: [
       { slug: "bloom", why: "Phone case with a built-in display" },
-      { slug: "cast", why: "Wearable vest and controls" },
       { slug: "passiton", why: "NFC garment passports" },
-      { slug: "ebud", why: "Inflatable ear cuff, pumps and a 3D print" },
     ],
   },
 ]
 
-/** "Show me all my work ▾" — one line that reads like a sentence and opens a short menu. */
+/** "Show me featured work ▾" — one line that reads like a sentence and opens a short menu. */
 export function WorkPicker({ value, onChange }: { value: number; onChange: (i: number) => void }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
