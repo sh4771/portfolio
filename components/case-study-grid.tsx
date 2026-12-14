@@ -2,7 +2,6 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Recommendations } from "@/components/recommendations"
 import { Hourglass, Lock } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { DEFAULT_ORDER, FIELDS, VENDELUX_ALSO, WorkPicker, useFlip } from "@/components/work-picker"
@@ -361,11 +360,6 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
           />
         </Link>
       </div>
-      {project.slug === "vendelux" && (
-        <div className="mt-8">
-          <Recommendations />
-        </div>
-      )}
     </div>
   )
 }
