@@ -235,12 +235,12 @@ const HOBBIES = [
     title: "Food is my love language.",
     body: (
       <>
-        <TextLink href="https://beliapp.co/">Top 5% on Beli in NYC</TextLink>, plus a{" "}
+        <TextLink href="https://beliapp.co/">Top 1% on Beli in the world</TextLink>, plus a{" "}
         <TextLink href="https://editor.p5js.org/sh6363/full/mnrKWZok0">restaurant bot</TextLink> I built.
       </>
     ),
     photos: [
-      { src: "/images/about-food-1.jpg", alt: "Beli top 5% restaurant ranker badge" },
+      { src: "/images/about-food-beli.jpg", alt: "Beli card: top 1% in the world, with my top 5 restaurants" },
       { src: "/images/about-food-2.jpg", alt: "Homemade dishes" },
       { src: "/images/about-food-3.jpg", alt: "Kitchen party" },
     ],
