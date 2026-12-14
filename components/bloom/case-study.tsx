@@ -411,10 +411,10 @@ export function BloomCaseStudy() {
     <div className="space-y-24">
       <CaseHero
         slug="bloom"
-        title="Bloom: A Phone Case That Grows When You Look Up"
+        title="Bloom: a phone case that grows when you look up"
         roles={["Research", "Industrial design", "CAD", "UI/UX"]}
         tagline="A 3D-printed iPhone case with a small display on the back. Put the phone face-down and a flower grows where everyone at the table can see it."
-        when="Hardware + app concept"
+        when="2026"
         forWhom="People whose phone sits on the table while they're with friends"
         summary="5 research questions, a case with a slide-in display cartridge, and 3 app directions you can try."
         links={[{ label: "Try the prototype", href: "#prototype" }]}

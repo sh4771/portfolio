@@ -20,7 +20,7 @@ const ITEMS = [
     href: "/about",
     icon: (
       <span className="relative block h-6 w-6 overflow-hidden rounded-full ring-1 ring-black/10">
-        <Image src="/images/about-photo.png" alt="" fill sizes="48px" className="object-cover" />
+        <Image src="/images/about-photo.png" alt="Violet Hyun" fill sizes="48px" className="object-cover" />
       </span>
     ),
   },

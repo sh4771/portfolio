@@ -621,7 +621,7 @@ export function AltroviaCaseStudy({ prototypeVideoSrc }: { prototypeVideoSrc: st
       <Section eyebrow="07 · Final direction" title="A clinical design system and 8 core screens">
         <DesignSystem />
         <div className="relative mx-auto w-full max-w-3xl">
-          <Image src="/images/clinical-trials/monitor-mockup.png" alt="" width={672} height={331} className="h-auto w-full select-none" />
+          <Image src="/images/clinical-trials/monitor-mockup.png" alt="Altrovia dashboard on a desktop monitor" width={672} height={331} className="h-auto w-full select-none" />
           <div className="absolute overflow-hidden rounded-[3px] bg-black" style={{ left: "8.2%", right: "8.2%", top: "0.3%", bottom: "1.8%" }}>
             <video autoPlay muted loop controls playsInline preload="metadata" className="h-full w-full object-cover" aria-label="Prototype walkthrough">
               <source src={prototypeVideoSrc} type="video/quicktime" />

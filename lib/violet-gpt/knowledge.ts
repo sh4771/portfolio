@@ -113,7 +113,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cast",
-    title: "C.A.S.T, Columbia ROAR Lab",
+    title: "C.A.S.T., Columbia ROAR Lab",
     summary: "Restoring postural control with a wearable",
     evidence:
       "Worked with researchers and people with spinal cord injuries on an assistive vest and a single-button control system.",
@@ -123,7 +123,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "schedulink",
-    title: "Schedulink",
+    title: "ScheduLink",
     summary: "Real-time availability for social planning",
     evidence:
       "Designed onboarding, privacy settings, and a small design system for students coordinating spontaneous plans.",

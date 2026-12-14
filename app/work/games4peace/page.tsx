@@ -540,7 +540,7 @@ export default function Page() {
                 the gaming experience, we created a platform where play and purpose reinforce each other.
               </p>
               <p className="text-sm text-foreground/60 leading-relaxed">
-                The key insight was that users don't need to choose between entertainment and contribution—
+                The key insight was that users don't need to choose between entertainment and contribution.
                 when designed thoughtfully, these can be the same action.
               </p>
             </div>

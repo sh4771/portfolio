@@ -71,7 +71,7 @@ const projects: CaseStudy[] = [
       items: [
         { slug: "segments", readMins: 5, title: "Segments", challenge: "Guiding marketers to the right audience", image: "/images/vendelux/thumbs/segments.jpg" },
         { slug: "campaign-admin", readMins: 10, title: "Campaign Admin", challenge: "Turning a cut feature into a faster setup flow", image: "/images/vendelux/thumbs/campaign-admin.jpg" },
-        { slug: "roi-calculator", readMins: 6, title: "ROI Calculator", challenge: "Making Event ROI Forecasts More Reliable", image: "/images/vendelux/thumbs/roi-calculator.jpg" },
+        { slug: "roi-calculator", readMins: 6, title: "ROI Calculator", challenge: "Making event ROI forecasts more reliable", image: "/images/vendelux/thumbs/roi-calculator.jpg" },
         { slug: "meeting-planner", readMins: 9, title: "Meeting Planner", challenge: "Making a forecast people can trust", image: "/images/vendelux/thumbs/meeting-planner.jpg" },
       ],
     },
@@ -164,9 +164,9 @@ const projects: CaseStudy[] = [
     name: "Bloom: A phone case that grows when you look up",
     cover: COVERS["bloom"],
     readMins: 5,
-    title: "Bloom: A Phone Case That Grows When You Look Up",
+    title: "Bloom: a phone case that grows when you look up",
     description: "A 3D-printed iPhone case with a display on the back. Put the phone face-down and a flower grows where everyone at the table can see it.",
-    tags: ["Hardware + app", "Concept"],
+    tags: ["2026", "Hardware + app", "Concept"],
     category: "Product Design",
     softSkills: ["Research to decisions", "Industrial design", "Prototyping"],
     image: "/images/bloom/hero.webp",
@@ -203,7 +203,7 @@ const projects: CaseStudy[] = [
   },
   {
     slug: "schedulink",
-    name: "Schedulink: Real-time plans with friends",
+    name: "ScheduLink: Real-time plans with friends",
     cover: COVERS["schedulink"],
     readMins: 4,
     title: "Real-Time Availability for Social Planning",
@@ -217,11 +217,10 @@ const projects: CaseStudy[] = [
   },
   {
     slug: "cast",
-    name: "C.A.S.T: A stabilizing torso for postural control",
+    name: "C.A.S.T.: A stabilizing torso for postural control",
     cover: COVERS["cast"],
     readMins: 2,
-    showOnHomepage: false, // shown in For Fun
-    title: "Restoring Postural Control: A Cable-Activated Stabilizing Torso (C.A.S.T)",
+    title: "Restoring Postural Control: A Cable-Activated Stabilizing Torso (C.A.S.T.)",
     description:
       "Designing a wearable assistive device that helps restore postural stability for spinal cord injury patients.",
     tags: ["2025", "Wearable Design", "UX Research", "Human-Centered Robotics"],
@@ -458,7 +457,7 @@ export function CaseStudyGrid() {
                 {VENDELUX_ALSO[FIELDS[field].label].map((v) => (
                   <Link key={v.slug} href={`/work/vendelux?project=${v.slug}`} className="group flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-2.5 transition-colors hover:border-foreground/25 motion-safe:animate-in motion-safe:fade-in">
                     <span className="relative block h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-white">
-                      <Image src={`/images/vendelux/thumbs/${v.slug}.jpg`} alt="" fill sizes="64px" className="object-cover object-left-top" />
+                      <Image src={`/images/vendelux/thumbs/${v.slug}.jpg`} alt={`${v.title} preview`} fill sizes="64px" className="object-cover object-left-top" />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-medium text-foreground group-hover:underline">{v.title}</span>

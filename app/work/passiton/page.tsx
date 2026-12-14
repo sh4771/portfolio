@@ -511,7 +511,7 @@ export default function Page() {
                 {/* Feature Description */}
                 <div className="w-full max-w-2xl border border-foreground/10 rounded-2xl p-6 md:p-8">
                   <h3 className="cs-h3">
-                    High-Fidelity: Condition & Materials
+                    Condition and materials on the listing
                   </h3>
 
                   <p className="mt-3 text-sm text-foreground/60 leading-relaxed">

@@ -26,7 +26,7 @@ export default function Page() {
         {/* Header */}
         <CaseHero
           slug="cast"
-          title="C.A.S.T"
+          title="C.A.S.T."
           roles={["Interaction design", "Wearable design"]}
           tagline="A cable-activated stabilizing torso that restores postural stability for spinal cord injury patients."
           when="May 2025 – March 2026"

@@ -148,13 +148,13 @@ export function RoiCaseStudy() {
       <header className="space-y-6">
         <div className="space-y-1.5">
           <p className="cs-eyebrow">Vendelux · ROI Calculator</p>
-          <h1 className="cs-h1">Making Event ROI Forecasts More Reliable</h1>
+          <h1 className="cs-h1">Making event ROI forecasts more reliable</h1>
           <p className="text-base text-foreground/75">Same event. Same inputs. 2x the projected return.</p>
-          <p className="text-sm text-foreground/60">Sep – Nov 2026 · Sole product designer · Handed off to engineering</p>
+          <p className="text-sm text-foreground/60">Sep – Nov 2026 · Product Intern · Handed off to engineering</p>
         </div>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/50 bg-border/50 sm:grid-cols-4">
           {[
-            ["Role", "Sole product designer"],
+            ["Role", "Product Intern"],
             ["Team", "PM, CEO, engineering"],
             ["Users", "Event marketers, budget owners"],
             ["Goal", "Decide which events are worth the spend"],

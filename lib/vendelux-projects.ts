@@ -336,7 +336,7 @@ export const vendeluxProjects: VendeluxProject[] = [
     slug: "roi-calculator",
     navLabel: "ROI Calculator",
     title: "ROI Calculator",
-    challenge: "Making Event ROI Forecasts More Reliable",
+    challenge: "Making event ROI forecasts more reliable",
     oneLiner: "Planner's budget was a free-text guess. I moved the ROI math into the event panel and found the old calculator overstated return by about 2x.",
     duration: "Sep – Nov 2026 · Live in dev",
     whatIDid: "Product design, reviewed with our PM and CEO",
@@ -347,7 +347,7 @@ export const vendeluxProjects: VendeluxProject[] = [
       alt: "Budget and performance panel with Conversion and Close steps, and a Planner board card showing budget $59k, closed-won $455k and projected ROI 7.7x",
     },
     quickFacts: [
-      { label: "My Role", value: "Product Designer (sole designer)" },
+      { label: "My Role", value: "Product Intern" },
       { label: "Timeline", value: "Sep – Nov 2026" },
       { label: "Team", value: "PM, CEO and engineering" },
       { label: "Users", value: "Event marketers and budget owners" },

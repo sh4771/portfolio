@@ -46,7 +46,7 @@ export default async function CaseStudyPage({
             className="mb-14 inline-flex items-center gap-2 text-xs tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back
+            Back to Portfolio
           </Link>
 
           <CaseHero
@@ -288,7 +288,7 @@ export default async function CaseStudyPage({
               href="/#work"
               className="mt-2 inline-block font-serif text-lg tracking-tight text-foreground transition-colors hover:text-accent"
             >
-              View All Projects
+              View all projects
             </Link>
           </div>
         </div>

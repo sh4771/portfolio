@@ -26,7 +26,7 @@ export function VioletAvatar({
       style={{ width: size, height: size }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/mini-violet/head.webp" alt="" width={size} height={size} className="h-full w-full object-cover" draggable={false} />
+      <img src="/images/mini-violet/head.webp" alt="Mini Violet" width={size} height={size} className="h-full w-full object-cover" draggable={false} />
     </span>
   )
 }

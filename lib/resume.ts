@@ -18,7 +18,7 @@ export const RESUME_PDF = "/Resume_Violet_Hyun.pdf"
 export const EXPERIENCE: ResumeEntry[] = [
   {
     name: "Vendelux",
-    role: "Product Designer · B2B Sales Intelligence Platform",
+    role: "Product Intern · B2B Sales Intelligence Platform",
     when: "Mar 2026 – Present",
     logo: "/images/logos/vendelux.png",
     bullets: [

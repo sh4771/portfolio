@@ -384,7 +384,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
 
   cast: {
     slug: "cast",
-    title: "C.A.S.T",
+    title: "C.A.S.T.",
     subtitle:
       "Restoring postural stability for spinal cord injury patients through wearable assistive technology",
     category: "Wearable Design",
@@ -394,7 +394,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
     tools: ["SolidWorks", "Figma", "Arduino", "Sensor Integration"],
     image: "/images/cast.jpg",
     overview:
-      "The Cable-Activated Stabilizing Torso (C.A.S.T) is a wearable assistive device designed to help restore postural stability for individuals with spinal cord injuries. This work was developed at Columbia University's ROAR Lab, focusing on the intersection of human-centered design and rehabilitation robotics.",
+      "The Cable-Activated Stabilizing Torso (C.A.S.T.) is a wearable assistive device designed to help restore postural stability for individuals with spinal cord injuries. This work was developed at Columbia University's ROAR Lab, focusing on the intersection of human-centered design and rehabilitation robotics.",
     problem: {
       title: "The Problem",
       body: "Individuals with spinal cord injuries often experience impaired trunk control, making it difficult to maintain balance during seated activities. Current assistive devices are often bulky, uncomfortable, and fail to adapt to the dynamic needs of users in real-world environments.",
@@ -454,7 +454,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
     },
     prototype: {
       title: "Prototype",
-      body: "The C.A.S.T prototype consists of a lightweight vest with integrated cable-driven actuators that provide dynamic trunk support. The system senses postural deviations and applies corrective tension through strategically placed cables, allowing users to maintain stability during various activities.",
+      body: "The C.A.S.T. prototype consists of a lightweight vest with integrated cable-driven actuators that provide dynamic trunk support. The system senses postural deviations and applies corrective tension through strategically placed cables, allowing users to maintain stability during various activities.",
     },
     outcome: {
       title: "Outcome & Reflection",
@@ -580,7 +580,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
     embedUrl: "https://editor.p5js.org/sh6363/full/mnrKWZok0",
     video: "/videos/restaurant-bot-demo.mov",
     credit: {
-      text: "Course project for Chatbots for Art's Sake, advised by",
+      text: "Advised by",
       name: "Carrie Wang",
       url: "https://carriesijiawang.com/chatbots-syllabus/",
     },

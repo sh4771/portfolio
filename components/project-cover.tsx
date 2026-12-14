@@ -97,7 +97,7 @@ function Flow({ steps, playing, sizes, alt }: { steps: FlowStep[]; playing: bool
             : ""
         return (
           <div key={src} className={cn("absolute inset-0", isCur ? "z-20 opacity-100" : isPrev ? "z-10 opacity-100" : "z-0 opacity-0", anim)}>
-            <Image src={src} alt={k === 0 ? alt : ""} fill sizes={sizes} className="object-cover object-top" />
+            <Image src={src} alt={k === 0 ? alt : `${alt}, step ${k + 1}`} fill sizes={sizes} className="object-cover object-top" />
           </div>
         )
       })}

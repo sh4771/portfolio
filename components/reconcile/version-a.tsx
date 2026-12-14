@@ -162,6 +162,24 @@ export function VersionA() {
         </div>
         <LivePrototype />
       </section>
+      <section className="space-y-6">
+        <div className="max-w-2xl space-y-2">
+          <p className="cs-eyebrow">Next</p>
+          <h2 className="cs-h2">What I&apos;d measure next.</h2>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {[
+            ["Time to explain", "How long a finance manager takes to explain one payout difference."],
+            ["No spreadsheet", "Share of cases closed without exporting to a spreadsheet."],
+            ["Unexplained left", "How often a case still has an “Unexplained” amount, and why."],
+          ].map(([t, d]) => (
+            <li key={t} className="rounded-2xl border border-border/60 bg-card p-5">
+              <p className="text-sm font-medium text-foreground">{t}</p>
+              <p className="mt-1 text-sm text-foreground/60">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

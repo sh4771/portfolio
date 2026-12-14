@@ -13,9 +13,9 @@ export const PAGE_HINTS: Record<string, string> = {
   "/work/clinical-trials":
     "Altrovia started as a 10-hour sprint. Violet is coming back to it now to finish the design system and test it with trial teams.",
   "/work/cast":
-    "C.A.S.T is Violet's accessibility work: she designed alongside researchers and people with spinal cord injuries at Columbia's ROAR Lab.",
+    "C.A.S.T. is Violet's accessibility work: she designed alongside researchers and people with spinal cord injuries at Columbia's ROAR Lab.",
   "/work/schedulink":
-    "Schedulink is Violet's startup work. She led design on a 4-person team and took the MVP from concept to shipped in 2 weeks.",
+    "ScheduLink is Violet's startup work. She led design on a 4-person team and took the MVP from concept to shipped in 2 weeks.",
   "/work/reconcile":
     "Reconcile is Violet's fintech project. She mapped 45 edge cases so every dollar in a seller payout could be explained.",
   "/work/along-xr":

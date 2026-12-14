@@ -239,7 +239,7 @@ function Voice() {
         ).map(([mood, label]) => (
           <div key={mood} className="flex flex-col items-center gap-2">
             <span className={cn("block h-16 w-16 overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#f6efff,#e2d3f3_70%)]", mood === "thinking" && "motion-safe:animate-[mv-think_1.6s_ease-in-out_infinite]")}>
-              <Image src="/images/mini-violet/head.webp" alt="" width={64} height={64} className="h-full w-full object-cover" />
+              <Image src="/images/mini-violet/head.webp" alt="Mini Violet" width={64} height={64} className="h-full w-full object-cover" />
             </span>
             <span className="text-xs text-foreground/60">{label}</span>
           </div>
