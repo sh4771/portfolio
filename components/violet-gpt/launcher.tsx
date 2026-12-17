@@ -14,6 +14,10 @@ const HINT_KEY = "violet-gpt-hint-seen:"
 
 export function VioletGPTLauncher() {
   const [open, setOpen] = useState(false)
+  // Pages can make room while the chat is open (the Playground lifts its blob).
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-mini-open", open)
+  }, [open])
   const [loaded, setLoaded] = useState(false)
   const [hint, setHint] = useState<string | null>(null)
   const pathname = usePathname()

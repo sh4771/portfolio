@@ -26,12 +26,8 @@ export function Footer() {
                 LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden />
               </a>
             </div>
+            <p className="m-0 pt-2 text-xs text-foreground/45">violethyun@nyu.edu · © Violet Hyun {year}</p>
           </div>
-        </div>
-
-        <div className="mt-16 flex items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs text-foreground/45">
-          <Image src="/vh_logo.png" alt="VH logo" width={32} height={32} className="h-8 w-8 object-contain opacity-80 brightness-0 dark:brightness-100 dark:opacity-100" />
-          <span>violethyun@nyu.edu · © Violet Hyun {year}</span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { Volume2, VolumeX } from "lucide-react"
 import { ProjectCover, type CoverSpec } from "@/components/project-cover"
 import { COVERS } from "@/lib/covers"
 import { HOME_TRACK, PLAYGROUND, type PlaygroundTrack, type Rgb } from "@/lib/playground"
@@ -554,7 +555,9 @@ export function Playground() {
       const cx = w * 0.5
       const cy = h * 0.47
       const dockX = w - (mobile ? 56 : 80)
-      const dockY = h - (mobile ? 150 : 110)
+      // While Mini Violet's chat is open, the blob floats up out of its way, then comes back down.
+      const miniOpen = document.documentElement.hasAttribute("data-mini-open")
+      const dockY = miniOpen ? (mobile ? 120 : 150) : h - (mobile ? 170 : 150)
       const intro = reduce.matches ? 1 : smoothstep((performance.now() - introStart) / 1150)
       const dX = smooth(cx, dockX, p)
       const dY = smooth(cy, dockY, p)
@@ -582,9 +585,6 @@ export function Playground() {
         lastPlayer = showPlayer
         setPlayerVisible(showPlayer)
       }
-      const toggle = dock.querySelector(`.${s.dockToggle}`) as HTMLElement | null
-      if (toggle) toggle.style.transform = `scale(${Math.min(5, 1 / scale)})`
-      if (toggle) toggle.style.transformOrigin = "bottom right"
 
       if (prog && gl && (!reduce.matches || frame % 6 === 0)) {
         const px = 500 * scale
@@ -741,17 +741,6 @@ export function Playground() {
         <div className={s.halo} />
         <canvas ref={canvasRef} width={300} height={300} aria-label="Music-reactive blob" />
         <div className={s.fallback} />
-        <button
-          type="button"
-          className={s.dockToggle}
-          onClick={(ev) => {
-            ev.stopPropagation()
-            toggleSound()
-          }}
-          aria-label={muted ? "Enable sound" : "Mute sound"}
-        >
-          {muted ? "♪ Turn on the sound" : "♫ Mute"}
-        </button>
       </div>
 
       <div className={`${s.player} ${playerVisible ? s.visible : ""}`} aria-live="polite">
@@ -761,10 +750,13 @@ export function Playground() {
           <i />
           <i />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p>{track.track}</p>
           <span>{status}</span>
         </div>
+        <button type="button" className={s.muteBtn} onClick={toggleSound} aria-label={muted ? "Turn on the sound" : "Mute the sound"} title={muted ? "Turn on the sound" : "Mute"}>
+          {muted ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+        </button>
       </div>
 
       <dialog

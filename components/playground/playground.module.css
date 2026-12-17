@@ -441,8 +441,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 240px;
-  padding: 9px 14px 9px 10px;
+  max-width: 280px;
+  padding: 9px 9px 9px 10px;
   border-radius: 16px;
   background: color-mix(in oklab, var(--background) 85%, transparent);
   border: 1px solid var(--line);
@@ -456,6 +456,23 @@
 .player.visible {
   opacity: 1;
   translate: 0 0;
+  pointer-events: auto;
+}
+.muteBtn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  transition: background 0.2s, border-color 0.2s;
+}
+.muteBtn:hover {
+  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  background: color-mix(in oklab, var(--violet) 8%, transparent);
 }
 .player .eq {
   width: 32px;
