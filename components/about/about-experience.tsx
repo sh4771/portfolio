@@ -63,7 +63,7 @@ const ORBS: Record<"home" | "community" | "food", Orb> = {
     t: "Food",
     sub: "Top 1% on Beli, and still hungry",
     o: "food",
-    alt: "Homemade cake, fig pizza and pasta",
+    alt: "Korean barbecue on a charcoal grill",
     tint: "linear-gradient(60deg,rgba(236,92,52,.6),rgba(255,150,120,.5) 55%,rgba(150,180,90,.5))",
     h: "Food is my love language.",
     body: (
@@ -79,15 +79,12 @@ const ORBS: Record<"home" | "community" | "food", Orb> = {
       </>
     ),
     pics: [
-      ["food.jpg", "Homemade cake, fig pizza and pasta"],
-      ["f-banchan.jpg", "Korean side dishes around spicy pork"],
-      ["f-khaosoi.jpg", "Curry noodle soup"],
-      ["f-picnic.jpg", "Sushi box in the park"],
-      ["f-gyoza.jpg", "Tray of dumplings"],
-      ["f-katsu.jpg", "Pork katsu"],
-      ["f-grill.jpg", "Meat on a tabletop grill"],
-      ["f-crabrice.jpg", "Fried rice in a yellow bowl"],
-      ["f-pastry.jpg", "Pastry case at a bakery"],
+      ["food-1.jpg", "Korean barbecue on a charcoal grill"],
+      ["food-2.jpg", "Iced tea and a strawberry matcha latte"],
+      ["food-3.jpg", "A dessert table with apple rose pastries"],
+      ["food-4.jpg", "A tower of doughnuts at Voodoo Doughnut"],
+      ["food-5.jpg", "Black sesame soft serve"],
+      ["food-6.jpg", "Homemade pizzas and tteokbokki with friends"],
     ],
   },
 }
@@ -106,15 +103,12 @@ const LAYOUT: Record<Key, Slot[]> = {
     { x: 36, y: 60, w: 28, r: 0, ar: "1 / 1" },
   ],
   food: [
-    { x: 26, y: 24, w: 44, r: 0, ar: "1 / 1", z: 9 },
+    { x: 22, y: 20, w: 52, r: 0, ar: "1 / 1", z: 9 },
     { x: 2, y: 2, w: 28, r: 0, ar: "1 / 1" },
-    { x: 44, y: 0, w: 24, r: 0, ar: "1 / 1" },
-    { x: 72, y: 6, w: 26, r: 0, ar: "1 / 1" },
-    { x: 0, y: 36, w: 24, r: 0, ar: "1 / 1" },
-    { x: 72, y: 40, w: 28, r: 0, ar: "1 / 1" },
-    { x: 4, y: 66, w: 30, r: 0, ar: "1 / 1" },
-    { x: 38, y: 72, w: 26, r: 0, ar: "1 / 1" },
-    { x: 68, y: 72, w: 26, r: 0, ar: "1 / 1" },
+    { x: 62, y: 0, w: 30, r: 0, ar: "1 / 1" },
+    { x: 74, y: 40, w: 26, r: 0, ar: "1 / 1" },
+    { x: 2, y: 60, w: 30, r: 0, ar: "1 / 1" },
+    { x: 50, y: 72, w: 28, r: 0, ar: "1 / 1" },
   ],
 }
 

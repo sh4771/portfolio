@@ -300,8 +300,9 @@
   overflow: hidden;
   box-shadow: 0 14px 28px -14px rgba(40, 25, 70, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
   opacity: 0;
-  scale: 0.2;
-  transition: opacity 0.3s, scale 0.35s;
+  scale: 0.7;
+  translate: 0 70px;
+  transition: opacity 0.25s, scale 0.3s, translate 0.3s;
 }
 .snap img {
   display: block;
@@ -321,18 +322,34 @@
 .active .collage {
   pointer-events: auto;
 }
+.snap:first-child {
+  translate: 0 0;
+  scale: 0.6;
+}
+/* The main photo grows in place; every other photo rises in like a bubble, then keeps floating. */
 .active .snap {
   opacity: 1;
   scale: 1;
-  transition: opacity 0.3s calc(0.25s + var(--i) * 0.06s), scale 0.6s cubic-bezier(0.2, 1.5, 0.35, 1) calc(0.25s + var(--i) * 0.06s);
-  animation: drift 5s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+  translate: 0 0;
+  transition: opacity 0.9s calc(0.55s + var(--i) * 0.16s), scale 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(0.55s + var(--i) * 0.16s),
+    translate 1.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.55s + var(--i) * 0.16s);
+  animation: bubble 6s ease-in-out calc(2s + var(--i) * -1.1s) infinite alternate;
 }
-@keyframes drift {
-  from {
-    translate: 0 -3px;
+.active .snap:first-child {
+  translate: 0 0;
+  scale: 1;
+  transition: opacity 0.5s 0.2s, scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  animation: none;
+}
+@keyframes bubble {
+  0% {
+    transform: translate(0, 0);
   }
-  to {
-    translate: 0 4px;
+  50% {
+    transform: translate(4px, -9px);
+  }
+  100% {
+    transform: translate(-3px, 6px);
   }
 }
 @media (hover: hover) {
