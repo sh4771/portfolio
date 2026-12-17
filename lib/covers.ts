@@ -82,6 +82,7 @@ export const COVERS: Record<string, CoverSpec> = {
       { src: "/images/covers/altrovia/2.webp", hold: 1800 },
     ],
   },
+  "team-alignment": { kind: "desktop", bg: "#e9e4f4", screens: ["/images/team-alignment/screen-home.webp"] },
   "restaurant-bot": { kind: "desktop", bg: "#f9e3ee", video: "/videos/covers/restaurant-bot.mp4", screens: ["/images/covers/posters/covers-restaurant-bot-poster.jpg"] },
   "dating-app-for-dogs": { kind: "phone", bg: "#e4e6ea", screens: ["/images/sniffr/swipe.webp"] },
 }
