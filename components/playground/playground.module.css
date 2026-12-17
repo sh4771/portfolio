@@ -163,13 +163,14 @@
 }
 .h2 {
   margin-top: 14px;
-  font-size: clamp(44px, 5.4vw, 84px);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  max-width: 17ch;
+  font-size: clamp(40px, 4.8vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
   font-weight: 500;
 }
 .intro {
-  max-width: 380px;
+  max-width: 400px;
   font-size: 16px;
   line-height: 1.55;
   color: color-mix(in oklab, var(--foreground) 72%, transparent);
@@ -372,6 +373,12 @@
   pointer-events: none;
   will-change: transform;
 }
+/* Only the blob itself (its middle) takes the pointer. */
+.dock canvas {
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: circle(36% at 50% 50%);
+}
 .dock canvas {
   position: absolute;
   inset: 0;
@@ -399,8 +406,8 @@
 }
 .dockToggle {
   position: absolute;
-  right: 60px;
-  bottom: 70px;
+  right: 90px;
+  bottom: 90px;
   display: none;
   align-items: center;
   gap: 6px;
@@ -414,7 +421,8 @@
   font-weight: 600;
   pointer-events: auto;
 }
-.docked .dockToggle {
+.dock:hover .dockToggle,
+.dockToggle:focus-visible {
   display: inline-flex;
 }
 

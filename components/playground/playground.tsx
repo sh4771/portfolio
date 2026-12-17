@@ -530,10 +530,10 @@ export function Playground() {
       const mobile = w <= 760
       const heroH = heroRef.current?.offsetHeight ?? h
       const p = smoothstep(scrollY / (heroH * 0.76))
-      const size = mobile ? Math.min(w * 0.96, 420) : Math.min(w * 0.5, h * 0.82, 700)
+      const size = mobile ? Math.min(w * 0.9, 420) : Math.min(w * 0.5, h * 0.78, 640)
       const fixedSize = mobile ? 107 : 127
-      const cx = mobile ? w * 0.53 : w * 0.73
-      const cy = mobile ? Math.min(h * 0.74, heroH - 130) : h * 0.5
+      const cx = w * 0.5
+      const cy = h * 0.47
       const dockX = w - (mobile ? 56 : 80)
       const dockY = h - (mobile ? 150 : 110)
       const intro = reduce.matches ? 1 : smoothstep((performance.now() - introStart) / 1150)
@@ -564,7 +564,7 @@ export function Playground() {
         setPlayerVisible(showPlayer)
       }
       const toggle = dock.querySelector(`.${s.dockToggle}`) as HTMLElement | null
-      if (toggle) toggle.style.transform = isDocked ? `scale(${Math.min(5, 1 / scale)})` : ""
+      if (toggle) toggle.style.transform = `scale(${Math.min(5, 1 / scale)})`
       if (toggle) toggle.style.transformOrigin = "bottom right"
 
       if (prog && gl && (!reduce.matches || frame % 6 === 0)) {
@@ -591,6 +591,26 @@ export function Playground() {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let cancelled = false
+    const stop = () => (cancelled = true)
+    window.addEventListener("wheel", stop, { passive: true, once: true })
+    window.addEventListener("touchstart", stop, { passive: true, once: true })
+    window.addEventListener("keydown", stop, { once: true })
+    const id = setTimeout(() => {
+      if (cancelled || window.scrollY > 10) return
+      const el = document.getElementById("experiments")
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 40, behavior: "smooth" })
+    }, 2200)
+    return () => {
+      clearTimeout(id)
+      window.removeEventListener("wheel", stop)
+      window.removeEventListener("touchstart", stop)
+      window.removeEventListener("keydown", stop)
+    }
   }, [])
 
   // ---- the project window ----
@@ -651,43 +671,21 @@ export function Playground() {
         <span />
       </div>
 
-      <section ref={heroRef} className={s.hero}>
-        <div className={`${s.col} w-full`}>
-          <div className={s.heroCopy}>
-            <p className={s.eyebrow}>
-              <span className={s.liveDot} />A little space for curiosity
-            </p>
-            <h1 className={s.h1}>
-              Serious
-              <br />
-              about <em>play.</em>
-            </h1>
-            <p className={s.heroLead}>
-              Design doesn&apos;t always need a reason.
-              <br />
-              Sometimes, it just needs a beat.
-            </p>
-            <button type="button" className={s.soundBtn} onClick={toggleSound}>
-              <span aria-hidden>{muted ? "▶" : "♪"}</span>
-              <span>{muted ? "Turn on the sound" : "Mute the sound"}</span>
-            </button>
-            <span className={s.heroNote}>Headphones make it better.</span>
-          </div>
-        </div>
-        <a className={s.scrollCue} href="#experiments">
-          <i /> Scroll to play
-        </a>
-      </section>
+      {/* Cover: just the blob, dancing on its own. */}
+      <section ref={heroRef} className={s.hero} aria-label="Playground cover" />
 
       <section id="experiments" className={`${s.col} ${s.experiments}`}>
         <div className={s.sectionTop}>
           <div>
-            <p className={s.eyebrow}>The experiments</p>
-            <h2 className={s.h2}>
-              What if<em>.</em>
-            </h2>
+            <p className={s.eyebrow}>Playground</p>
+            <h1 className={s.h2}>
+              An interactive collection of my creative <em>experiments.</em>
+            </h1>
           </div>
-          <p className={s.intro}>Pick a project to open it and change the mood of the space. Each one has its own soundtrack.</p>
+          <p className={s.intro}>
+            Turn on the sound, scroll to explore, and open any project to experience its own rhythm, color, and atmosphere. Hover over the
+            dancing blob to control the sound.
+          </p>
         </div>
 
         <div className={s.moodBar}>
@@ -708,9 +706,6 @@ export function Playground() {
               Back to the theme
             </button>
           ) : null}
-          <button type="button" className={s.pill} onClick={toggleSound}>
-            {muted ? "Enable sound" : "Mute sound"}
-          </button>
         </div>
 
         <div className={s.grid}>
@@ -782,7 +777,7 @@ export function Playground() {
         </div>
       </section>
 
-      <div ref={dockRef} className={`${s.dock} ${docked ? s.docked : ""}`} onClick={() => docked && toggleSound()} aria-hidden={!docked}>
+      <div ref={dockRef} className={`${s.dock} ${docked ? s.docked : ""}`} onClick={toggleSound} title={muted ? "Turn on the sound" : "Mute the sound"}>
         <div className={s.halo} />
         <canvas ref={canvasRef} width={300} height={300} aria-label="Music-reactive blob" />
         <div className={s.fallback} />
@@ -795,7 +790,7 @@ export function Playground() {
           }}
           aria-label={muted ? "Enable sound" : "Mute sound"}
         >
-          {muted ? "♪ Enable sound" : "♫ Mute"}
+          {muted ? "♪ Turn on the sound" : "♫ Mute"}
         </button>
       </div>
 
