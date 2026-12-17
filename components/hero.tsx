@@ -1,244 +1,99 @@
 "use client"
 
-import { YarnFlower } from "@/components/yarn-flower"
-import { useEffect, useRef, useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { useEffect, useRef } from "react"
+import s from "./hero.module.css"
 
-const STATS = [
-  { num: "10+", label: "features shipped" },
-  { num: "5+", label: "projects led end to end" },
-  { num: "5+", label: "years across design, art, and research" },
-]
+/* eslint-disable @next/next/no-img-element */
 
-/** Where each stat lands, relative to the flower's center (desktop / phone). */
-// Desktop: the flower sits right of the intro text and its stats fan out in an arc above it.
-const SPOTS_DESKTOP = [
-  { x: -205, y: -96, r: -6 },
-  { x: -55, y: -168, r: 0 },
-  { x: 100, y: -112, r: 6 },
-]
-const SPOTS_MOBILE = [
-  { x: -112, y: -125, r: -6 },
-  { x: 0, y: -195, r: 0 },
-  { x: 112, y: -125, r: 6 },
-]
-
-function OrganizationIcon({ domain }: { domain: string }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
+function MetaLink({ href, children }: { href: string; children: string }) {
   return (
-    <img
-      src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
-      alt=""
-      aria-hidden="true"
-      onError={() => setFailed(true)}
-      className="mr-[0.2em] inline-block h-4 w-4 align-[-0.2em] object-contain"
-    />
-  )
-}
-
-function MetaLink({ href, domain, children }: { href: string; domain: string; children: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="ml-[0.25em] whitespace-nowrap transition-colors duration-200 ease-out hover:text-foreground"
-    >
-      <OrganizationIcon domain={domain} />
-      {children}
+    <a href={href} target="_blank" rel="noreferrer" className={s.link}>
+      @{children}
     </a>
   )
 }
 
-function FlowerStats() {
-  const [open, setOpen] = useState(false)
-  const [mobile, setMobile] = useState(false)
-  const lastPointer = useRef<string>("mouse")
+export function Hero() {
+  const ref = useRef<HTMLElement>(null)
 
+  // The gradient leans toward the cursor and drifts up as you scroll into the work.
   useEffect(() => {
-    const mql = window.matchMedia("(max-width: 1023px)")
-    const update = () => setMobile(mql.matches)
-    update()
-    mql.addEventListener("change", update)
-    return () => mql.removeEventListener("change", update)
+    const el = ref.current
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let raf = 0
+    let mx = 0
+    let my = 0
+    let cx = 0
+    let cy = 0
+    const tick = () => {
+      cx += (mx - cx) * 0.06
+      cy += (my - cy) * 0.06
+      const sc = Math.min(window.scrollY / window.innerHeight, 1.2)
+      el.style.setProperty("--mx", cx.toFixed(3))
+      el.style.setProperty("--my", cy.toFixed(3))
+      el.style.setProperty("--sc", sc.toFixed(3))
+      raf = Math.abs(mx - cx) + Math.abs(my - cy) > 0.001 ? requestAnimationFrame(tick) : 0
+    }
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return
+      mx = e.clientX / window.innerWidth - 0.5
+      my = e.clientY / window.innerHeight - 0.5
+      kick()
+    }
+    window.addEventListener("pointermove", onMove, { passive: true })
+    window.addEventListener("scroll", kick, { passive: true })
+    kick()
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("scroll", kick)
+    }
   }, [])
 
-  const spots = mobile ? SPOTS_MOBILE : SPOTS_DESKTOP
-
   return (
-    <div className="relative mx-auto h-[300px] w-full lg:h-[230px] lg:w-[380px]">
-      {/* Flower: turns clockwise only while hovered (pauses in place), stats bloom around it */}
-      <div className="absolute left-1/2 top-[230px] -translate-x-1/2 -translate-y-1/2 lg:top-[110px]">
-        <button
-          type="button"
-          aria-label={open ? "Hide highlights" : "Show highlights"}
-          aria-expanded={open}
-          onPointerEnter={(e) => {
-            lastPointer.current = e.pointerType
-            if (e.pointerType === "mouse") setOpen(true)
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse") setOpen(false)
-          }}
-          onPointerDown={(e) => {
-            lastPointer.current = e.pointerType
-          }}
-          onClick={() => {
-            if (lastPointer.current !== "mouse") setOpen((v) => !v)
-          }}
-          onFocus={(e) => {
-            // Keyboard focus opens it; a tap is handled by onClick instead.
-            if (e.currentTarget.matches(":focus-visible")) setOpen(true)
-          }}
-          onBlur={() => setOpen(false)}
-          className="relative block h-[120px] w-[120px] cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:h-[148px] lg:w-[148px]"
-        >
-          <span
-            className="block h-full w-full transition-transform duration-500 ease-out"
-            style={{ transform: `scale(${open ? 1.06 : 1})` }}
-          >
-            <img
-              src="/images/flower.png"
-              alt=""
-              draggable={false}
-              className="flower-spin block h-full w-full select-none"
-              style={{ animationPlayState: open ? "running" : "paused" }}
-            />
-          </span>
-        </button>
-
-        {STATS.map((s, i) => {
-          const spot = spots[i]
-          const delay = open ? 100 + i * 90 : (2 - i) * 40
-          return (
-            <div
-              key={s.label}
-              aria-hidden={!open}
-              className="pointer-events-none absolute left-1/2 top-1/2 flex flex-col items-center whitespace-nowrap"
-              style={{
-                transform: open
-                  ? `translate(calc(-50% + ${spot.x}px), calc(-50% + ${spot.y}px)) rotate(${spot.r}deg) scale(1)`
-                  : "translate(-50%, -50%) rotate(0deg) scale(0.3)",
-                opacity: open ? 1 : 0,
-                transition: `transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms, opacity 300ms ease ${delay}ms`,
-              }}
-            >
-              <span className="text-3xl font-extrabold leading-none tracking-tight text-foreground/50 lg:text-5xl">
-                {s.num}
-              </span>
-              <span className="mt-1 w-[175px] whitespace-normal text-center text-sm font-semibold leading-snug text-foreground lg:w-[170px] lg:text-base">{s.label}</span>
-            </div>
-          )
-        })}
+    <section ref={ref} className={s.hero}>
+      <div className={s.sky} aria-hidden="true">
+        <span className={`${s.blob} ${s.b1}`} />
+        <span className={`${s.blob} ${s.b2}`} />
+        <span className={`${s.blob} ${s.b3}`} />
+        <span className={`${s.blob} ${s.b4}`} />
+        <span className={s.grain} />
       </div>
 
-      <p
-        className="absolute left-1/2 top-[310px] -translate-x-1/2 text-[11px] tracking-[0.14em] text-text-muted transition-opacity duration-300 lg:top-[200px]"
-        style={{ opacity: open ? 0 : 1 }}
-      >
-        {mobile ? "TAP ME" : "HOVER ME"}
-      </p>
-    </div>
-  )
-}
-
-export function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const sectionRef = useRef<HTMLElement>(null)
-  const [showScrollHint, setShowScrollHint] = useState(true)
-
-  useEffect(() => {
-    const children = containerRef.current?.querySelectorAll("[data-animate]")
-    if (!children) return
-
-    children.forEach((el, i) => {
-      const htmlEl = el as HTMLElement
-      htmlEl.style.opacity = "0"
-      htmlEl.style.transform = "translateY(12px)"
-      htmlEl.style.transition = `opacity 0.6s ease ${i * 0.1}s, transform 0.6s ease ${i * 0.1}s`
-
-      requestAnimationFrame(() => {
-        htmlEl.style.opacity = "1"
-        htmlEl.style.transform = "translateY(0)"
-      })
-    })
-  }, [])
-
-  useEffect(() => {
-    const onScroll = () => {
-      const section = sectionRef.current
-      if (!section) return
-      const { bottom } = section.getBoundingClientRect()
-      setShowScrollHint(bottom > window.innerHeight * 0.5)
-    }
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-
-  return (
-    <section ref={sectionRef} className="relative overflow-x-clip pt-32 pb-16 lg:pt-40 lg:pb-20">
-      {/* One row on desktop: intro on the left, the yarn flower on the right. */}
-      <div ref={containerRef} className="site-col text-center lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:items-center lg:gap-10 lg:text-left">
-        <div data-animate className="lg:order-last">
-          <YarnFlower />
-        </div>
-
-        <div>
-        <h1 data-animate className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground lg:mt-0 lg:text-[2.75rem]">
-          Hi, I&apos;m Violet Hyun
+      <div className={`site-col ${s.copy}`}>
+        <h1 className={s.h1}>
+          <span className={s.rise} style={{ "--i": 0 } as React.CSSProperties}>
+            Hi, I&apos;m
+          </span>{" "}
+          <span className={s.face}>
+            <img src="/images/about-photo.png" alt="Violet Hyun" />
+            <i className={s.shine} aria-hidden="true" />
+          </span>{" "}
+          <span className={s.rise} style={{ "--i": 1 } as React.CSSProperties}>
+            Violet Hyun
+          </span>
         </h1>
 
-        <p data-animate className="mt-2 text-xl font-normal leading-snug tracking-tight text-foreground">
+        <p className={`${s.sub} ${s.rise}`} style={{ "--i": 2 } as React.CSSProperties}>
           I make complex information more approachable for everyone.
         </p>
 
-        <p
-          data-animate
-          className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-base text-foreground/50 lg:justify-start"
-        >
+        <p className={`${s.meta} ${s.rise}`} style={{ "--i": 3 } as React.CSSProperties}>
           <span>
-            {"Now @"}
-            <MetaLink href="https://www.vendelux.com/" domain="vendelux.com">
-              Vendelux
-            </MetaLink>
+            Now <MetaLink href="https://www.vendelux.com/">Vendelux</MetaLink>
           </span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className={s.dot}>
+            ·
+          </span>
           <span>
-            {"Computational Design Practices @"}
-            <MetaLink
-              href="https://www.arch.columbia.edu/programs/15-m-s-computational-design-practices"
-              domain="columbia.edu"
-            >
-              Columbia
-            </MetaLink>
+            Computational Design Practices{" "}
+            <MetaLink href="https://www.arch.columbia.edu/programs/15-m-s-computational-design-practices">Columbia</MetaLink>
           </span>
         </p>
-        </div>
       </div>
-
-      <style jsx>{`
-        .scroll-arrow {
-          animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(6px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .scroll-arrow {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   )
 }
