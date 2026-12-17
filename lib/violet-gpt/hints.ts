@@ -31,7 +31,9 @@ export const PAGE_HINTS: Record<string, string> = {
   "/work/along":
     "Along was a designathon team project. The team talked to 10 New York walkers and turned what they said into sidequests on the way.",
   "/playground":
-    "This is Violet's playground. Make a flower and plant it so the next visitor can find it 🌸",
+    "This is Violet's playground. Turn on the sound, then pick a project. Each one has its own soundtrack 🎧",
+  "/playground/garden":
+    "Make a flower and plant it so the next visitor can find it 🌸",
   "/work/restaurant-bot":
     "Restaurant Bot is pure love of the game: a live p5.js chatbot Violet built at NYU for the fun of making it.",
 }

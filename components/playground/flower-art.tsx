@@ -8,7 +8,8 @@ type Art = Pick<Flower, "petals" | "shape" | "layers" | "color" | "color2" | "ce
 /** Small deterministic wobble so petals look grown, not stamped. */
 const jitter = (k: number, salt: number) => {
   const x = Math.sin(k * 12.9898 + salt * 78.233) * 43758.5453
-  return x - Math.floor(x)
+  // Rounded so server and browser (whose sin can differ in the last digits) draw the same flower.
+  return Math.round((x - Math.floor(x)) * 1e6) / 1e6
 }
 
 /** Very pale petals take their outline and veins from the center color, so they stay visible. */
@@ -115,7 +116,7 @@ export function FlowerArt({ f, className, title, ...svg }: { f: Art; className?:
           Array.from({ length: t.count }, (_, k) => {
             const rot = k * step + t.offset + (jitter(k, ti) - 0.5) * 8
             const sc = t.scale * (0.94 + jitter(k, ti + 3) * 0.1)
-            return <use key={`${ti}-${k}`} href={`#${pet(ti)}`} transform={`rotate(${rot}) scale(${sc})`} />
+            return <use key={`${ti}-${k}`} href={`#${pet(ti)}`} transform={`rotate(${Math.round(rot * 1000) / 1000}) scale(${Math.round(sc * 1e4) / 1e4})`} />
           }),
         )
       )}
@@ -125,8 +126,9 @@ export function FlowerArt({ f, className, title, ...svg }: { f: Art; className?:
       {Array.from({ length: stamens }, (_, k) => {
         const a = (k / stamens) * Math.PI * 2 + jitter(k, 9) * 0.3
         const len = 0.12 + jitter(k, 11) * 0.16
-        const x = Math.cos(a) * len
-        const y = Math.sin(a) * len
+        // Rounded so the server and browser render the same numbers.
+        const x = Math.round(Math.cos(a) * len * 1e5) / 1e5
+        const y = Math.round(Math.sin(a) * len * 1e5) / 1e5
         return (
           <g key={k}>
             <line x1={0} y1={0} x2={x} y2={y} stroke={f.center} strokeOpacity={0.55} strokeWidth={0.006} />

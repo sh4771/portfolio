@@ -81,7 +81,9 @@ export function FlowerStudio() {
   // Draw and Build start from a random one, and the dice picks another.
   const [inspo, setInspo] = useState("")
   const [genus, setGenus] = useState("Viola")
-  const [signHint] = useState(() => SIGN_EXAMPLES[Math.floor(Math.random() * SIGN_EXAMPLES.length)])
+  // Start on the first example so server and browser match, then pick a random one.
+  const [signHint, setSignHint] = useState(SIGN_EXAMPLES[0])
+  useEffect(() => setSignHint(SIGN_EXAMPLES[Math.floor(Math.random() * SIGN_EXAMPLES.length)]), [])
   useEffect(() => {
     setInspo(randomInspiration())
     setGenus(randomGenus())
