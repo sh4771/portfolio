@@ -209,7 +209,7 @@ function Words() {
 }
 
 /* Orbs: tap one and it grows in place into a big window with its story; the others shrink beside it. */
-function Vision() {
+function Vision({ onActive }: { onActive: (k: Key | null) => void }) {
   const [hover, setHover] = useState<Key | null>(null)
   const [active, setActive] = useState<Key | null>(null)
   const [shown, setShown] = useState(false)
@@ -254,6 +254,7 @@ function Vision() {
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const activeRef = useRef<Key | null>(null)
   activeRef.current = active
+  useEffect(() => onActive(active), [active, onActive])
 
   const zoom = useCallback((k: Key, center = false) => {
     if (activeRef.current === k) return
@@ -459,13 +460,42 @@ function useDepth(ref: React.RefObject<HTMLDivElement | null>) {
   }, [ref])
 }
 
+/* Page-wide color: plain at the top, a soft dusk on My Vision, then the open orb's own gradient. */
+const MOODS: Record<"vision" | Key, string> = {
+  vision: "linear-gradient(180deg, rgba(236,229,247,0) 0%, #ece5f7 18%, #e2d8f1 60%, #efe4ef 100%)",
+  home: "linear-gradient(155deg, #26325e 0%, #4d3f72 40%, #8a5a78 75%, #c4836e 100%)",
+  community: "linear-gradient(150deg, #5e2630 0%, #3b4c78 45%, #4f7ea6 80%, #8eb6d2 100%)",
+  food: "linear-gradient(140deg, #3f1a20 0%, #5e3133 40%, #7d4d3e 72%, #8f7d55 100%)",
+}
+
+function useInVision() {
+  const [inVision, setIn] = useState(false)
+  useEffect(() => {
+    const el = document.getElementById("vision")
+    if (!el) return
+    const io = new IntersectionObserver((es) => es.forEach((e) => setIn(e.isIntersecting)), { rootMargin: "-40% 0px -40% 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return inVision
+}
+
 export function AboutExperience() {
   const ref = useRef<HTMLDivElement>(null)
   useDepth(ref)
+  const [open, setOpen] = useState<Key | null>(null)
+  const onActive = useCallback((k: Key | null) => setOpen(k), [])
+  const inVision = useInVision()
+  const mood: keyof typeof MOODS | null = inVision ? (open ?? "vision") : null
   return (
-    <div ref={ref} className={s.page}>
+    <div ref={ref} className={s.page} data-tone={mood && mood !== "vision" ? "dark" : undefined}>
+      <div className={s.mood} aria-hidden>
+        {(Object.keys(MOODS) as (keyof typeof MOODS)[]).map((m) => (
+          <span key={m} style={{ background: MOODS[m], opacity: mood === m ? 1 : 0 }} />
+        ))}
+      </div>
       <Words />
-      <Vision />
+      <Vision onActive={onActive} />
       <Experience />
     </div>
   )
