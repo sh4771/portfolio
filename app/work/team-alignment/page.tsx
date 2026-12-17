@@ -91,7 +91,7 @@ export default function Page() {
               src="who-knows.webp"
               alt="A grid of four product changes showing which of PM, designer, engineer and user knew about each one"
               w={1800}
-              h={798}
+              h={720}
               caption="Who knows what? An illustrative reconstruction of my Vendelux experience."
             />
           </Section>
