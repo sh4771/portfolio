@@ -677,32 +677,12 @@ export function Playground() {
       <section id="experiments" className={`${s.col} ${s.experiments}`}>
         <div className={s.sectionTop}>
           <h1 className={s.brief}>
-            An interactive collection of my creative <em>experiments</em>
+            An interactive collection of my creative experiments
           </h1>
           <p className={s.intro}>
             Turn on the sound, scroll to explore, and open any project to experience its own rhythm, color, and atmosphere. Hover over the
             dancing blob to control the sound.
           </p>
-        </div>
-
-        <div className={s.moodBar}>
-          <div className={`${s.eq} ${playing ? s.playing : ""}`} aria-hidden>
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={s.moodDetails}>
-            <p className={s.moodLabel}>{mood === "home" ? "Playground soundtrack" : `${MOODS[mood]?.title} soundtrack`}</p>
-            <p className={s.moodTitle}>{track.track}</p>
-            <p className={s.moodText}>{track.file ? "Your song · audio-reactive" : `${track.genre} · ${track.bpm} BPM`}</p>
-          </div>
-          {mood !== "home" || track.file ? (
-            <button type="button" className={s.pill} onClick={() => selectMood("home")}>
-              Back to the theme
-            </button>
-          ) : null}
         </div>
 
         <div className={s.grid}>
@@ -727,9 +707,6 @@ export function Playground() {
                   </p>
                   <p className={s.cardTitle}>{p.title}</p>
                   {p.subtitle ? <p className={s.cardSub}>{p.subtitle}</p> : null}
-                  <p className={s.cardMood}>
-                    ♫ {p.track} · {p.genre}
-                  </p>
                 </div>
                 <span className={s.selectIcon} aria-hidden>
                   {mood === p.key ? "♫" : "+"}
