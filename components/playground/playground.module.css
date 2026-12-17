@@ -154,12 +154,18 @@
   padding-block: 80px 80px;
 }
 .sectionTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 40px;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
+}
+/* Same size as "Show me featured work" on the homepage. */
+.brief {
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.brief em {
+  font-style: normal;
+  color: var(--violet);
 }
 .h2 {
   margin-top: 14px;
@@ -170,8 +176,9 @@
   font-weight: 500;
 }
 .intro {
-  max-width: 400px;
-  font-size: 16px;
+  margin-top: 6px;
+  max-width: 640px;
+  font-size: 14px;
   line-height: 1.55;
   color: color-mix(in oklab, var(--foreground) 72%, transparent);
 }

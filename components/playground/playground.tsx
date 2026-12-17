@@ -676,12 +676,9 @@ export function Playground() {
 
       <section id="experiments" className={`${s.col} ${s.experiments}`}>
         <div className={s.sectionTop}>
-          <div>
-            <p className={s.eyebrow}>Playground</p>
-            <h1 className={s.h2}>
-              An interactive collection of my creative <em>experiments.</em>
-            </h1>
-          </div>
+          <h1 className={s.brief}>
+            An interactive collection of my creative <em>experiments</em>
+          </h1>
           <p className={s.intro}>
             Turn on the sound, scroll to explore, and open any project to experience its own rhythm, color, and atmosphere. Hover over the
             dancing blob to control the sound.
