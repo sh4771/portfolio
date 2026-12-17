@@ -199,14 +199,10 @@ export function Playground() {
     lastOnset: -99,
   })
 
-  // Dark page chrome only while the playground is on screen.
+  // Stop the music when leaving the page.
   useEffect(() => {
-    document.body.classList.add("pg-dark")
-    document.documentElement.classList.add("pg-page")
+    const e = engine.current
     return () => {
-      document.body.classList.remove("pg-dark")
-      document.documentElement.classList.remove("pg-page")
-      const e = engine.current
       e.ctx?.close().catch(() => {})
     }
   }, [])
@@ -650,8 +646,10 @@ export function Playground() {
   const playing = started && !muted
 
   return (
-    <div ref={rootRef} className={s.root}>
-      <div className={s.atmosphere} aria-hidden />
+    <div ref={rootRef} className={`${s.root} ${mood !== "home" ? s.tinted : ""}`}>
+      <div className={s.atmosphere} aria-hidden>
+        <span />
+      </div>
 
       <section ref={heroRef} className={s.hero}>
         <div className={`${s.col} w-full`}>
