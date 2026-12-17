@@ -94,6 +94,30 @@ const ORBS: Record<"home" | "community" | "food", Orb> = {
 type Key = keyof typeof ORBS
 const KEYS = Object.keys(ORBS) as Key[]
 
+/* Collage slots, in % of the square stage: position, width, tilt, aspect ratio. */
+type Slot = { x: number; y: number; w: number; r: number; ar: string; z?: number; tape?: boolean }
+const LAYOUT: Record<Key, Slot[]> = {
+  home: [{ x: 12, y: 16, w: 74, r: -3, ar: "4 / 3", tape: true }],
+  community: [
+    { x: 4, y: 4, w: 60, r: -4, ar: "4 / 3", tape: true },
+    { x: 60, y: 0, w: 36, r: 6, ar: "1 / 1" },
+    { x: 2, y: 50, w: 34, r: 5, ar: "3 / 4", z: 6 },
+    { x: 34, y: 46, w: 36, r: -5, ar: "1 / 1", tape: true },
+    { x: 66, y: 40, w: 32, r: 4, ar: "3 / 4" },
+  ],
+  food: [
+    { x: 22, y: 8, w: 46, r: -3, ar: "4 / 5", z: 9, tape: true },
+    { x: 0, y: 2, w: 28, r: -7, ar: "1 / 1" },
+    { x: 66, y: 0, w: 30, r: 6, ar: "1 / 1", tape: true },
+    { x: 70, y: 32, w: 28, r: -4, ar: "1 / 1" },
+    { x: 2, y: 34, w: 26, r: 5, ar: "1 / 1" },
+    { x: 66, y: 64, w: 30, r: 3, ar: "1 / 1", z: 10 },
+    { x: 0, y: 64, w: 30, r: -5, ar: "1 / 1", z: 10, tape: true },
+    { x: 30, y: 70, w: 26, r: 7, ar: "1 / 1", z: 11 },
+    { x: 46, y: 74, w: 24, r: -6, ar: "1 / 1", z: 12 },
+  ],
+}
+
 type Job = { when: string; co: string; role: string; about?: string; bullets: string[] }
 
 /* From Violet's resume (Dec 2026). Numbers in **stars** render bold. */
@@ -296,7 +320,7 @@ function Vision() {
         {KEYS.map((k, idx) => {
           const it = ORBS[k]
           const isActive = active === k
-          const [main, ...sats] = it.pics
+          const [main] = it.pics
           return (
             <div
               key={k}
@@ -329,18 +353,30 @@ function Vision() {
                     />
                   )}
                 </div>
-                {/* The rest of the photos sit in a tidy row under the circle. */}
-                <div className={s.sats} aria-hidden={!isActive}>
-                  {sats.map(([src, alt], i) => (
-                    <img
-                      key={src}
-                      src={`${IMG}/${src}`}
-                      alt={isActive ? alt : ""}
-                      loading="lazy"
-                      className={s.sat}
-                      style={{ "--i": String(i) } as React.CSSProperties}
-                    />
-                  ))}
+                {/* Open: the photos become a pinned-up collage in the circle's place. */}
+                <div className={s.collage} aria-hidden={!isActive}>
+                  {it.pics.map(([src, alt], i) => {
+                    const slot = LAYOUT[k][i]
+                    if (!slot) return null
+                    return (
+                      <figure
+                        key={src}
+                        className={`${s.snap} ${slot.tape ? s.tape : ""}`}
+                        style={
+                          {
+                            left: `${slot.x}%`,
+                            top: `${slot.y}%`,
+                            width: `${slot.w}%`,
+                            "--r": `${slot.r}deg`,
+                            "--i": String(i),
+                            zIndex: slot.z ?? i + 1,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <img src={`${IMG}/${src}`} alt={isActive ? alt : ""} loading="lazy" style={{ aspectRatio: slot.ar }} />
+                      </figure>
+                    )
+                  })}
                 </div>
               </div>
               <div className={s.txt} aria-hidden={!isActive} inert={!isActive}>

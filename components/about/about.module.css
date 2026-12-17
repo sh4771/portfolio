@@ -287,40 +287,62 @@
   transition: opacity 0.4s;
 }
 
-/* The other photos: a neat row of small circles under the open orb. */
-.sats {
-  display: none;
+/* Open: a pinned-up photo collage takes the circle's place. */
+.collage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
-.active .sats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  width: var(--D);
-  margin-top: 28px;
+.snap {
+  position: absolute;
+  margin: 0;
+  padding: 2.2% 2.2% 7%;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(40, 25, 70, 0.12), 0 18px 36px -18px rgba(40, 25, 70, 0.45);
+  rotate: var(--r);
+  opacity: 0;
+  scale: 1.25;
+  translate: 0 -24px;
+  transition: opacity 0.35s, scale 0.35s, translate 0.35s, rotate 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
 }
-.sat {
-  width: clamp(44px, 4.2vw, 56px);
-  aspect-ratio: 1;
-  border-radius: 50%;
+.snap img {
+  display: block;
+  width: 100%;
   object-fit: cover;
-  border: 2px solid #fff;
-  box-shadow: 0 8px 18px -10px rgba(60, 35, 110, 0.5);
-  transition: scale 0.3s cubic-bezier(0.2, 1.3, 0.3, 1);
-  animation: satIn 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) calc(0.45s + var(--i) * 0.05s) backwards;
+  border-radius: 1px;
+}
+/* A strip of washi tape on some of the photos. */
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  width: 34%;
+  height: 9%;
+  min-height: 16px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(214, 196, 245, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  mix-blend-mode: multiply;
+}
+.active .collage {
+  pointer-events: auto;
+}
+.active .snap {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition: opacity 0.4s calc(0.25s + var(--i) * 0.07s), scale 0.55s cubic-bezier(0.2, 1.25, 0.3, 1) calc(0.25s + var(--i) * 0.07s),
+    translate 0.55s cubic-bezier(0.2, 1.25, 0.3, 1) calc(0.25s + var(--i) * 0.07s), rotate 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
 }
 @media (hover: hover) {
-  .sat:hover {
-    scale: 1.6;
-    position: relative;
-    z-index: 2;
-  }
-}
-@keyframes satIn {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-    scale: 0.6;
+  .active .snap:hover {
+    rotate: 0deg;
+    scale: 1.06;
+    z-index: 20 !important;
+    transition: rotate 0.4s cubic-bezier(0.2, 1.2, 0.3, 1), scale 0.4s cubic-bezier(0.2, 1.2, 0.3, 1);
   }
 }
 
@@ -398,8 +420,8 @@
 
 /* Zoomed: one orb grows (photo inside, text beside), the others shrink to small bubbles. */
 .zoomed {
-  --D: min(520px, 64vh, 40vw);
-  min-height: calc(var(--D) + 120px);
+  --D: min(560px, 70vh, 42vw);
+  min-height: calc(var(--D) + 80px);
   align-items: center;
   justify-content: center;
 }
@@ -432,9 +454,12 @@
 .item.active .orb {
   width: var(--D);
   height: var(--D);
-  scale: 1;
-  animation: float 6s ease-in-out infinite alternate;
-  box-shadow: 0 60px 90px -50px rgba(70, 50, 120, 0.55);
+  scale: 0.4;
+  opacity: 0;
+  animation: none;
+  box-shadow: none;
+  transition: scale 0.6s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s, width 0.8s cubic-bezier(0.65, 0, 0.2, 1),
+    height 0.8s cubic-bezier(0.65, 0, 0.2, 1);
 }
 
 @keyframes float {
@@ -494,7 +519,7 @@
     --s: 236px;
   }
   .zoomed {
-    --D: 64vw;
+    --D: 88vw;
     gap: 24px;
   }
   .zoomed .item {
