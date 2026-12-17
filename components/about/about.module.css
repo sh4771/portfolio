@@ -140,9 +140,9 @@
   align-items: flex-start;
   gap: var(--gap);
   margin-top: 28px;
-  min-height: clamp(360px, 40vw, 520px);
 }
 .item {
+  position: relative;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -174,15 +174,19 @@
 .wait .item:nth-child(3) {
   transition-delay: 0.3s;
 }
+.stage {
+  position: relative;
+  flex: none;
+}
 .orb {
   position: relative;
   width: var(--s);
   height: var(--s);
-  border-radius: calc(var(--s) / 2);
+  border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 34px 60px -34px rgba(70, 50, 120, 0.6);
   transition: scale 0.7s cubic-bezier(0.2, 1.2, 0.3, 1), width 0.8s cubic-bezier(0.65, 0, 0.2, 1),
-    height 0.8s cubic-bezier(0.65, 0, 0.2, 1), border-radius 0.8s cubic-bezier(0.65, 0, 0.2, 1);
+    height 0.8s cubic-bezier(0.65, 0, 0.2, 1);
   animation: bob 7s ease-in-out infinite alternate;
 }
 .item:nth-child(2) .orb {
@@ -201,7 +205,8 @@
 }
 .sharp,
 .haze,
-.rim {
+.rim,
+.photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -230,10 +235,17 @@
   inset: 0;
   background: var(--tint);
 }
+.photo {
+  opacity: 0;
+  scale: 1.35;
+  filter: blur(14px);
+  transition: opacity 0.7s 0.15s, scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s, filter 0.9s 0.15s;
+}
 .rim {
+  z-index: 2;
+  pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.28) 92%, rgba(255, 255, 255, 0.6) 100%),
     radial-gradient(60% 34% at 36% 12%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
-  transition: opacity 0.6s;
 }
 .hit {
   position: absolute;
@@ -275,9 +287,116 @@
   transition: opacity 0.4s;
 }
 
-/* Zoomed: one orb grows into a window, the others shrink to small bubbles beside it. */
+/* Satellites: the other photos, as small floating moons around the open circle. */
+.sats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sat {
+  position: absolute;
+  width: calc(var(--D, 0px) * var(--z));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  translate: -50% -50%;
+  border: 3px solid #fff;
+  box-shadow: 0 18px 30px -16px rgba(60, 35, 110, 0.55);
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 0.5s, scale 0.7s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+.active .sat {
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(0.45s + var(--i) * 0.07s);
+  animation: moon 5s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+}
+@keyframes moon {
+  from {
+    transform: translate(-4px, -6px);
+  }
+  to {
+    transform: translate(5px, 7px);
+  }
+}
+
+/* Text sits beside the circle, never inside it. */
+.txt {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.kicker {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+.txt h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.txt p {
+  color: color-mix(in oklab, var(--ink) 78%, transparent);
+}
+.txt a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.txt a:hover {
+  color: var(--violet);
+}
+.txt ul {
+  width: 100%;
+}
+.txt li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--ink) 72%, transparent);
+}
+.txt li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.txt li b {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+.beli {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 6px 20px -10px rgba(60, 35, 110, 0.35);
+  text-decoration: none !important;
+}
+.beli img:first-child {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.beli img:last-child {
+  width: 190px;
+}
+
+/* Zoomed: one orb grows (photo inside, text beside), the others shrink to small bubbles. */
 .zoomed {
-  --D: min(760px, 84vh, calc(100vw - 2 * clamp(20px, 5vw, 64px) - 2 * (var(--small) + var(--gap))));
+  --D: min(520px, 64vh, 40vw);
+  min-height: calc(var(--D) + 120px);
   align-items: center;
   justify-content: center;
 }
@@ -301,162 +420,57 @@
   margin: 0;
 }
 .zoomed .item.active {
-  flex: 0 0 var(--D);
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(48px, 6vw, 96px);
+  padding: 0 clamp(8px, 2vw, 32px) 0 calc(var(--D) * 0.16);
 }
-/* The open orb stays a circle and keeps floating. */
 .item.active .orb {
   width: var(--D);
   height: var(--D);
-  border-radius: 50%;
   scale: 1;
-  container-type: size;
   animation: float 6s ease-in-out infinite alternate;
-  box-shadow: 0 60px 90px -50px rgba(70, 50, 120, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+  box-shadow: 0 60px 90px -50px rgba(70, 50, 120, 0.55);
+}
+.item.active .stage {
+  animation: float 6s ease-in-out infinite alternate;
+}
+.item.active .stage .orb {
+  animation: none;
 }
 @keyframes float {
   0% {
     translate: 0 -10px;
-    rotate: -0.6deg;
   }
   100% {
     translate: 0 12px;
-    rotate: 0.6deg;
   }
-}
-.item.active .haze::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 42% 46%, rgba(26, 14, 38, 0.66), rgba(26, 14, 38, 0.4) 72%, rgba(26, 14, 38, 0.2));
-}
-.item.active .label {
-  opacity: 0;
-  height: 0;
-  margin: 0;
 }
 .item.active .sharp {
   opacity: 0;
 }
-.item.active .rim {
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0.8;
-}
-.item.active .haze {
+.item.active .photo {
   opacity: 1;
+  scale: 1;
+  filter: none;
 }
-
-.panel {
-  position: absolute;
-  inset: 12.5%;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
-  gap: 4cqw;
-  align-items: center;
-  text-align: left;
-  color: #fff;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.active .panel {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 0.6s 0.45s;
-}
-.txt {
+.item.active .txt {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2cqw;
-  font-size: max(13px, 2.05cqw);
-  line-height: 1.5;
+  width: min(400px, 30vw);
+  animation: txtIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
 }
-.kicker {
-  font-size: max(12px, 1.8cqw);
-  opacity: 0.85;
+@keyframes txtIn {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
 }
-.txt h3 {
-  font-size: max(20px, 3.9cqw);
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  text-wrap: balance;
+.item.active .label {
+  display: none;
 }
-.txt a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.txt a:hover {
-  color: #e9dbff;
-}
-.txt ul {
-  width: 100%;
-}
-.txt li {
-  padding: 0.9cqw 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: max(11.5px, 1.7cqw);
-  line-height: 1.4;
-}
-.txt li b {
-  display: block;
-  font-weight: 600;
-}
-.pics {
-  display: grid;
-  gap: 1.2cqw;
-  height: 100%;
-}
-.pics img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  border-radius: 2.4cqw;
-}
-.p-food {
-  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
-}
-.p-food img:first-child {
-  grid-area: span 2 / span 2;
-}
-.p-home {
-  grid-template: 1fr / 1fr;
-}
-.p-home img {
-  object-position: 46% 30%;
-}
-.p-community {
-  grid-template: 1.15fr 1fr / repeat(6, minmax(0, 1fr));
-}
-.p-community img {
-  grid-column: span 2;
-}
-.p-community img:nth-child(-n + 2) {
-  grid-column: span 3;
-}
-.beli {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 14px 8px 8px;
-  border-radius: 32px;
-  background: #fff;
-  text-decoration: none !important;
-}
-.beli {
-  padding: 5px 10px 5px 5px;
-  gap: 8px;
-}
-.beli img:first-child {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-.beli img:last-child {
-  width: min(170px, 22cqw);
+.item.active .labelSub {
+  display: none;
 }
 
 @media (max-width: 760px) {
@@ -482,7 +496,8 @@
     --s: 236px;
   }
   .zoomed {
-    gap: 20px;
+    --D: 64vw;
+    gap: 24px;
   }
   .zoomed .item {
     --small: 64px;
@@ -493,42 +508,48 @@
   .zoomed .item.active {
     flex: none;
     width: 100%;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px 0 0;
   }
-  .zoomed {
-    --D: 100%;
-  }
-  .item.active .orb {
+  .item.active .txt {
     width: 100%;
-    height: auto;
-    border-radius: 32px;
-    container-type: normal;
-    animation: none;
   }
-  .panel {
-    position: relative;
-    inset: auto;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 28px 22px;
-  }
-  .txt {
-    gap: 12px;
-    font-size: 15px;
-  }
-  .txt h3 {
-    font-size: 24px;
-  }
-  .txt li {
-    padding: 7px 0;
-    font-size: 14px;
-  }
-  .pics {
-    height: 320px;
-    gap: 8px;
-  }
-  .pics img {
-    border-radius: 14px;
-  }
+}
+
+/* ---------- scroll depth ---------- */
+.words h1 {
+  transform-origin: 0 100%;
+  translate: 0 calc(var(--x, 0) * -70px);
+  scale: calc(1 - var(--x, 0) * 0.08);
+  opacity: calc(1 - var(--x, 0) * 0.75);
+  filter: blur(calc(var(--x, 0) * 3px));
+}
+.vision,
+.experience {
+  perspective: 1200px;
+}
+.vision > .h2,
+.experience .head {
+  translate: 0 calc((1 - var(--p, 1)) * 60px);
+  opacity: calc(0.2 + var(--p, 1) * 0.8);
+}
+.vision .orbs {
+  transform-origin: 50% 0;
+  transform: rotateX(calc((1 - var(--p, 1)) * 14deg)) translateZ(calc((1 - var(--p, 1)) * -140px));
+}
+.vision .item:not(.active) {
+  translate: 0 calc((1 - var(--p, 1)) * (90px + var(--k, 0) * 70px));
+}
+.row[data-rise] {
+  opacity: 0;
+  transform: translateY(40px) rotateX(10deg);
+  transform-origin: 50% 0;
+  transition: opacity 0.8s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.row[data-rise][data-in] {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- experience ---------- */
@@ -628,5 +649,9 @@
   .page *::before {
     animation: none !important;
     transition: none !important;
+  }
+  .row[data-rise] {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Order of the work grid below Vendelux when nothing is picked. */
-export const DEFAULT_ORDER = ["along", "along-xr", "passiton", "bloom", "reconcile", "cast"]
+export const DEFAULT_ORDER = ["passiton", "greener-routes", "team-alignment"]
 
 /** Fields a visitor can pick. Picking one shows only that field's work, each with a short reason. */
 /** Vendelux projects (pinned above the picker) that also belong to a field. */
@@ -21,7 +21,13 @@ export const VENDELUX_ALSO: Record<string, { slug: string; title: string; why: s
 
 export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] = [
   { label: "featured work", top: [] },
-  { label: "B2B / SaaS", top: [{ slug: "reconcile", why: "Finance ops workflow" }] },
+  {
+    label: "B2B / SaaS",
+    top: [
+      { slug: "team-alignment", why: "Project management for aligned teams" },
+      { slug: "reconcile", why: "Finance ops workflow" },
+    ],
+  },
   {
     label: "Spatial / XR",
     top: [
@@ -37,7 +43,13 @@ export const FIELDS: { label: string; top: { slug: string; why: string }[] }[] =
       { slug: "along", why: "Companion-led walking app" },
     ],
   },
-  { label: "Maps / data viz", top: [{ slug: "along", why: "Routes with sidequests" }] },
+  {
+    label: "Maps / data viz",
+    top: [
+      { slug: "greener-routes", why: "Routes ranked by green exposure" },
+      { slug: "along", why: "Routes with sidequests" },
+    ],
+  },
   {
     label: "Hardware / IoT",
     top: [

@@ -243,7 +243,7 @@ function Vision() {
     setActive(k)
     if (center) {
       setTimeout(() => {
-        const el = orbsRef.current?.querySelector(`[data-k="${k}"] .${s.orb}`)
+        const el = orbsRef.current?.querySelector(`[data-k="${k}"]`)
         el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })
       }, 520)
     }
@@ -268,7 +268,7 @@ function Vision() {
     const onWheel = (e: WheelEvent) => {
       const k = activeRef.current
       if (!k) return
-      const circle = (e.target as HTMLElement).closest(`.${s.active} .${s.orb}`)
+      const circle = (e.target as HTMLElement).closest(`.${s.active} .${s.stage}`)
       if (!circle) return
       const i = KEYS.indexOf(k)
       const dir = Math.sign(e.deltaY)
@@ -290,52 +290,76 @@ function Vision() {
   }, [zoom])
 
   return (
-    <section id="vision" className={`${s.section} ${s.vision}`}>
+    <section id="vision" data-depth className={`${s.section} ${s.vision}`}>
       <h2 className={s.h2}>My Vision</h2>
       <div ref={orbsRef} className={`${s.orbs} ${shown ? "" : s.wait} ${active ? s.zoomed : ""}`}>
-        {KEYS.map((k) => {
+        {KEYS.map((k, idx) => {
           const it = ORBS[k]
           const isActive = active === k
+          const [main, ...sats] = it.pics
           return (
             <div
               key={k}
               data-k={k}
+              style={{ "--k": String(idx) } as React.CSSProperties}
               className={`${s.item} ${isActive ? s.active : ""} ${!active && hover === k ? s.on : ""}`}
             >
-              <div className={s.orb}>
-                <img className={s.sharp} src={`${IMG}/o-${it.o}.jpg`} alt={it.alt} />
-                <span className={s.haze} style={{ "--tint": it.tint } as React.CSSProperties}>
-                  <img src={`${IMG}/b-${it.o}.jpg`} alt="" />
-                  <i />
-                </span>
-                <span className={s.rim} />
-                {!isActive && (
-                  <button
-                    className={s.hit}
-                    aria-label={`Open ${it.t}`}
-                    aria-expanded={false}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "mouse") return
-                      setHover(k)
-                      hoverOpen(k)
-                    }}
-                    onPointerLeave={hoverCancel}
-                    onFocus={() => setHover(k)}
-                    onClick={() => zoom(k, true)}
-                  />
-                )}
-                <div className={s.panel} aria-hidden={!isActive} inert={!isActive}>
-                  <div className={s.txt}>
-                    <p className={s.kicker}>{it.t}</p>
-                    <h3>{it.h}</h3>
-                    {it.body}
-                  </div>
-                  <div className={`${s.pics} ${s[`p-${k}`]}`}>
-                    {it.pics.map(([src, alt]) => (
-                      <img key={src} src={`${IMG}/${src}`} alt={alt} loading="lazy" />
-                    ))}
-                  </div>
+              <div className={s.stage}>
+                <div className={s.orb}>
+                  <img className={s.sharp} src={`${IMG}/o-${it.o}.jpg`} alt={it.alt} />
+                  <span className={s.haze} style={{ "--tint": it.tint } as React.CSSProperties}>
+                    <img src={`${IMG}/b-${it.o}.jpg`} alt="" />
+                    <i />
+                  </span>
+                  <img className={s.photo} src={`${IMG}/${main[0]}`} alt={isActive ? main[1] : ""} loading="lazy" />
+                  <span className={s.rim} />
+                  {!isActive && (
+                    <button
+                      className={s.hit}
+                      aria-label={`Open ${it.t}`}
+                      aria-expanded={false}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return
+                        setHover(k)
+                        hoverOpen(k)
+                      }}
+                      onPointerLeave={hoverCancel}
+                      onFocus={() => setHover(k)}
+                      onClick={() => zoom(k, true)}
+                    />
+                  )}
                 </div>
+                {/* The rest of the photos float around the circle like moons. */}
+                <div className={s.sats} aria-hidden={!isActive}>
+                  {sats.map(([src, alt], i) => {
+                    const n = sats.length
+                    // Spread along the left side of the circle, keeping the right side clear for the text.
+                    const span = n > 4 ? 250 : 170
+                    const a = ((180 - span / 2 + (span / Math.max(n - 1, 1)) * i) * Math.PI) / 180
+                    return (
+                      <img
+                        key={src}
+                        src={`${IMG}/${src}`}
+                        alt={isActive ? alt : ""}
+                        loading="lazy"
+                        className={s.sat}
+                        style={
+                          {
+                            left: `${(50 + Math.cos(a) * 52).toFixed(2)}%`,
+                            top: `${(50 - Math.sin(a) * 52).toFixed(2)}%`,
+                            "--i": String(i),
+                            "--z": n > 4 ? "0.2" : "0.27",
+                          } as React.CSSProperties
+                        }
+                      />
+                    )
+                  })}
+                </div>
+              </div>
+              <div className={s.txt} aria-hidden={!isActive} inert={!isActive}>
+                <p className={s.kicker}>{it.t}</p>
+                <h3>{it.h}</h3>
+                {it.body}
               </div>
               <h3 className={s.label}>{it.t}</h3>
               <p className={s.labelSub}>{it.sub}</p>
@@ -349,7 +373,7 @@ function Vision() {
 
 function Experience() {
   return (
-    <section id="experience" className={`${s.section} ${s.experience}`}>
+    <section id="experience" data-depth className={`${s.section} ${s.experience}`}>
       <div className={s.head}>
         <h2 className={s.h2}>My Experience</h2>
         <a className={s.get} href={RESUME_PDF} download aria-label="Download my resume" title="Download my resume">
@@ -360,7 +384,7 @@ function Experience() {
       </div>
       <div>
         {JOBS.map((j) => (
-          <article key={j.co} className={s.row}>
+          <article key={j.co} data-rise className={s.row}>
             <time>{j.when}</time>
             <div>
               <h3>{j.co}</h3>
@@ -385,9 +409,44 @@ function Experience() {
   )
 }
 
+/* Scroll depth: the intro recedes as you leave it, and each section rises out of the page as it arrives. */
+function useDepth(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const root = ref.current
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let raf = 0
+    const run = () => {
+      raf = 0
+      const vh = window.innerHeight
+      root.style.setProperty("--x", Math.min(Math.max(window.scrollY / vh, 0), 1).toFixed(3))
+      root.querySelectorAll<HTMLElement>("[data-depth]").forEach((el) => {
+        const r = el.getBoundingClientRect()
+        const p = Math.min(Math.max((vh - r.top) / (vh * 0.85), 0), 1)
+        el.style.setProperty("--p", p.toFixed(3))
+      })
+      root.querySelectorAll<HTMLElement>("[data-rise]").forEach((el) => {
+        if (el.getBoundingClientRect().top < vh * 0.9) el.dataset.in = ""
+      })
+    }
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(run)
+    }
+    run()
+    window.addEventListener("scroll", kick, { passive: true })
+    window.addEventListener("resize", kick)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("scroll", kick)
+      window.removeEventListener("resize", kick)
+    }
+  }, [ref])
+}
+
 export function AboutExperience() {
+  const ref = useRef<HTMLDivElement>(null)
+  useDepth(ref)
   return (
-    <div className={s.page}>
+    <div ref={ref} className={s.page}>
       <Words />
       <Vision />
       <Experience />

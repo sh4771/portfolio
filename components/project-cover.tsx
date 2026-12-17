@@ -213,7 +213,32 @@ export function ProjectCover({ spec, alt, large = false, hero = false, className
 }
 
 /** Year + title under a cover, like a product gallery. */
-export function CoverMeta({ year, title, readMins, extra }: { year: string; title: string; readMins?: number; extra?: React.ReactNode }) {
+export function CoverMeta({
+  year,
+  title,
+  readMins,
+  extra,
+  context,
+  company,
+}: {
+  year: string
+  title: string
+  readMins?: number
+  extra?: React.ReactNode
+  context?: string
+  company?: string
+}) {
+  if (context) {
+    return (
+      <div className="mt-3 space-y-1">
+        <p className="text-sm text-foreground/50">
+          {year} <span className="px-1 text-foreground/25">|</span> {context}
+        </p>
+        <h3 className="text-[15px] font-medium leading-snug tracking-tight text-foreground/90 transition-colors group-hover:text-foreground">{title}</h3>
+        {company ? <p className="text-sm font-medium text-foreground/55">{company}</p> : null}
+      </div>
+    )
+  }
   return (
     <div className="mt-3 space-y-0.5">
       <p className="text-sm text-foreground/45">

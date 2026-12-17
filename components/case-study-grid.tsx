@@ -33,6 +33,11 @@ export interface CaseStudy {
   video?: string
   mockupFrame?: string
   mockupBounds?: { left: number; right: number; top: number; bottom: number }
+  /** Card meta: "2026 | context", then the title, then the company. */
+  context?: string
+  company?: string
+  /** Case study not published yet: the card shows without a link. */
+  soon?: boolean
   /** Featured projects span the full grid row with a wider frame. */
   featured?: boolean
   /** Shown as a bento: the main card plus one tile per sub-project. */
@@ -57,6 +62,8 @@ const projects: CaseStudy[] = [
     description:
       "At Vendelux I support product UI and system design on an AI-powered B2B event intelligence platform that helps teams identify high-ROI conferences, pre-book qualified meetings, and connect event spend to pipeline in Salesforce and HubSpot.",
     tags: ["2026", "Product Design", "B2B"],
+    context: "B2B event intelligence",
+    company: "Vendelux",
     category: "Product Design",
     softSkills: ["Design ownership", "Systems thinking", "Cross-functional collaboration"],
     image: "/images/vendelux-cover-poster.jpg",
@@ -65,7 +72,7 @@ const projects: CaseStudy[] = [
     aiTools: ["Claude Code", "Claude Design", "Figma MCP", "Cursor"],
     group: {
       label: "Vendelux",
-      meta: "Product Intern · 2026",
+      meta: "Product Designer · 2026",
       locked: true,
       items: [
         { slug: "segments", readMins: 5, title: "Segments", challenge: "Guiding marketers to the right audience", image: "/images/vendelux/thumbs/segments.jpg" },
@@ -84,6 +91,7 @@ const projects: CaseStudy[] = [
     description:
       "Led research and end-to-end design of a blockchain-enabled fashion reuse app focused on extending garment lifecycle through traceability.",
     tags: ["2026", "UI/UX Design", "Case Study"],
+    context: "Columbia University Thesis",
     category: "Product Design",
     softSkills: ["Human-centered design", "Research synthesis", "0-to-1 product thinking"],
     image: "/images/passiton.jpg",
@@ -99,10 +107,25 @@ const projects: CaseStudy[] = [
     description:
       "A walking-navigation prototype that recommends routes with higher green exposure, built for Computational Modeling at Columbia GSAPP, advised by Luc Wilson and Meli Harvey.",
     tags: ["2026", "Spatial Design", "In progress"],
+    context: "Columbia GSAPP, Computational Modeling",
     category: "Spatial Design",
     softSkills: [],
     image: "/images/greener-routes/screen-route-choice.png",
     video: "/videos/greener-routes-cover.mp4",
+  },
+  {
+    slug: "team-alignment",
+    name: "Designing for Team Alignment",
+    cover: { kind: "desktop", bg: "#e7e1f6", screens: ["/images/covers/team-alignment.webp"] },
+    title: "Designing for Team Alignment",
+    description: "A desktop project management concept that keeps a team aligned on priorities, owners, and progress. Design challenge for Revolut.",
+    tags: ["2026", "Product Design", "Design challenge"],
+    context: "Design Challenge",
+    company: "Revolut",
+    soon: true,
+    category: "Product Design",
+    softSkills: [],
+    image: "/images/covers/team-alignment.webp",
   },
   {
     slug: "along",
@@ -259,11 +282,20 @@ const projects: CaseStudy[] = [
   },
 ]
 
+function Wrap({ project, children }: { project: CaseStudy; children: React.ReactNode }) {
+  if (project.soon) return <div className="group block w-full cursor-default text-left">{children}</div>
+  return (
+    <Link href={`/work/${project.slug}`} className="group block w-full text-left">
+      {children}
+    </Link>
+  )
+}
+
 export function CaseStudyCard({ project, inGroup = false }: { project: CaseStudy; inGroup?: boolean }) {
   const year = project.tags[0] ?? ""
   return (
     <>
-      <Link href={`/work/${project.slug}`} className="group block w-full text-left">
+      <Wrap project={project}>
         <article>
           {project.cover ? (
             <ProjectCover spec={project.cover} alt={`${project.name ?? project.title} cover`} large={inGroup} className={project.cover.bg === "#ffffff" ? "ring-1 ring-inset ring-black/5" : undefined} />
@@ -277,9 +309,16 @@ export function CaseStudyCard({ project, inGroup = false }: { project: CaseStudy
             title={project.name ?? project.title}
             readMins={project.readMins}
             extra={project.group ? ` · ${project.group.items.filter((x) => !x.soon).length} projects` : undefined}
+            context={project.context}
+            company={project.company}
           />
+          {project.soon ? (
+            <span className="mt-2 inline-block rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-foreground/55 uppercase">
+              Case study coming soon
+            </span>
+          ) : null}
         </article>
-      </Link>
+      </Wrap>
     </>
   )
 }
@@ -354,9 +393,9 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
         <Link href={g.href ?? `/work/${project.slug}`} className="group -mt-3 block lg:col-span-2">
           <CoverMeta
             year={project.tags[0] ?? ""}
-            title={project.name ?? project.title}
-            readMins={project.readMins}
-            extra={` · ${g.items.filter((x) => !x.soon).length} projects`}
+            title="Designing how event teams target, plan, and connect"
+            context={project.context}
+            company={project.company}
           />
         </Link>
       </div>
