@@ -287,7 +287,7 @@
   transition: opacity 0.4s;
 }
 
-/* Open: a pinned-up photo collage takes the circle's place. */
+/* Open: the photos become a sheet of round, glossy stickers. */
 .collage {
   position: absolute;
   inset: 0;
@@ -296,36 +296,27 @@
 .snap {
   position: absolute;
   margin: 0;
-  padding: 2.2% 2.2% 7%;
-  background: #fff;
-  border-radius: 3px;
-  box-shadow: 0 1px 2px rgba(40, 25, 70, 0.12), 0 18px 36px -18px rgba(40, 25, 70, 0.45);
-  rotate: var(--r);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 14px 28px -14px rgba(40, 25, 70, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
   opacity: 0;
-  scale: 1.25;
-  translate: 0 -24px;
-  transition: opacity 0.35s, scale 0.35s, translate 0.35s, rotate 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
+  scale: 0.2;
+  transition: opacity 0.3s, scale 0.35s;
 }
 .snap img {
   display: block;
   width: 100%;
   object-fit: cover;
-  border-radius: 1px;
 }
-/* A strip of washi tape on some of the photos. */
-.tape::before {
+/* Glassy highlight, like a sticker or a marble. */
+.snap::after {
   content: "";
   position: absolute;
-  top: -5%;
-  left: 50%;
-  width: 34%;
-  height: 9%;
-  min-height: 16px;
-  translate: -50% 0;
-  rotate: -4deg;
-  background: rgba(214, 196, 245, 0.75);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  mix-blend-mode: multiply;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.35) 96%),
+    radial-gradient(42% 26% at 34% 16%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
 }
 .active .collage {
   pointer-events: auto;
@@ -333,16 +324,22 @@
 .active .snap {
   opacity: 1;
   scale: 1;
-  translate: 0 0;
-  transition: opacity 0.4s calc(0.25s + var(--i) * 0.07s), scale 0.55s cubic-bezier(0.2, 1.25, 0.3, 1) calc(0.25s + var(--i) * 0.07s),
-    translate 0.55s cubic-bezier(0.2, 1.25, 0.3, 1) calc(0.25s + var(--i) * 0.07s), rotate 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
+  transition: opacity 0.3s calc(0.25s + var(--i) * 0.06s), scale 0.6s cubic-bezier(0.2, 1.5, 0.35, 1) calc(0.25s + var(--i) * 0.06s);
+  animation: drift 5s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+}
+@keyframes drift {
+  from {
+    translate: 0 -3px;
+  }
+  to {
+    translate: 0 4px;
+  }
 }
 @media (hover: hover) {
   .active .snap:hover {
-    rotate: 0deg;
-    scale: 1.06;
+    scale: 1.12;
     z-index: 20 !important;
-    transition: rotate 0.4s cubic-bezier(0.2, 1.2, 0.3, 1), scale 0.4s cubic-bezier(0.2, 1.2, 0.3, 1);
+    transition: scale 0.4s cubic-bezier(0.2, 1.4, 0.3, 1);
   }
 }
 

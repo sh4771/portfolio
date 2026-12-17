@@ -94,27 +94,27 @@ const ORBS: Record<"home" | "community" | "food", Orb> = {
 type Key = keyof typeof ORBS
 const KEYS = Object.keys(ORBS) as Key[]
 
-/* Collage slots, in % of the square stage: position, width, tilt, aspect ratio. */
+/* Sticker-sheet circles, in % of the square stage: position and diameter. */
 type Slot = { x: number; y: number; w: number; r: number; ar: string; z?: number; tape?: boolean }
 const LAYOUT: Record<Key, Slot[]> = {
-  home: [{ x: 12, y: 16, w: 74, r: -3, ar: "4 / 3", tape: true }],
+  home: [{ x: 12, y: 10, w: 76, r: 0, ar: "1 / 1" }],
   community: [
-    { x: 4, y: 4, w: 60, r: -4, ar: "4 / 3", tape: true },
-    { x: 60, y: 0, w: 36, r: 6, ar: "1 / 1" },
-    { x: 2, y: 50, w: 34, r: 5, ar: "3 / 4", z: 6 },
-    { x: 34, y: 46, w: 36, r: -5, ar: "1 / 1", tape: true },
-    { x: 66, y: 40, w: 32, r: 4, ar: "3 / 4" },
+    { x: 2, y: 6, w: 52, r: 0, ar: "1 / 1" },
+    { x: 56, y: 2, w: 34, r: 0, ar: "1 / 1" },
+    { x: 58, y: 40, w: 40, r: 0, ar: "1 / 1" },
+    { x: 6, y: 60, w: 32, r: 0, ar: "1 / 1" },
+    { x: 36, y: 60, w: 28, r: 0, ar: "1 / 1" },
   ],
   food: [
-    { x: 22, y: 8, w: 46, r: -3, ar: "4 / 5", z: 9, tape: true },
-    { x: 0, y: 2, w: 28, r: -7, ar: "1 / 1" },
-    { x: 66, y: 0, w: 30, r: 6, ar: "1 / 1", tape: true },
-    { x: 70, y: 32, w: 28, r: -4, ar: "1 / 1" },
-    { x: 2, y: 34, w: 26, r: 5, ar: "1 / 1" },
-    { x: 66, y: 64, w: 30, r: 3, ar: "1 / 1", z: 10 },
-    { x: 0, y: 64, w: 30, r: -5, ar: "1 / 1", z: 10, tape: true },
-    { x: 30, y: 70, w: 26, r: 7, ar: "1 / 1", z: 11 },
-    { x: 46, y: 74, w: 24, r: -6, ar: "1 / 1", z: 12 },
+    { x: 26, y: 24, w: 44, r: 0, ar: "1 / 1", z: 9 },
+    { x: 2, y: 2, w: 28, r: 0, ar: "1 / 1" },
+    { x: 44, y: 0, w: 24, r: 0, ar: "1 / 1" },
+    { x: 72, y: 6, w: 26, r: 0, ar: "1 / 1" },
+    { x: 0, y: 36, w: 24, r: 0, ar: "1 / 1" },
+    { x: 72, y: 40, w: 28, r: 0, ar: "1 / 1" },
+    { x: 4, y: 66, w: 30, r: 0, ar: "1 / 1" },
+    { x: 38, y: 72, w: 26, r: 0, ar: "1 / 1" },
+    { x: 68, y: 72, w: 26, r: 0, ar: "1 / 1" },
   ],
 }
 
@@ -145,9 +145,9 @@ const JOBS: Job[] = [
     ],
   },
   {
-    when: "Sep to Dec 2023",
+    when: "Aug 2023 to Jan 2024",
     co: "Chloé (Richemont)",
-    role: "Assistant Merchandiser",
+    role: "Merchandising Assistant",
     about: "Seoul, South Korea",
     bullets: [
       "Produced and presented the capsule collection book to Chloé's Headquarter Managing Director and executive team, covering A/W24 and S/S24 across all Chloé boutiques in Korea; supported BOH operations and visual merchandising for seasonal pop-up events.",
@@ -165,7 +165,7 @@ const JOBS: Job[] = [
     ],
   },
   {
-    when: "Jul to Sep 2023",
+    when: "Jun to Sep 2022",
     co: "K Museum of Contemporary Art",
     role: "Creative Intern",
     about: "Seoul, South Korea",
@@ -353,7 +353,7 @@ function Vision() {
                     />
                   )}
                 </div>
-                {/* Open: the photos become a pinned-up collage in the circle's place. */}
+                {/* Open: the photos become a sheet of round stickers in the circle's place. */}
                 <div className={s.collage} aria-hidden={!isActive}>
                   {it.pics.map(([src, alt], i) => {
                     const slot = LAYOUT[k][i]
