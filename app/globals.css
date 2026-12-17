@@ -13,39 +13,39 @@
    */
   
   /* Core backgrounds */
-  --background: #faf7f0;
-  --surface: #f2ede3;
-  --card: #f2ede3;
-  --popover: #f2ede3;
-  --muted: #f2ede3;
+  --background: #f8f6fa;
+  --surface: #f0ecf5;
+  --card: #f0ecf5;
+  --popover: #f0ecf5;
+  --muted: #f0ecf5;
   
   /* Text hierarchy with enforced contrast */
-  --foreground: #1c1a16;
-  --text-primary: #1c1a16;
-  --text-secondary: #3c3830;
-  --text-muted: #645f54;
+  --foreground: #1f1b26;
+  --text-primary: #1f1b26;
+  --text-secondary: #3b3546;
+  --text-muted: #625a6e;
   
   /* Component foregrounds */
-  --card-foreground: #1c1a16;
-  --popover-foreground: #1c1a16;
-  --muted-foreground: #645f54;
+  --card-foreground: #1f1b26;
+  --popover-foreground: #1f1b26;
+  --muted-foreground: #625a6e;
   
   /* Interactive elements */
-  --primary: #1c1a16;
-  --primary-foreground: #faf7f0;
-  --secondary: #f2ede3;
-  --secondary-foreground: #3c3830;
-  --accent: #645f54;
-  --accent-foreground: #1c1a16;
+  --primary: #1f1b26;
+  --primary-foreground: #f8f6fa;
+  --secondary: #f0ecf5;
+  --secondary-foreground: #3b3546;
+  --accent: #625a6e;
+  --accent-foreground: #1f1b26;
   
   /* States */
   --destructive: #dc2626;
-  --destructive-foreground: #faf7f0;
+  --destructive-foreground: #f8f6fa;
   
   /* Borders & inputs */
-  --border: #dcd5c3;
-  --input: #dcd5c3;
-  --ring: #645f54;
+  --border: #e0d9e8;
+  --input: #e0d9e8;
+  --ring: #625a6e;
   
   /* Layout */
   --radius: 0.5rem;

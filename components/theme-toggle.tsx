@@ -96,15 +96,15 @@ export function applyTheme(t: number) {
   const isDarkMode = t > 0.5
   
   // Background: warm ivory (t=0) → deep charcoal (t=1)
-  const bgR = lerp(250, 20, t)
-  const bgG = lerp(247, 18, t)
-  const bgB = lerp(240, 16, t)
+  const bgR = lerp(248, 20, t)
+  const bgG = lerp(246, 17, t)
+  const bgB = lerp(250, 21, t)
   const bgColor: RGB = { r: bgR, g: bgG, b: bgB }
   
   // Base foreground colors (before contrast adjustment)
-  const baseFgR = lerp(28, 250, t)
-  const baseFgG = lerp(26, 247, t)
-  const baseFgB = lerp(22, 240, t)
+  const baseFgR = lerp(31, 248, t)
+  const baseFgG = lerp(27, 246, t)
+  const baseFgB = lerp(38, 250, t)
   
   // Primary text: highest contrast (≥7:1)
   const primaryText = generateContrastAwareColor(
@@ -115,9 +115,9 @@ export function applyTheme(t: number) {
   )
   
   // Secondary text: standard body text (≥4.5:1)
-  const baseSecondaryR = lerp(60, 220, t)
-  const baseSecondaryG = lerp(55, 215, t)
-  const baseSecondaryB = lerp(48, 205, t)
+  const baseSecondaryR = lerp(59, 218, t)
+  const baseSecondaryG = lerp(53, 214, t)
+  const baseSecondaryB = lerp(70, 224, t)
   const secondaryText = generateContrastAwareColor(
     { r: baseSecondaryR, g: baseSecondaryG, b: baseSecondaryB },
     bgColor,
@@ -126,9 +126,9 @@ export function applyTheme(t: number) {
   )
   
   // Muted text: reduced but readable (≥3:1)
-  const baseMutedR = lerp(100, 160, t)
-  const baseMutedG = lerp(95, 155, t)
-  const baseMutedB = lerp(85, 145, t)
+  const baseMutedR = lerp(98, 158, t)
+  const baseMutedG = lerp(90, 152, t)
+  const baseMutedB = lerp(110, 168, t)
   const mutedText = generateContrastAwareColor(
     { r: baseMutedR, g: baseMutedG, b: baseMutedB },
     bgColor,
@@ -154,9 +154,9 @@ export function applyTheme(t: number) {
   )
   
   // Border: ensure visibility against background (≥3:1 preferred)
-  const baseBorderR = lerp(220, 50, t)
-  const baseBorderG = lerp(213, 48, t)
-  const baseBorderB = lerp(195, 44, t)
+  const baseBorderR = lerp(224, 48, t)
+  const baseBorderG = lerp(217, 46, t)
+  const baseBorderB = lerp(232, 54, t)
   const borderColor = generateContrastAwareColor(
     { r: baseBorderR, g: baseBorderG, b: baseBorderB },
     bgColor,
