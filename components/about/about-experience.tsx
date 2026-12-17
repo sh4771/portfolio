@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useEffect, useRef, useState } from "react"
+import { Fragment, useCallback, useEffect, useRef, useState } from "react"
 import { RESUME_PDF } from "@/lib/resume"
 import s from "./about.module.css"
 
@@ -120,9 +120,36 @@ const JOBS: Job[] = [
       "Designed, developed, and launched the lab's website end to end, consolidating **4** distinct audience journeys into a unified content system.",
     ],
   },
-  { when: "Aug 2023 to Jan 2024", co: "Chloé (Richemont)", role: "Merchandising Assistant", bullets: [] },
-  { when: "Jul to Sep 2023", co: "Miss K Cosmetics", role: "Product Designer", bullets: [] },
-  { when: "Jun to Sep 2022", co: "K Museum of Contemporary Art", role: "Creative Intern", bullets: [] },
+  {
+    when: "Sep to Dec 2023",
+    co: "Chloé (Richemont)",
+    role: "Assistant Merchandiser",
+    about: "Seoul, South Korea",
+    bullets: [
+      "Produced and presented the capsule collection book to Chloé's Headquarter Managing Director and executive team, covering A/W24 and S/S24 across all Chloé boutiques in Korea; supported BOH operations and visual merchandising for seasonal pop-up events.",
+      "Generated daily sales analytics using SAP and BEx Web for regional offices; developed training materials for **100+** boutique managers nationwide to support collection sell-through performance.",
+    ],
+  },
+  {
+    when: "Jul to Sep 2023",
+    co: "Miss K Cosmetics",
+    role: "Product Designer",
+    about: "Makeup made for Asian eyes",
+    bullets: [
+      "Designed **5+** products for a makeup line made specifically for Asian eyes, so people feel proud of the way they look.",
+      "Managed the brand's website and user experience end to end.",
+    ],
+  },
+  {
+    when: "Jul to Sep 2023",
+    co: "K Museum of Contemporary Art",
+    role: "Creative Intern",
+    about: "Seoul, South Korea",
+    bullets: [
+      "Produced **10+** daily video assets and animations using After Effects, Premiere Pro, Figma, and Canva for a cultural institution with **20K+** Instagram followers, achieving **3x** view growth in the first week and **1.2x** follower growth during tenure.",
+      "Designed visual content aligned with exhibition programming and institutional brand identity, maintaining consistency across digital and physical touchpoints.",
+    ],
+  },
 ]
 
 function Rich({ text }: { text: string }) {
@@ -204,14 +231,63 @@ function Vision() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  const zoom = (k: Key) => {
+  // While an orb is growing, the bubbles slide under the cursor; ignore hovers until it settles.
+  const lockUntil = useRef(0)
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const activeRef = useRef<Key | null>(null)
+  activeRef.current = active
+
+  const zoom = useCallback((k: Key, center = false) => {
+    if (activeRef.current === k) return
+    lockUntil.current = Date.now() + 850
     setActive(k)
-    // Bring the growing window into view once it has settled.
-    setTimeout(() => {
-      const el = orbsRef.current?.querySelector(`[data-k="${k}"] .${s.orb}`)
-      el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })
-    }, 520)
+    if (center) {
+      setTimeout(() => {
+        const el = orbsRef.current?.querySelector(`[data-k="${k}"] .${s.orb}`)
+        el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })
+      }, 520)
+    }
+  }, [])
+
+  const hoverOpen = (k: Key) => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current)
+    hoverTimer.current = setTimeout(() => {
+      if (Date.now() < lockUntil.current) return
+      zoom(k)
+    }, 160)
   }
+  const hoverCancel = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current)
+  }
+
+  // Scrolling over the open circle moves to the next orb; past the last one, the page scrolls on.
+  useEffect(() => {
+    const el = orbsRef.current
+    if (!el) return
+    let acc = 0
+    const onWheel = (e: WheelEvent) => {
+      const k = activeRef.current
+      if (!k) return
+      const circle = (e.target as HTMLElement).closest(`.${s.active} .${s.orb}`)
+      if (!circle) return
+      const i = KEYS.indexOf(k)
+      const dir = Math.sign(e.deltaY)
+      const next = KEYS[i + dir]
+      if (!next) {
+        acc = 0
+        return
+      }
+      e.preventDefault()
+      if (Date.now() < lockUntil.current) return
+      acc += e.deltaY
+      if (Math.abs(acc) > 70) {
+        acc = 0
+        zoom(next)
+      }
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => el.removeEventListener("wheel", onWheel)
+  }, [zoom])
 
   return (
     <section id="vision" className={`${s.section} ${s.vision}`}>
@@ -238,9 +314,14 @@ function Vision() {
                     className={s.hit}
                     aria-label={`Open ${it.t}`}
                     aria-expanded={false}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && setHover(k)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "mouse") return
+                      setHover(k)
+                      hoverOpen(k)
+                    }}
+                    onPointerLeave={hoverCancel}
                     onFocus={() => setHover(k)}
-                    onClick={() => zoom(k)}
+                    onClick={() => zoom(k, true)}
                   />
                 )}
                 <div className={s.panel} aria-hidden={!isActive} inert={!isActive}>

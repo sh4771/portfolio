@@ -277,7 +277,9 @@
 
 /* Zoomed: one orb grows into a window, the others shrink to small bubbles beside it. */
 .zoomed {
+  --D: min(760px, 84vh, calc(100vw - 2 * clamp(20px, 5vw, 64px) - 2 * (var(--small) + var(--gap))));
   align-items: center;
+  justify-content: center;
 }
 .zoomed .item {
   flex: 0 0 var(--small);
@@ -285,7 +287,6 @@
 }
 .zoomed .item .orb {
   --s: var(--small);
-  animation: none;
 }
 .zoomed .item:not(.active) .orb:hover {
   scale: 1.08;
@@ -300,22 +301,46 @@
   margin: 0;
 }
 .zoomed .item.active {
-  flex: 0 0 calc(100% - 2 * (var(--small) + var(--gap)));
+  flex: 0 0 var(--D);
 }
+/* The open orb stays a circle and keeps floating. */
 .item.active .orb {
-  width: 100%;
-  height: min(620px, 78vh);
-  border-radius: 44px;
+  width: var(--D);
+  height: var(--D);
+  border-radius: 50%;
   scale: 1;
+  container-type: size;
+  animation: float 6s ease-in-out infinite alternate;
+  box-shadow: 0 60px 90px -50px rgba(70, 50, 120, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+}
+@keyframes float {
+  0% {
+    translate: 0 -10px;
+    rotate: -0.6deg;
+  }
+  100% {
+    translate: 0 12px;
+    rotate: 0.6deg;
+  }
+}
+.item.active .haze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 42% 46%, rgba(26, 14, 38, 0.66), rgba(26, 14, 38, 0.4) 72%, rgba(26, 14, 38, 0.2));
 }
 .item.active .label {
   opacity: 0;
   height: 0;
   margin: 0;
 }
-.item.active .sharp,
-.item.active .rim {
+.item.active .sharp {
   opacity: 0;
+}
+.item.active .rim {
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.8;
 }
 .item.active .haze {
   opacity: 1;
@@ -323,16 +348,14 @@
 
 .panel {
   position: absolute;
-  inset: 0;
+  inset: 12.5%;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 28px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 4cqw;
   align-items: center;
-  padding: clamp(28px, 4vw, 56px);
   text-align: left;
   color: #fff;
-  background: linear-gradient(90deg, rgba(26, 14, 38, 0.66), rgba(26, 14, 38, 0.28));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -346,16 +369,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  font-size: 17px;
-  line-height: 1.55;
+  gap: 2cqw;
+  font-size: max(13px, 2.05cqw);
+  line-height: 1.5;
 }
 .kicker {
-  font-size: 15px;
+  font-size: max(12px, 1.8cqw);
   opacity: 0.85;
 }
 .txt h3 {
-  font-size: clamp(24px, 2.5vw, 36px);
+  font-size: max(20px, 3.9cqw);
   line-height: 1.18;
   letter-spacing: -0.035em;
   font-weight: 500;
@@ -372,10 +395,10 @@
   width: 100%;
 }
 .txt li {
-  padding: 7px 0;
+  padding: 0.9cqw 0;
   border-top: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 14.5px;
-  line-height: 1.45;
+  font-size: max(11.5px, 1.7cqw);
+  line-height: 1.4;
 }
 .txt li b {
   display: block;
@@ -383,16 +406,15 @@
 }
 .pics {
   display: grid;
-  gap: 10px;
+  gap: 1.2cqw;
   height: 100%;
-  max-height: 500px;
 }
 .pics img {
   width: 100%;
   height: 100%;
   min-height: 0;
   object-fit: cover;
-  border-radius: 18px;
+  border-radius: 2.4cqw;
 }
 .p-food {
   grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
@@ -424,13 +446,17 @@
   background: #fff;
   text-decoration: none !important;
 }
+.beli {
+  padding: 5px 10px 5px 5px;
+  gap: 8px;
+}
 .beli img:first-child {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
 }
 .beli img:last-child {
-  width: 210px;
+  width: min(170px, 22cqw);
 }
 
 @media (max-width: 760px) {
@@ -468,17 +494,40 @@
     flex: none;
     width: 100%;
   }
+  .zoomed {
+    --D: 100%;
+  }
   .item.active .orb {
+    width: 100%;
     height: auto;
     border-radius: 32px;
+    container-type: normal;
+    animation: none;
   }
   .panel {
     position: relative;
+    inset: auto;
     grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     padding: 28px 22px;
+  }
+  .txt {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .txt h3 {
+    font-size: 24px;
+  }
+  .txt li {
+    padding: 7px 0;
+    font-size: 14px;
   }
   .pics {
     height: 320px;
+    gap: 8px;
+  }
+  .pics img {
+    border-radius: 14px;
   }
 }
 
