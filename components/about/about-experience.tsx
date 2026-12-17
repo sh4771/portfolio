@@ -1,326 +1,351 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { RESUME_PDF } from "@/lib/resume"
-import { ResumeDeck } from "@/components/about/resume-deck"
-import {
-  Coffee,
-  Download,
-  FileText,
-  Hand,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react"
-import { cn } from "@/lib/utils"
-import { DOCK, miniOffsetFromCenter } from "@/lib/dock"
+import s from "./about.module.css"
 
-export const ABOUT_NAV: { id: string; label: string; icon: LucideIcon }[] = [
-  { id: "hello", label: "Hello", icon: Hand },
-  { id: "resume", label: "Resume", icon: FileText },
-  { id: "off-the-clock", label: "Off the clock", icon: Coffee },
-  { id: "fun-fact", label: "Fun fact", icon: Sparkles },
-]
-const NAV = ABOUT_NAV
+/* eslint-disable @next/next/no-img-element */
 
-const INTRO = [
-  "I'm Violet Hyun, a product designer in New York drawn to complex problems, because they usually hide the most important human needs.",
-]
+const IMG = "/images/about"
 
-/* ---------- small pieces ---------- */
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-medium tracking-[0.16em] text-foreground/50 uppercase">{children}</p>
+type Orb = {
+  t: string
+  sub: string
+  o: string
+  alt: string
+  tint: string
+  h: string
+  body: React.ReactNode
+  pics: [string, string][]
 }
 
-function SectionHeader({ eyebrow, title }: { eyebrow: string; title: React.ReactNode }) {
-  return (
-    <div className="space-y-3">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="max-w-[640px] text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">{title}</h2>
-    </div>
-  )
-}
-
-function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer" className="underline decoration-foreground/30 underline-offset-[3px] transition-colors hover:text-foreground hover:decoration-foreground/60">
-      {children}
-    </a>
-  )
-}
-
-function Photo({ src, alt, sizes = "260px", className }: { src: string; alt: string; sizes?: string; className?: string }) {
-  return (
-    <div className={cn("relative aspect-square overflow-hidden rounded-2xl bg-muted/50", className)}>
-      <Image src={src} alt={alt} fill className="object-cover" sizes={sizes} />
-    </div>
-  )
-}
-
-/* ---------- Mini Violet intro: flies from the chat button to the photo, then talks ---------- */
-
-function useIntroFlight(slotRef: React.RefObject<HTMLDivElement | null>) {
-  const [phase, setPhase] = useState<"waiting" | "flying" | "landed">("waiting")
-  const [overlay, setOverlay] = useState<null | { x: number; y: number; w: number; h: number }>(null)
-  const figRef = useRef<HTMLDivElement>(null)
-  const discRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const slot = slotRef.current
-    if (reduce || !slot || window.scrollY > 80) {
-      setPhase("landed")
-      return
-    }
-    const r = slot.getBoundingClientRect()
-    if (r.bottom < 0 || r.top > window.innerHeight) {
-      setPhase("landed")
-      return
-    }
-    document.documentElement.classList.add("mv-intro")
-    setOverlay({ x: r.left, y: r.top, w: r.width, h: r.height })
-    setPhase("flying")
-    return () => document.documentElement.classList.remove("mv-intro")
-  }, [slotRef])
-
-  useEffect(() => {
-    if (phase !== "flying" || !overlay || !figRef.current || !discRef.current) return
-    // Where Mini Violet sits in the dock.
-    const size = 38
-    const fromCx = window.innerWidth / 2 + miniOffsetFromCenter()
-    const fromCy = window.innerHeight - DOCK.bottom - DOCK.height / 2
-    const toCx = overlay.x + overlay.w / 2
-    const toCy = overlay.y + overlay.h / 2
-    const dx = fromCx - toCx
-    const dy = fromCy - toCy
-    const s = size / overlay.h
-
-    const disc = discRef.current.animate(
-      [
-        { transform: "scale(1)", opacity: 1, filter: "brightness(1)" },
-        { transform: "scale(1.35)", opacity: 1, filter: "brightness(1.6)", offset: 0.55 },
-        { transform: "scale(0.6)", opacity: 0, filter: "brightness(2)" },
-      ],
-      { duration: 650, easing: "cubic-bezier(.3,.7,.4,1)", fill: "forwards" },
-    )
-    const fig = figRef.current.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0 },
-        { transform: `translate(${dx}px, ${dy}px) scale(${s * 1.4})`, opacity: 1, offset: 0.3 },
-        { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 140}px) scale(${(s + 1) / 2})`, opacity: 1, offset: 0.68 },
-        { transform: "translate(0, 0) scale(1)", opacity: 1 },
-      ],
-      { duration: 1500, delay: 380, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards" },
-    )
-    const land = () => {
-      setPhase("landed")
-      setOverlay(null)
-      document.documentElement.classList.remove("mv-intro")
-    }
-    fig.onfinish = land
-    // The flying figure is pinned to the screen, so scrolling mid-flight would leave it
-    // stranded over other content. Skip straight to the landed state instead.
-    const startY = window.scrollY
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) < 8) return
-      disc.cancel()
-      fig.cancel()
-      land()
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      disc.cancel()
-      fig.cancel()
-    }
-  }, [phase, overlay])
-
-  const flight =
-    phase === "flying" && overlay ? (
-      <>
-        <div
-          ref={discRef}
-          aria-hidden
-          className="pointer-events-none fixed z-[70] overflow-hidden rounded-full shadow-[0_0_40px_10px_rgba(217,166,221,0.6)]"
-          style={{
-            width: 38,
-            height: 38,
-            left: window.innerWidth / 2 + miniOffsetFromCenter() - 19,
-            bottom: DOCK.bottom + (DOCK.height - 38) / 2,
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/mini-violet/head.webp" alt="" className="h-full w-full bg-[#e2d3f3] object-cover" />
-        </div>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <span
-            key={i}
-            aria-hidden
-            className="mv-spark pointer-events-none fixed z-[70] h-3 w-3"
-            style={
-              {
-                left: window.innerWidth / 2 + miniOffsetFromCenter() - 6,
-                bottom: DOCK.bottom + DOCK.height / 2 - 6,
-                "--a": `${i * 60 + 15}deg`,
-                animationDelay: `${i * 30}ms`,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-        <div
-          ref={figRef}
-          aria-hidden
-          className="pointer-events-none fixed z-[70] origin-center opacity-0"
-          style={{ left: overlay.x, top: overlay.y, width: overlay.w, height: overlay.h }}
-        >
-          <Image src="/images/mini-violet/figure.webp" alt="" fill className="object-contain drop-shadow-[0_18px_22px_rgba(28,26,22,0.25)]" sizes="240px" priority />
-        </div>
-      </>
-    ) : null
-
-  return { phase, flight }
-}
-
-/* ---------- sections ---------- */
-
-function Hello() {
-  const slotRef = useRef<HTMLDivElement>(null)
-  const { phase, flight } = useIntroFlight(slotRef)
-  return (
-    <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,290px)_minmax(0,1fr)] lg:gap-14">
-      <div className="relative mx-auto w-full max-w-[280px] lg:max-w-none">
-        <div className="rounded-[32px] bg-white/70 p-3 shadow-[0_24px_60px_rgba(28,26,22,0.12)] dark:bg-white/5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
-            <Image src="/images/about-photo.png" alt="Portrait of Violet Hyun" fill priority className="object-cover" sizes="(min-width: 1024px) 290px, 280px" />
-          </div>
-        </div>
-        {/* Mini Violet lands here */}
-        <div ref={slotRef} className="absolute -bottom-6 right-0 h-[190px] w-[92px] sm:-right-12 sm:h-[215px] sm:w-[104px]">
-          <div className={cn("relative h-full w-full", phase === "landed" ? "opacity-100" : "opacity-0")}>
-            <div className="h-full w-full motion-safe:animate-[mv-bob_3.2s_ease-in-out_infinite]">
-              <Image src="/images/mini-violet/figure.webp" alt="Mini Violet, a 3D figure of Violet, waving" fill className="object-contain drop-shadow-[0_18px_22px_rgba(28,26,22,0.25)]" sizes="130px" />
-            </div>
-          </div>
-        </div>
-        {flight}
-      </div>
-
-      <div className="max-w-[640px] space-y-6">
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">About me</h1>
-        {INTRO.map((line) => (
-          <p key={line} className="text-lg leading-relaxed text-foreground/80 sm:text-xl sm:leading-relaxed">
-            {line}
-          </p>
-        ))}
-        {/* The fastest way to the resume: right under the intro */}
-        <div className="flex flex-wrap gap-2">
-          <a href="#resume" className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85">
-            <FileText className="h-4 w-4" />
-            See my resume
-          </a>
-          <a href={RESUME_PDF} download className="inline-flex items-center gap-2 rounded-full border border-border/70 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40">
-            <Download className="h-4 w-4" />
-            Download PDF
-          </a>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/* Numbers in **double stars** render bold, matching the PDF. */
-const HOBBIES = [
-  {
-    title: "Food is my love language.",
+const ORBS: Record<"home" | "community" | "food", Orb> = {
+  home: {
+    t: "Home",
+    sub: "How and where I grew up",
+    o: "child",
+    alt: "Violet as a child with paint on her cheek",
+    tint: "linear-gradient(18deg,rgba(64,120,214,.75),rgba(232,92,80,.55) 70%,rgba(255,205,170,.4))",
+    h: "I grew up as an artist, fascinated by how something I created could make another person feel.",
+    body: (
+      <p>
+        I was Global Miss Chunhyang, a title from one of Korea&apos;s representative beauty pageants, and I performed on violin on that stage.
+        Representing Korea made me want to carry its culture into my work.
+      </p>
+    ),
+    pics: [
+      ["child.jpg", "Violet as a child at a school sports day"],
+      ["violin.jpg", "Violet backstage with her violin"],
+      ["artwork.jpg", "Violet with her glowing flower dome at Louvre Abu Dhabi"],
+    ],
+  },
+  community: {
+    t: "Community",
+    sub: "Columbia, NYU, and sports with friends",
+    o: "friends",
+    alt: "Friends in ski goggles",
+    tint: "linear-gradient(40deg,rgba(230,70,50,.6),rgba(80,150,200,.55) 50%,rgba(170,220,245,.6))",
+    h: "I learn the most from the people around me.",
+    body: (
+      <ul>
+        <li><b>Columbia University, GSAPP</b>M.S. Computational Design Practices, HCI</li>
+        <li><b>NYU, Tisch School of the Arts</b>B.F.A. Interactive Media Arts, CS minor</li>
+        <li><b>Design and Engineering Club, NYU</b>I founded it and grew it to 50+ members</li>
+        <li><b>Women in Computing, NYU</b>Workshops that helped place 30+ women in roles</li>
+        <li><b>Sports with friends</b>Golf, volleyball, the gym, and running</li>
+      </ul>
+    ),
+    pics: [
+      ["club.jpg", "Launch poster for the Design and Engineering Club"],
+      ["friends.jpg", "Friends in ski goggles"],
+      ["golf.jpg", "Violet playing golf"],
+      ["gym.jpg", "Friends working out at the gym"],
+    ],
+  },
+  food: {
+    t: "Food",
+    sub: "Top 1% on Beli, and still hungry",
+    o: "food",
+    alt: "Homemade cake, fig pizza and pasta",
+    tint: "linear-gradient(60deg,rgba(236,92,52,.6),rgba(255,150,120,.5) 55%,rgba(150,180,90,.5))",
+    h: "Food is my love language.",
     body: (
       <>
-        <TextLink href="https://beliapp.co/">Top 1% on Beli in the world</TextLink>, plus a{" "}
-        <TextLink href="https://editor.p5js.org/sh6363/full/mnrKWZok0">restaurant bot</TextLink> I built.
+        <p>
+          I&apos;m in the top 1% on Beli worldwide, and I built a{" "}
+          <a href="https://editor.p5js.org/sh6363/full/mnrKWZok0" target="_blank" rel="noreferrer">restaurant bot</a> too.
+        </p>
+        <a className={s.beli} href="https://beliapp.co/" target="_blank" rel="noreferrer" aria-label="Top 1% worldwide on Beli">
+          <img src={`${IMG}/beli-me.jpg`} alt="" />
+          <img src={`${IMG}/beli-badge.png`} alt="" />
+        </a>
       </>
     ),
-    photos: [
-      { src: "/images/about-food-beli.jpg", alt: "Beli card: top 1% in the world, with my top 5 restaurants" },
-      { src: "/images/about-food-2.jpg", alt: "Homemade dishes" },
-      { src: "/images/about-food-3.jpg", alt: "Kitchen party" },
+    pics: [
+      ["food.jpg", "Homemade cake, fig pizza and pasta"],
+      ["f-banchan.jpg", "Korean side dishes around spicy pork"],
+      ["f-khaosoi.jpg", "Curry noodle soup"],
+      ["f-picnic.jpg", "Sushi box in the park"],
+      ["f-gyoza.jpg", "Tray of dumplings"],
+      ["f-katsu.jpg", "Pork katsu"],
+      ["f-grill.jpg", "Meat on a tabletop grill"],
+      ["f-crabrice.jpg", "Fried rice in a yellow bowl"],
+      ["f-pastry.jpg", "Pastry case at a bakery"],
     ],
   },
-  {
-    title: "Sports with friends.",
-    body: <>Golf, volleyball, the gym, and running.</>,
-    photos: [
-      { src: "/images/about-sports-2.jpg", alt: "Golfing" },
-      { src: "/images/about-sports-1.jpg", alt: "Gym workout" },
-      { src: "/images/about-sports-3.jpg", alt: "Skiing with friends" },
-    ],
-  },
+}
+type Key = keyof typeof ORBS
+const KEYS = Object.keys(ORBS) as Key[]
+
+const JOBS: [string, string, string, string][] = [
+  ["Mar 2026 to now", "Vendelux", "Product design", "Replaced a 30-minute CRM export with filtering that takes under 1 minute. Launched an event platform from 0 to 1 that grew engagement 1.8x."],
+  ["Nov 2025 to Jan 2026", "Stealth startup", "Lead designer, AI scheduling app", "Shipped 200+ screens from concept to launch on a 4-person team, and took the MVP out in 2 weeks."],
+  ["May 2025 to Mar 2026", "Columbia Robotics and Rehabilitation Lab", "Web designer and graduate researcher", "Designed a wearable for spinal cord injury patients with 3 gesture-based controls, and shipped the lab site for 4 audiences."],
+  ["Aug 2023 to Jan 2024", "Chloé (Richemont)", "Merchandising assistant", ""],
+  ["Jul to Sep 2023", "Miss K Cosmetics", "Product designer", ""],
+  ["Jun to Sep 2022", "K Museum of Contemporary Art", "Creative intern", ""],
 ]
 
-function OffTheClock() {
+function Chip({ src, alt, d }: { src: string; alt: string; d: string }) {
   return (
-    <div className="w-full space-y-10">
-      <SectionHeader eyebrow="Off the clock" title="When I'm not designing" />
-      <div className="grid gap-3 lg:grid-cols-2">
-        {HOBBIES.map((h, i) => (
-          <div key={h.title} className="space-y-4 rounded-3xl border border-border/60 bg-card p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(28,26,22,0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both" style={{ animationDelay: `${i * 80}ms` }}>
-            <div className="grid grid-cols-3 gap-2.5">
-              {h.photos.map((ph) => (
-                <Photo key={ph.src} src={ph.src} alt={ph.alt} sizes="(min-width: 1024px) 180px, 30vw" />
-              ))}
-            </div>
-            <div className="space-y-1 px-1 pb-1">
-              <p className="text-sm font-semibold text-foreground">{h.title}</p>
-              <p className="max-w-[460px] text-sm leading-relaxed text-foreground/65">{h.body}</p>
-            </div>
+    <span className={s.chip} style={{ "--d": d } as React.CSSProperties}>
+      <img src={src} alt={alt} />
+    </span>
+  )
+}
+
+function Words() {
+  return (
+    <section id="intro" className={`${s.section} ${s.words}`}>
+      <h1>
+        I&apos;m a product designer who makes complex information simple. As the sole product designer at Vendelux,{" "}
+        <Chip src={`${IMG}/c-vendelux.jpg`} alt="Vendelux filters, with job titles selected" d=".3s" /> I owned the end-to-end design of{" "}
+        <b>5+</b> shipped product initiatives, transforming a <b>30-minute</b> manual export workflow into a filtering experience that takes{" "}
+        <b>under a minute</b>. By recognizing audience targeting as a recurring customer need, I designed and launched a reusable targeting system{" "}
+        <Chip src="/images/vendelux/thumbs/segments.jpg" alt="Vendelux Segments library" d=".8s" /> that saw <b>746%</b> growth in weekly
+        Segment activity following launch. Before this, I designed a robotic wearable{" "}
+        <Chip src={`${IMG}/c-wearable.jpg`} alt="Blue wearable arm device on a mannequin" d="1.3s" /> for people with spinal cord injuries at{" "}
+        Columbia Robotics and <span className={s.nb}>Rehab Lab.</span>
+      </h1>
+      <a className={s.down} href="#vision" aria-label="Scroll to My Vision">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+  )
+}
+
+function Vision() {
+  const [focus, setFocus] = useState<Key | null>(null)
+  const [shown, setShown] = useState(false)
+  const [now, setNow] = useState<Key>("home")
+  const [open, setOpen] = useState(false)
+  const orbsRef = useRef<HTMLDivElement>(null)
+  const fullRef = useRef<HTMLDivElement>(null)
+  const orbBtns = useRef<Partial<Record<Key, HTMLButtonElement | null>>>({})
+  const from = useRef<HTMLElement | null>(null)
+  const shutRef = useRef<HTMLButtonElement>(null)
+
+  // Grow the orbs in when they scroll into view, then light up Home.
+  useEffect(() => {
+    const el = orbsRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setShown(true)
+          setTimeout(() => setFocus((f) => f ?? "home"), 1200)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  // On touch screens, light up whichever orb sits in the middle of the screen.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setFocus((e.target as HTMLElement).dataset.k as Key)),
+      { rootMargin: "-40% 0px -40% 0px" },
+    )
+    orbsRef.current?.querySelectorAll("[data-k]").forEach((n) => io.observe(n))
+    return () => io.disconnect()
+  }, [])
+
+  const circle = useCallback((k: Key, big: boolean) => {
+    const r = orbBtns.current[k]?.getBoundingClientRect()
+    if (!r) return "circle(0 at 50% 50%)"
+    return `circle(${big ? Math.hypot(window.innerWidth, window.innerHeight) : r.width / 2}px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`
+  }, [])
+
+  const openOrb = (k: Key) => {
+    const full = fullRef.current
+    if (!full) return
+    from.current = document.activeElement as HTMLElement
+    setNow(k)
+    setFocus(k)
+    full.style.transition = "none"
+    full.style.clipPath = circle(k, false)
+    void full.offsetWidth
+    full.style.transition = ""
+    full.scrollTop = 0
+    setOpen(true)
+    requestAnimationFrame(() => {
+      full.style.clipPath = circle(k, true)
+      shutRef.current?.focus({ preventScroll: true })
+    })
+    document.documentElement.style.overflow = "hidden"
+  }
+
+  const shut = useCallback(() => {
+    const full = fullRef.current
+    if (!full) return
+    if (!open) return
+    full.style.clipPath = circle(now, false)
+    document.documentElement.style.overflow = ""
+    from.current?.focus({ preventScroll: true })
+    setOpen(false)
+  }, [circle, now, open])
+
+  const step = useCallback(
+    (d: number) => {
+      const k = KEYS[(KEYS.indexOf(now) + d + KEYS.length) % KEYS.length]
+      setNow(k)
+      setFocus(k)
+      if (fullRef.current) fullRef.current.scrollTop = 0
+    },
+    [now],
+  )
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!open) return
+      if (e.key === "Escape") shut()
+      if (e.key === "ArrowRight") step(1)
+      if (e.key === "ArrowLeft") step(-1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open, shut, step])
+
+  useEffect(() => () => void (document.documentElement.style.overflow = ""), [])
+
+  const o = ORBS[now]
+  return (
+    <>
+      <section id="vision" className={`${s.section} ${s.vision}`}>
+        <h2 className={s.h2}>My Vision</h2>
+        <div ref={orbsRef} className={`${s.orbs} ${shown ? "" : s.wait}`}>
+          {KEYS.map((k) => {
+            const it = ORBS[k]
+            return (
+              <div key={k} data-k={k} className={`${s.item} ${focus === k ? s.on : ""}`}>
+                <button
+                  ref={(b) => {
+                    orbBtns.current[k] = b
+                  }}
+                  className={s.orb}
+                  aria-label={`Open ${it.t}`}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setFocus(k)}
+                  onFocus={() => setFocus(k)}
+                  onClick={() => openOrb(k)}
+                >
+                  <img className={s.sharp} src={`${IMG}/o-${it.o}.jpg`} alt={it.alt} />
+                  <span className={s.haze} style={{ "--tint": it.tint } as React.CSSProperties}>
+                    <img src={`${IMG}/b-${it.o}.jpg`} alt="" />
+                    <i />
+                  </span>
+                  <span className={s.rim} />
+                </button>
+                <h3>{it.t}</h3>
+                <p>{it.sub}</p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      <div
+        ref={fullRef}
+        className={`${s.full} ${open ? s.isOpen : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`More about Violet: ${o.t}`}
+        inert={!open}
+      >
+        <div className={s.bg}>
+          <img src={`${IMG}/b-${o.o}.jpg`} alt="" />
+          <i style={{ "--tint": o.tint } as React.CSSProperties} />
+        </div>
+        <div className={s.in}>
+          <div className={s.txt}>
+            <p>{o.t}</p>
+            <h2>{o.h}</h2>
+            {o.body}
           </div>
+          <div className={`${s.pics} ${s[`p-${now}`]}`}>
+            {o.pics.map(([src, alt]) => (
+              <img key={src} src={`${IMG}/${src}`} alt={alt} />
+            ))}
+          </div>
+        </div>
+        <button ref={shutRef} className={`${s.ctl} ${s.shut}`} aria-label="Close" onClick={shut}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+        <button className={`${s.ctl} ${s.prev}`} aria-label="Previous" onClick={() => step(-1)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button className={`${s.ctl} ${s.next}`} aria-label="Next" onClick={() => step(1)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </>
+  )
+}
+
+function Experience() {
+  return (
+    <section id="experience" className={`${s.section} ${s.experience}`}>
+      <div className={s.head}>
+        <h2 className={s.h2}>My Experience</h2>
+        <a className={s.get} href={RESUME_PDF} download aria-label="Download my resume" title="Download my resume">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+          </svg>
+        </a>
+      </div>
+      <div>
+        {JOBS.map(([when, co, role, d]) => (
+          <article key={co} className={s.row}>
+            <time>{when}</time>
+            <div>
+              <h3>{co}</h3>
+              <span>{role}</span>
+            </div>
+            <p>{d}</p>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
-
-function FunFact() {
-  return (
-    <div className="grid w-full items-center gap-8 rounded-[32px] bg-[#f4ecfb] p-5 sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)] sm:p-8 lg:gap-12 dark:bg-[#2a2230]">
-      <figure className="mx-auto w-full max-w-[200px] -rotate-2 transition-transform duration-500 hover:rotate-0">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted/50">
-          <Image src="/images/about-chunhyang.jpg" alt="Violet backstage at the Global Miss Chunhyang pageant, holding a violin" fill className="object-cover" sizes="220px" />
-        </div>
-      </figure>
-      <div className="max-w-[560px] space-y-4">
-        <Eyebrow>Fun fact</Eyebrow>
-        <h2 className="text-2xl font-semibold leading-snug tracking-tight text-foreground sm:text-[1.75rem]">I want to share where I&apos;m from through what I design.</h2>
-        <p className="text-[15px] leading-relaxed text-foreground/65">
-          I was Global Miss Chunhyang, a title from one of Korea&apos;s representative beauty pageants, and I performed on violin on that stage.
-          Representing Korea made me want to carry its culture into my work, and to tell stories that move people from knowing something to
-          caring about it.
-        </p>
-      </div>
-    </div>
-  )
-}
-
-/* ---------- page: sticky section index + one normal scroll ---------- */
-
-const SECTIONS: [string, () => React.JSX.Element][] = [
-  ["hello", Hello],
-  ["resume", ResumeDeck],
-  ["off-the-clock", OffTheClock],
-  ["fun-fact", FunFact],
-]
 
 export function AboutExperience() {
   return (
-    <div className="site-col pb-28 pt-24">
-      <div className="min-w-0">
-        <div className="space-y-20 lg:space-y-24">
-          {SECTIONS.map(([id, S]) => (
-            <section key={id} id={id} aria-label={NAV.find((n) => n.id === id)?.label} className="scroll-mt-32">
-              <S />
-            </section>
-          ))}
-        </div>
-      </div>
+    <div className={s.page}>
+      <Words />
+      <Vision />
+      <Experience />
     </div>
   )
 }
