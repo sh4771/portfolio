@@ -72,7 +72,7 @@ export function Hero() {
             <img src="/images/about-photo.png" alt="Violet Hyun" />
             <i className={s.shine} aria-hidden="true" />
           </span>{" "}
-          <span className={s.rise} style={{ "--i": 1 } as React.CSSProperties}>
+          <span className={`${s.rise} ${s.name}`} style={{ "--i": 1 } as React.CSSProperties}>
             Violet Hyun
           </span>
         </h1>
@@ -86,12 +86,15 @@ export function Hero() {
             Now <MetaLink href="https://www.vendelux.com/">Vendelux</MetaLink>
           </span>
           <span aria-hidden="true" className={s.dot}>
-            ·
+            |
           </span>
           <span>
             Computational Design Practices{" "}
             <MetaLink href="https://www.arch.columbia.edu/programs/15-m-s-computational-design-practices">Columbia</MetaLink>
           </span>
+        </p>
+        <p className={`${s.meta} ${s.meta2} ${s.rise}`} style={{ "--i": 4 } as React.CSSProperties}>
+          Based in New York
         </p>
       </div>
     </section>
