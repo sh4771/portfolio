@@ -305,6 +305,7 @@ export function Playground() {
     [getBuffer],
   )
 
+  const unmutedAt = useRef(0)
   const enableSound = useCallback(async () => {
     const e = engine.current
     try {
@@ -324,6 +325,7 @@ export function Playground() {
         e.fft = new Uint8Array(analyser.frequencyBinCount)
       }
       await e.ctx.resume()
+      if (e.muted) unmutedAt.current = Date.now()
       e.muted = false
       setMuted(false)
       setSoundError("")
@@ -336,12 +338,30 @@ export function Playground() {
     }
   }, [switchTrack])
 
+  // Sound starts on its own. Browsers only allow audio after a first tap, click or key press,
+  // so if the page loads silent, the very first interaction turns it on (unless the visitor muted).
+  const wantsSound = useRef(true)
+  useEffect(() => {
+    enableSound()
+    const kick = () => {
+      const ctx = engine.current.ctx
+      if (wantsSound.current && (!ctx || ctx.state !== "running")) enableSound()
+    }
+    const events = ["pointerdown", "keydown", "touchend"] as const
+    events.forEach((ev) => window.addEventListener(ev, kick, { passive: true }))
+    return () => events.forEach((ev) => window.removeEventListener(ev, kick))
+  }, [enableSound])
+
   const toggleSound = useCallback(() => {
     const e = engine.current
     if (e.muted) {
+      wantsSound.current = true
       enableSound()
       return
     }
+    // The tap that just unlocked audio should not immediately mute it again.
+    if (Date.now() - unmutedAt.current < 600) return
+    wantsSound.current = false
     e.muted = true
     setMuted(true)
     if (e.master && e.ctx) e.master.gain.setTargetAtTime(0, e.ctx.currentTime, 0.045)
