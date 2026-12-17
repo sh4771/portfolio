@@ -162,7 +162,6 @@ export function Playground() {
   const dockRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
   const waveRef = useRef<HTMLSpanElement>(null)
 
   const [mood, setMood] = useState("home")
@@ -737,39 +736,6 @@ export function Playground() {
         </div>
       </section>
 
-      <section className={`${s.col} ${s.about}`}>
-        <div>
-          <p className={s.eyebrow}>A work in progress</p>
-          <h2 className={s.h2}>
-            More room
-            <br />
-            for <em>wonder.</em>
-          </h2>
-        </div>
-        <div className="space-y-5">
-          <p>A place to try things before they become things. Make a little noise, change the atmosphere, see where curiosity takes you.</p>
-          <button type="button" className={s.pill} onClick={() => fileRef.current?.click()}>
-            Try your own song
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="audio/*"
-            hidden
-            onChange={(ev) => {
-              const f = ev.target.files?.[0]
-              if (!f) return
-              const base = MOODS[mood] ?? HOME_TRACK
-              const custom: Track = { ...base, key: `custom-${Date.now()}`, file: f, track: f.name.replace(/\.[^.]+$/, "") }
-              engine.current.desired = custom
-              setTrack(custom)
-              if (engine.current.muted) enableSound()
-              else switchTrack(custom)
-              ev.target.value = ""
-            }}
-          />
-        </div>
-      </section>
 
       <div ref={dockRef} className={`${s.dock} ${docked ? s.docked : ""}`} onClick={toggleSound} title={muted ? "Turn on the sound" : "Mute the sound"}>
         <div className={s.halo} />

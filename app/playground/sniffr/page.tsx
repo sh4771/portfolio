@@ -13,8 +13,8 @@ export default function SniffrPage() {
     <>
       <Navigation />
       <main className="pt-28 pb-28 lg:pt-36">
-        <div className="site-col grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <header className="max-w-xl space-y-4">
+        <div className="site-col space-y-10">
+          <header className="max-w-2xl space-y-4">
             <p className="text-sm text-foreground/50">
               2026 <span className="px-1 text-foreground/25">|</span> Playground
             </p>
@@ -23,7 +23,6 @@ export default function SniffrPage() {
               Sniffr, a swipe-to-match app for dogs. Owners browse nearby pups by breed, distance, and favorite activities, then match for
               park dates.
             </p>
-            <p className="text-sm text-foreground/55">Drag a card or tap the buttons. Some likes are matches.</p>
             <a
               href={SNIFFR_URL}
               target="_blank"
@@ -33,7 +32,8 @@ export default function SniffrPage() {
               Open the full prototype
             </a>
           </header>
-          <div className="mx-auto w-full max-w-[340px]">
+          {/* The demo sizes itself from its width (16:10 on desktop), so give it the full column. */}
+          <div className="relative overflow-hidden rounded-3xl border border-border/60">
             <SniffrDemo playing />
           </div>
         </div>
