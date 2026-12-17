@@ -329,31 +329,18 @@ function Vision() {
                     />
                   )}
                 </div>
-                {/* The rest of the photos float around the circle like moons. */}
+                {/* The rest of the photos sit in a tidy row under the circle. */}
                 <div className={s.sats} aria-hidden={!isActive}>
-                  {sats.map(([src, alt], i) => {
-                    const n = sats.length
-                    // Spread along the left side of the circle, keeping the right side clear for the text.
-                    const span = n > 4 ? 250 : 170
-                    const a = ((180 - span / 2 + (span / Math.max(n - 1, 1)) * i) * Math.PI) / 180
-                    return (
-                      <img
-                        key={src}
-                        src={`${IMG}/${src}`}
-                        alt={isActive ? alt : ""}
-                        loading="lazy"
-                        className={s.sat}
-                        style={
-                          {
-                            left: `${(50 + Math.cos(a) * 52).toFixed(2)}%`,
-                            top: `${(50 - Math.sin(a) * 52).toFixed(2)}%`,
-                            "--i": String(i),
-                            "--z": n > 4 ? "0.2" : "0.27",
-                          } as React.CSSProperties
-                        }
-                      />
-                    )
-                  })}
+                  {sats.map(([src, alt], i) => (
+                    <img
+                      key={src}
+                      src={`${IMG}/${src}`}
+                      alt={isActive ? alt : ""}
+                      loading="lazy"
+                      className={s.sat}
+                      style={{ "--i": String(i) } as React.CSSProperties}
+                    />
+                  ))}
                 </div>
               </div>
               <div className={s.txt} aria-hidden={!isActive} inert={!isActive}>
