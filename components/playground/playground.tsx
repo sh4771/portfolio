@@ -25,6 +25,30 @@ const MOODS: Record<string, Track> = Object.fromEntries([HOME_TRACK, ...PLAYGROU
 const GARDEN_COVER: CoverSpec = { kind: "image", bg: "#e4efe1", screens: ["/images/flower.png"] }
 const coverFor = (p: PlaygroundTrack): CoverSpec => (p.cover === "garden" ? GARDEN_COVER : COVERS[p.cover ?? ""] ?? GARDEN_COVER)
 
+// A tenth of a second of silence (8 kHz, 8-bit WAV), used to put iOS audio in media mode.
+const SILENT_WAV = (() => {
+  const n = 800
+  const bytes = new Uint8Array(44 + n)
+  const v = new DataView(bytes.buffer)
+  const str = (o: number, s: string) => [...s].forEach((c, i) => (bytes[o + i] = c.charCodeAt(0)))
+  str(0, "RIFF")
+  v.setUint32(4, 36 + n, true)
+  str(8, "WAVEfmt ")
+  v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true)
+  v.setUint16(22, 1, true)
+  v.setUint32(24, 8000, true)
+  v.setUint32(28, 8000, true)
+  v.setUint16(32, 1, true)
+  v.setUint16(34, 8, true)
+  str(36, "data")
+  v.setUint32(40, n, true)
+  bytes.fill(128, 44)
+  let bin = ""
+  bytes.forEach((b) => (bin += String.fromCharCode(b)))
+  return "data:audio/wav;base64," + (typeof btoa === "function" ? btoa(bin) : Buffer.from(bin, "binary").toString("base64"))
+})()
+
 const smooth = (a: number, b: number, k: number) => a + (b - a) * k
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const smoothstep = (x: number) => {
@@ -199,11 +223,13 @@ export function Playground() {
     lastOnset: -99,
   })
 
+  const silentTag = useRef<HTMLAudioElement | null>(null)
   // Stop the music when leaving the page.
   useEffect(() => {
     const e = engine.current
     return () => {
       e.ctx?.close().catch(() => {})
+      silentTag.current?.pause()
     }
   }, [])
 
@@ -308,6 +334,24 @@ export function Playground() {
   const unmutedAt = useRef(0)
   const enableSound = useCallback(async () => {
     const e = engine.current
+    // iPhone: web audio is muted by the silent switch unless the page plays as media.
+    // Safari 17+ has audioSession for this; older iOS needs a silent <audio> element playing alongside.
+    const nav = navigator as Navigator & { audioSession?: { type: string } }
+    if (nav.audioSession) {
+      try {
+        nav.audioSession.type = "playback"
+      } catch {}
+    }
+    if (/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && "ontouchend" in document) {
+      if (!silentTag.current) {
+        const tag = new Audio(SILENT_WAV)
+        tag.loop = true
+        tag.setAttribute("playsinline", "")
+        silentTag.current = tag
+      }
+      // Only works inside a tap; before that it is refused, so every call tries again.
+      if (silentTag.current.paused) silentTag.current.play().catch(() => {})
+    }
     try {
       if (!e.ctx) {
         const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
@@ -324,6 +368,13 @@ export function Playground() {
         e.master = master
         e.fft = new Uint8Array(analyser.frequencyBinCount)
       }
+      // Safari unlocks audio only for a sound started during the tap itself, so start a blip of silence now.
+      try {
+        const blip = e.ctx.createBufferSource()
+        blip.buffer = e.ctx.createBuffer(1, 1, 22050)
+        blip.connect(e.ctx.destination)
+        blip.start(0)
+      } catch {}
       await e.ctx.resume()
       if (e.muted) unmutedAt.current = Date.now()
       e.muted = false
@@ -345,9 +396,11 @@ export function Playground() {
     enableSound()
     const kick = () => {
       const ctx = engine.current.ctx
-      if (wantsSound.current && (!ctx || ctx.state !== "running")) enableSound()
+      const tagIdle = silentTag.current?.paused ?? false
+      if (wantsSound.current && (!ctx || ctx.state !== "running" || tagIdle)) enableSound()
     }
-    const events = ["pointerdown", "keydown", "touchend"] as const
+    // A tap counts on iPhone only on touchend or click, so listen for both.
+    const events = ["pointerdown", "keydown", "touchend", "click"] as const
     events.forEach((ev) => window.addEventListener(ev, kick, { passive: true }))
     return () => events.forEach((ev) => window.removeEventListener(ev, kick))
   }, [enableSound])
