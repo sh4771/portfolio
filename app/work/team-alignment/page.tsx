@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer"
 import { ContinueLink } from "@/components/continue-link"
 
 export const metadata: Metadata = {
-  title: "Designing for Change in Product Teams · Violet Hyun",
+  title: "Designing for Alignment in Fast-Paced Product Teams · Violet Hyun",
   description:
     "TaskMaster, a change-aware project management concept that helps product teams understand the impact of a change and coordinate next steps before execution gets disrupted.",
 }
@@ -41,11 +41,11 @@ function Section({ id, n, eyebrow, title, children }: { id: string; n: string; e
 }
 
 const SCREENS = [
-  { src: "home.webp", title: "Home", story: "Monday morning: Violet catches up and sees only the decisions that need her, the tasks she owns, and changes that affect her work." },
+  { src: "home.webp", h: 1630, title: "Home", story: "Monday morning: Violet catches up and sees only the decisions that need her, the tasks she owns, and changes that affect her work." },
   { src: "projects.webp", title: "Projects", story: "Open decisions sit next to delivery progress, sorted by urgency, so blockers surface before they hit a deadline." },
   { src: "new-project.webp", title: "New project", story: "Goal first, then an owner, the team, and a review policy, so the team shares one objective before exploring solutions." },
   { src: "create-work-item.webp", title: "Task or proposal", story: "Updating a status tag is a task. Payment reminders need input, so they start as a proposal with a decision owner and a deadline." },
-  { src: "project-detail.webp", title: "Project detail", story: "Committed tasks and open proposals live in the same project, with the shared objective and progress always in view." },
+  { src: "project-detail.webp", h: 1630, title: "Project detail", story: "Committed tasks and open proposals live in the same project, with the shared objective and progress always in view." },
   { src: "task-detail.webp", title: "Task detail", story: "Routine work moves fast and keeps affected teammates informed. If complexity shows up, the task converts into a proposal with its history." },
   { src: "proposal-detail.webp", title: "Proposal detail", story: "Support wants reminders, engineering doubts date accuracy. Each concern gets an owner, and nothing commits until concerns are resolved." },
   { src: "team-workload.webp", title: "Team workload", story: "Reviews and concerns count as work. Before asking Sam to investigate, Violet sees he is already over capacity." },
@@ -64,7 +64,7 @@ export default function Page() {
 
           <CaseHero
             slug="team-alignment"
-            title="Designing for Change in Product Teams"
+            title="Designing for Alignment in Fast-Paced Product Teams"
             roles={["Product design", "UX research"]}
             tagline="How might we help product teams stay aligned when plans change?"
             when="December 2026 · 5-day design sprint"
@@ -152,7 +152,7 @@ export default function Page() {
                     <h3 className="cs-h3">{sc.title}</h3>
                     <p className="text-sm leading-relaxed text-foreground/65">{sc.story}</p>
                   </div>
-                  <Figure src={sc.src} alt={`TaskMaster ${sc.title} screen with annotations`} w={1800} h={1397} />
+                  <Figure src={sc.src} alt={`TaskMaster ${sc.title} screen with annotations`} w={1800} h={sc.h ?? 1397} />
                 </div>
               ))}
             </div>

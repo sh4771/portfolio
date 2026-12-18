@@ -115,10 +115,10 @@ const projects: CaseStudy[] = [
   },
   {
     slug: "team-alignment",
-    name: "Designing for Change in Product Teams",
+    name: "Designing for Alignment in Fast-Paced Product Teams",
     cover: COVERS["team-alignment"],
     readMins: 6,
-    title: "Designing for Change in Product Teams",
+    title: "Designing for Alignment in Fast-Paced Product Teams",
     description: "TaskMaster, a change-aware project management platform that helps teams understand the impact of a change and coordinate next steps. Design challenge for Revolut.",
     tags: ["2026", "Product Design", "Design challenge"],
     context: "Revolut Design Challenge",
