@@ -205,8 +205,12 @@ export function applyTheme(t: number) {
   }
 }
 
-// Check if it's nighttime in EST (6pm - 6am)
+// Night mode is off site-wide; this stays false so nothing switches to dark.
 export function isNightTimeEST(): boolean {
+  return false
+}
+
+export function wasNightTimeEST(): boolean {
   const now = new Date()
   const estOffset = -5
   const utc = now.getTime() + (now.getTimezoneOffset() * 60000)
