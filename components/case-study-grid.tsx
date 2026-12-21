@@ -312,7 +312,7 @@ export function CaseStudyCard({ project, inGroup = false }: { project: CaseStudy
             company={project.company}
           />
           {project.soon ? (
-            <span className="mt-2 inline-block rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-foreground/55 uppercase">
+            <span className="mt-2 inline-block rounded-full bg-foreground/[0.06] px-2.5 py-1 text-xs font-semibold tracking-wide text-foreground/55 uppercase">
               Case study coming soon
             </span>
           ) : null}
@@ -343,14 +343,14 @@ function GroupTile({ parent, item, index }: { parent: CaseStudy; item: NonNullab
           </span>
         )}
         <span className="min-w-0">
-          <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-foreground/45">
+          <span className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] text-foreground/45">
             {String(index + 1).padStart(2, "0")} · {item.title}
             {item.soon && (
               <span className="rounded-full bg-amber-500/20 px-1.5 py-px text-[10px] font-semibold tracking-wide text-amber-800 uppercase dark:text-amber-300">Coming soon</span>
             )}
           </span>
-          <span className="mt-0.5 block text-sm font-medium leading-snug text-foreground">{item.challenge}</span>
-          {item.readMins ? <span className="mt-0.5 block text-xs text-foreground/45">{item.readMins} min read</span> : null}
+          <span className="mt-0.5 block text-[17px] font-medium leading-snug text-foreground">{item.challenge}</span>
+          {item.readMins ? <span className="mt-0.5 block text-sm text-foreground/45">{item.readMins} min read</span> : null}
         </span>
       </Link>
     </>
@@ -362,10 +362,10 @@ function GroupedCaseStudy({ project }: { project: CaseStudy }) {
   const g = project.group!
   return (
     <div className="sm:col-span-2 lg:col-span-3">
-      <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/60">
+      <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-foreground/60">
         <span className="font-medium text-foreground">{g.label}</span>
         <span>· {g.meta}</span>
-        <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-foreground/50">
+        <span className="ml-auto inline-flex items-center gap-1.5 text-sm text-foreground/50">
           {g.items.filter((x) => !x.soon).length} projects
           {g.items.some((x) => x.soon) && <> · {g.items.filter((x) => x.soon).length} in progress</>}
           {g.locked && (
@@ -426,7 +426,7 @@ function RankedCard({ project, rank, why }: { project: CaseStudy; rank?: number;
           <span aria-hidden>↔</span> {SISTERS[project.slug].label}
         </Link>
       ) : null}
-      {why ? <p className="mt-1 text-sm font-medium text-[#4a0e4e] dark:text-[#d9a6dd]">{why}</p> : null}
+      {why ? <p className="mt-1 text-[15px] font-medium text-[#4a0e4e] dark:text-[#d9a6dd]">{why}</p> : null}
     </div>
   )
 }

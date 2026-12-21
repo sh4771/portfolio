@@ -26,7 +26,7 @@ export function Footer({ wide = false }: { wide?: boolean }) {
                 LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden />
               </a>
             </div>
-            <p className="m-0 pt-2 text-xs text-foreground/45">violethyun@nyu.edu · © Violet Hyun {year}</p>
+            <p className="m-0 pt-2 text-sm text-foreground/45">violethyun@nyu.edu · © Violet Hyun {year}</p>
           </div>
         </div>
       </div>

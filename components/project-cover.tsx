@@ -231,22 +231,22 @@ export function CoverMeta({
   if (context) {
     return (
       <div className="mt-3 space-y-1">
-        <p className="text-sm text-foreground/50">
+        <p className="text-base text-foreground/50">
           {year} <span className="px-1 text-foreground/25">|</span> {context}
         </p>
-        <h3 className="text-[15px] font-medium leading-snug tracking-tight text-foreground/90 transition-colors group-hover:text-foreground">{title}</h3>
-        {company ? <p className="text-sm font-medium text-foreground/55">{company}</p> : null}
+        <h3 className="text-[20px] font-medium leading-snug tracking-tight text-foreground/90 transition-colors group-hover:text-foreground">{title}</h3>
+        {company ? <p className="text-base font-medium text-foreground/55">{company}</p> : null}
       </div>
     )
   }
   return (
     <div className="mt-3 space-y-0.5">
-      <p className="text-sm text-foreground/45">
+      <p className="text-base text-foreground/45">
         {year}
         {readMins ? ` · ${readMins} min read` : ""}
         {extra}
       </p>
-      <h3 className="text-[15px] font-medium leading-snug tracking-tight text-foreground/85 transition-colors group-hover:text-foreground">{title}</h3>
+      <h3 className="text-[20px] font-medium leading-snug tracking-tight text-foreground/85 transition-colors group-hover:text-foreground">{title}</h3>
     </div>
   )
 }
