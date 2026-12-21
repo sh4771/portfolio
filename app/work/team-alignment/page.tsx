@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { Outfit } from "next/font/google"
 import { CaseHero } from "@/components/case-hero"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -132,7 +132,7 @@ const SCREENS: { title: string; story: string; width: number; screen: React.Reac
   },
 ]
 
-const tmFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-tm" })
+const tmFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-tm" })
 
 export default function Page() {
   return (

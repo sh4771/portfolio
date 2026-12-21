@@ -8,7 +8,7 @@ export type Note = { title: string; text: string }
 export function Annotated({ width, children, notes }: { width: number; children: ReactNode; notes: Note[] }) {
   return (
     <figure className="m-0 space-y-6">
-      <div className="rounded-3xl bg-[#ecebef] p-4 sm:p-8">
+      <div className="rounded-3xl bg-[#efeee9] p-4 sm:p-8">
         <Scaled width={width} pins>
           {children}
         </Scaled>
@@ -16,7 +16,7 @@ export function Annotated({ width, children, notes }: { width: number; children:
       <ol className="m-0 grid list-none gap-x-8 gap-y-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {notes.map((n, i) => (
           <li key={n.title} className="flex gap-3">
-            <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-[#2a2930] text-xs font-semibold text-white">{i + 1}</span>
+            <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-[#161616] text-xs font-semibold text-white">{i + 1}</span>
             <span>
               <span className="block text-[15px] font-semibold text-foreground">{n.title}</span>
               <span className="mt-0.5 block text-sm leading-relaxed text-foreground/65">{n.text}</span>
@@ -28,7 +28,7 @@ export function Annotated({ width, children, notes }: { width: number; children:
   )
 }
 
-const panel = "rounded-3xl border border-border/60 bg-card"
+const panel = "rounded-3xl border border-[#e7e5dd] bg-[#f7f6f2]"
 
 export function OwnershipGap() {
   const rows = [
@@ -39,12 +39,12 @@ export function OwnershipGap() {
   return (
     <div className={`${panel} grid gap-2.5 p-5 sm:p-6`} role="img" aria-label="Product owns priority, design owns experience, engineering owns feasibility. Who owns alignment? Unclear.">
       {rows.map(([who, what]) => (
-        <div key={who} className="flex items-center justify-between rounded-2xl bg-background px-4 py-3.5">
+        <div key={who} className="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5">
           <span className="font-semibold text-foreground">{who}</span>
           <span className="text-foreground/60">{what}</span>
         </div>
       ))}
-      <div className="flex items-center justify-between rounded-2xl bg-[#2a2930] px-4 py-3.5 text-white">
+      <div className="flex items-center justify-between rounded-2xl bg-[#161616] px-4 py-3.5 text-white">
         <span className="font-semibold">Alignment</span>
         <span className="text-white/70">Unclear</span>
       </div>
@@ -84,7 +84,7 @@ export function WhoKnows() {
                   <td key={i} className="py-3.5 text-center">
                     <span
                       aria-label={on ? "knows" : "does not know"}
-                      className={on ? "inline-block h-4 w-4 rounded-full bg-[#2a2930]" : "inline-block h-4 w-4 rounded-full border-[1.5px] border-dashed border-foreground/30"}
+                      className={on ? "inline-block h-4 w-4 rounded-full bg-[#161616]" : "inline-block h-4 w-4 rounded-full bg-[repeating-linear-gradient(135deg,#c9c6ba_0_1.5px,transparent_1.5px_4px)]"}
                     />
                   </td>
                 ))}
@@ -95,10 +95,10 @@ export function WhoKnows() {
       </div>
       <div className="mt-4 flex gap-5 text-xs text-foreground/55">
         <span className="flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full bg-[#2a2930]" /> Knows
+          <span className="h-3 w-3 rounded-full bg-[#161616]" /> Knows
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full border-[1.5px] border-dashed border-foreground/30" /> Out of the loop
+          <span className="h-3 w-3 rounded-full bg-[repeating-linear-gradient(135deg,#c9c6ba_0_1.5px,transparent_1.5px_4px)]" /> Out of the loop
         </span>
       </div>
     </figure>
@@ -106,7 +106,7 @@ export function WhoKnows() {
 }
 
 function Node({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "soft" | "dark" }) {
-  const t = tone === "dark" ? "bg-[#2a2930] text-white" : tone === "soft" ? "bg-background border border-border" : "text-foreground"
+  const t = tone === "dark" ? "bg-[#161616] text-white" : tone === "soft" ? "bg-white border border-[#e7e5dd]" : "text-foreground"
   return <span className={`inline-block rounded-xl px-4 py-2 text-[15px] font-medium ${t}`}>{children}</span>
 }
 
@@ -164,7 +164,7 @@ export function TaskVsProposal() {
     <div className="grid gap-4 sm:grid-cols-2">
       {data.map((d) => (
         <div key={d.name} className={`${panel} p-6`}>
-          <span className="inline-block rounded-lg bg-[#2a2930] px-2.5 py-1 text-sm font-semibold text-white">{d.name}</span>
+          <span className="inline-block rounded-lg bg-[#161616] px-2.5 py-1 text-sm font-semibold text-white">{d.name}</span>
           <p className="mt-3 text-[17px] text-foreground">{d.lead}</p>
           <dl className="mt-4 m-0 divide-y divide-border/70 border-t border-border/70">
             {d.rows.map(([k, v]) => (

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import {
   Bell,
+  ChevronDown,
   Briefcase,
   Calendar,
   Check,
@@ -31,7 +32,7 @@ const c = (...names: (string | false | undefined)[]) =>
     .map((k) => s[k] ?? k)
     .join(" ")
 
-export const UI_FONT = "var(--font-tm), 'Plus Jakarta Sans', Manrope, system-ui, sans-serif"
+export const UI_FONT = "var(--font-tm), Outfit, Manrope, system-ui, sans-serif"
 
 export function PetalT({ size = 16 }: { size?: number }) {
   return (
@@ -42,12 +43,12 @@ export function PetalT({ size = 16 }: { size?: number }) {
 }
 
 const PEOPLE: Record<string, string> = {
-  "Violet Hyun": "#6f6a86",
-  "Sam Okafor": "#9b7b5c",
-  "Jordan Lee": "#5d6f8a",
-  "Priya Raman": "#86708f",
-  "Leo Martins": "#5f7d6f",
-  "Dana Kim": "#8a7f6a",
+  "Violet Hyun": "#161616",
+  "Sam Okafor": "#4a4944",
+  "Jordan Lee": "#7a786f",
+  "Priya Raman": "#5f5d57",
+  "Leo Martins": "#8e8c83",
+  "Dana Kim": "#3a3935",
 }
 function Av({ name, sm }: { name: string; sm?: boolean }) {
   const ini = name
@@ -76,75 +77,49 @@ function Window({ url, children, className }: { url: string; children: ReactNode
 }
 
 type Nav = "home" | "projects" | "proposals" | "team"
-function Shell({ on, crumbs, children, url }: { on: Nav; crumbs: string[]; children: ReactNode; url: string }) {
-  const items: [Nav, string, typeof Home, number?][] = [
-    ["home", "Home", Home, 3],
-    ["projects", "Projects", Briefcase],
-    ["proposals", "Proposals", GitPullRequestArrow, 4],
-    ["team", "Team", Users],
+function Shell({ on, crumbs, head, children, url }: { on: Nav; crumbs?: string[]; head: ReactNode; children?: ReactNode; url: string }) {
+  const links: [Nav, string][] = [
+    ["home", "Home"],
+    ["projects", "Projects"],
+    ["proposals", "Proposals"],
+    ["team", "Team"],
   ]
   return (
     <Window url={url}>
       <div className={s.app}>
-        <aside className={s.side}>
-          <div className={s.brand}>
-            <span className={s.logo}>
-              <PetalT />
-            </span>
-            <span>
-              <b>TaskMaster</b>
-              <small>Personal Finance</small>
-            </span>
-          </div>
-          <div className={s.search}>
-            <Search size={13} /> Search anything <kbd>⌘K</kbd>
-          </div>
-          <div className={s.navh}>Workspace</div>
-          {items.map(([k, label, Icon, n]) => (
-            <div key={k} className={c("nav", on === k && "on")}>
-              <Icon /> {label}
-              {n ? <span className={s.count}>{n}</span> : null}
-            </div>
-          ))}
-          <div className={s.navh}>Favorites</div>
-          {[
-            ["Subscription Management", "#8d88a6"],
-            ["International Transfers", "#b89a6e"],
-            ["Card Security", "#7a9686"],
-          ].map(([n, col]) => (
-            <div key={n} className={s.fav}>
-              <i style={{ background: col }} />
-              {n}
-            </div>
-          ))}
-          <div style={{ height: 120 }} />
-          <div className={c("nav")}>
-            <Settings /> Settings
-          </div>
-          <div className={s.me}>
-            <Av name="Violet Hyun" />
-            <span>
-              <b>Violet Hyun</b>
-              <small>My workspace</small>
-            </span>
-          </div>
-        </aside>
-        <div className={s.main}>
-          <div className={s.topbar}>
-            {crumbs.map((cr, i) => (
-              <span key={cr}>
-                {i === crumbs.length - 1 ? <b>{cr}</b> : cr}
-                {i < crumbs.length - 1 ? <span style={{ margin: "0 0 0 10px" }}>/</span> : null}
+        <header className={s.header}>
+          <span className={s.wordmark}>TaskMaster</span>
+          <div className={s.links}>
+            {links.map(([k, label]) => (
+              <span key={k} className={on === k ? s.on : undefined}>
+                {label}
               </span>
             ))}
-            <span className="right" style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-              <span className={s.iconbtn}>
-                <Bell />
-              </span>
-              <Av name="Violet Hyun" />
-            </span>
+            <span>Settings</span>
           </div>
-          <div className={s.body}>{children}</div>
+          <span className={s.hright}>
+            <Search />
+            <Bell />
+            <span className={s.row}>
+              <Av name="Violet Hyun" /> Violet Hyun <ChevronDown style={{ width: 14, height: 14 }} />
+            </span>
+          </span>
+        </header>
+        <div className={s.main}>
+          <div className={s.band}>
+            {crumbs && crumbs.length > 1 ? (
+              <div className={s.crumbs}>
+                {crumbs.map((cr, i) => (
+                  <span key={cr}>
+                    {i === crumbs.length - 1 ? <b>{cr}</b> : cr}
+                    {i < crumbs.length - 1 ? <span style={{ margin: "0 7px" }}>/</span> : null}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {head}
+          </div>
+          {children ? <div className={s.body}>{children}</div> : null}
         </div>
       </div>
     </Window>
@@ -154,36 +129,52 @@ function Shell({ on, crumbs, children, url }: { on: Nav; crumbs: string[]; child
 /* ---------------- Home ---------------- */
 export function HomeScreen() {
   return (
-    <Shell on="home" crumbs={["Home"]} url="taskmaster.app/home">
-      <div className={s.between}>
-        <div>
-          <div className={s.eyebrow}>Monday, Dec 14</div>
-          <div className={s.h1}><span data-pin="1" data-pin-at="r">My workspace</span></div>
+    <Shell
+      on="home"
+      url="taskmaster.app/home"
+      head={
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 24, alignItems: "end" }}>
+          <div>
+            <div className={s.eyebrow}>Monday, Dec 14</div>
+            <div className={s.h1}>
+              <span data-pin="1" data-pin-at="r">My workspace</span>
+            </div>
+            <div className={s.row} style={{ alignItems: "flex-end", gap: 14, marginTop: 18 }}>
+              <span className={s.big}>3</span>
+              <span style={{ fontSize: 13, color: "var(--t2)", paddingBottom: 6, lineHeight: 1.35 }}>
+                decisions and actions
+                <br />
+                need you today
+              </span>
+            </div>
+            <div className={s.strip} style={{ marginTop: 14 }}>
+              <span className={c("chip c-red")}>
+                <Bell /> Respond to Sam&apos;s concern
+              </span>
+              <span className={c("chip c-yellow")}>
+                <Clock /> Required review due tomorrow
+              </span>
+              <span className={c("chip c-red")}>
+                <Bell /> 1 task overdue
+              </span>
+            </div>
+          </div>
+          <div style={{ display: "grid", justifyItems: "end", gap: 10 }}>
+            <div className={s.row}>
+              <span className={s.btn}>
+                <Briefcase /> All projects
+              </span>
+              <span className={c("btn dark")}>
+                <Plus /> New work item
+              </span>
+            </div>
+            <span style={{ fontSize: 11, color: "var(--t3)" }}>Latest update: 4 since yesterday</span>
+          </div>
         </div>
-        <div className={s.row}>
-          <span className={s.btn}>
-            <Briefcase /> All projects
-          </span>
-          <span className={c("btn dark")}>
-            <Plus /> New work item
-          </span>
-        </div>
-      </div>
-      <div className={s.strip}>
-        <b style={{ whiteSpace: "nowrap" }}>3 decisions and actions need you</b>
-        <span className={c("chip c-red")}>
-          <Bell /> Respond to Sam&apos;s concern
-        </span>
-        <span className={c("chip c-yellow")}>
-          <Clock /> Required review due tomorrow
-        </span>
-        <span className={c("chip c-red")}>
-          <Bell /> 1 task overdue
-        </span>
-        <span style={{ marginLeft: "auto", fontSize: 11, color: "var(--t3)", whiteSpace: "nowrap" }}>4 updates since yesterday</span>
-      </div>
+      }
+    >
       <div className={s.cols}>
-        <div className={s.lane} data-pin="2">
+        <div className={s.lane} data-pin="2" data-pin-at="tr">
           <div className={s.laneh}>
             <b>Needs you</b>
             <span>3</span>
@@ -239,7 +230,7 @@ export function HomeScreen() {
             </div>
           ))}
         </div>
-        <div className={s.lane} data-pin="3">
+        <div className={s.lane} data-pin="3" data-pin-at="tr">
           <div className={s.laneh}>
             <b>Updates</b>
             <span>4</span>
@@ -274,16 +265,20 @@ export function ProjectsScreen() {
     ["Customer Onboarding", "Get new customers to their first payment sooner", "On track", "c-violet", 8, 21, "Due Feb 26 · 74 days", "1 open decision", ""],
   ]
   return (
-    <Shell on="projects" crumbs={["Projects"]} url="taskmaster.app/projects">
-      <div className={s.between}>
-        <div>
-          <div className={s.eyebrow}>5 active · 1 completed</div>
-          <div className={s.h1}>Projects</div>
-        </div>
-        <span className={c("btn dark")}>
-          <Plus /> New project
-        </span>
-      </div>
+    <Shell
+      on="projects" crumbs={["Projects"]} url="taskmaster.app/projects"
+      head={
+          <div className={s.between}>
+            <div>
+              <div className={s.eyebrow}>5 active · 1 completed</div>
+              <div className={s.h1}>Projects</div>
+            </div>
+            <span className={c("btn dark")}>
+              <Plus /> New project
+            </span>
+          </div>
+      }
+    >
       <div className={s.between} style={{ marginTop: 14 }}>
         <div className={s.tabs}>
           <span className={s.on}>Active · 5</span>
@@ -299,7 +294,7 @@ export function ProjectsScreen() {
       </div>
       <div className={s.pgrid}>
         {P.map(([t, d, st, tone, done, total, due, dec]) => (
-          <div key={t} className={c("card proj")} {...(st === "At risk" ? { "data-pin": "1", "data-pin-at": "tr" } : {})}>
+          <div key={t} className={c("card proj", st === "At risk" && "inv")} {...(st === "At risk" ? { "data-pin": "1", "data-pin-at": "tr" } : {})}>
             <div className={s.between}>
               <span className={s.pt}>{t}</span>
               <span className={c("chip", tone)}>{st}</span>
@@ -307,7 +302,7 @@ export function ProjectsScreen() {
             <div className={s.pd}>{d}</div>
             <div className={s.between} style={{ gap: 10 }}>
               <div className={s.bar} style={{ flex: 1 }}>
-                <i style={{ width: `${(done / total) * 100}%`, background: tone === "c-red" ? "#b0524a" : undefined }} />
+                <i style={{ width: `${(done / total) * 100}%`, background: tone === "c-red" ? "#fff" : undefined }} />
               </div>
               <span style={{ fontSize: 10.5, color: "var(--t3)" }}>
                 {done} of {total} tasks
@@ -479,26 +474,30 @@ export function ProjectDetailScreen() {
   } as const
   const cols = { gridTemplateColumns: "64px minmax(0,1fr) 150px 120px 60px" }
   return (
-    <Shell on="projects" crumbs={["Projects", "Subscription Management"]} url="taskmaster.app/projects/subscriptions">
-      <div className={s.between} style={{ alignItems: "flex-start" }}>
-        <div>
-          <div className={s.h1}>Subscription Management</div>
-          <div className={s.row} style={{ marginTop: 6, fontSize: 11.5, color: "var(--t2)", gap: 12 }}>
-            <span className={s.row} style={{ gap: 5 }}>
-              <Av name="Violet Hyun" sm /> Project lead Violet Hyun
-            </span>
-            <span className={s.meta} style={{ fontSize: 11.5 }}>
-              <Calendar /> Target release Jan 29
-            </span>
-            <span className={s.meta} style={{ fontSize: 11.5 }}>
-              <CheckCircle2 /> <span data-pin="1" data-pin-at="r">Help customers understand and manage their recurring expenses</span>
+    <Shell
+      on="projects" crumbs={["Projects", "Subscription Management"]} url="taskmaster.app/projects/subscriptions"
+      head={
+          <div className={s.between} style={{ alignItems: "flex-start" }}>
+            <div>
+              <div className={s.h1}>Subscription Management</div>
+              <div className={s.row} style={{ marginTop: 6, fontSize: 11.5, color: "var(--t2)", gap: 12 }}>
+                <span className={s.row} style={{ gap: 5 }}>
+                  <Av name="Violet Hyun" sm /> Project lead Violet Hyun
+                </span>
+                <span className={s.meta} style={{ fontSize: 11.5 }}>
+                  <Calendar /> Target release Jan 29
+                </span>
+                <span className={s.meta} style={{ fontSize: 11.5 }}>
+                  <CheckCircle2 /> <span data-pin="1" data-pin-at="r">Help customers understand and manage their recurring expenses</span>
+                </span>
+              </div>
+            </div>
+            <span className={c("btn dark")}>
+              <Plus /> New work item
             </span>
           </div>
-        </div>
-        <span className={c("btn dark")}>
-          <Plus /> New work item
-        </span>
-      </div>
+      }
+    >
       <div className={s.tabs} style={{ marginTop: 14 }} data-pin="3" data-pin-at="r">
         <span>Overview</span>
         <span className={s.on}>Tasks · 29</span>
@@ -653,20 +652,23 @@ export function TaskDetailScreen() {
 /* ---------------- Proposal detail ---------------- */
 export function ProposalDetailScreen() {
   return (
-    <Shell on="proposals" crumbs={["Projects", "Subscription Management", "Upcoming subscription reminders"]} url="taskmaster.app/proposals/42">
-      <div className={s.between} style={{ alignItems: "flex-start" }}>
-        <div>
-          <div className={s.eyebrow}>Subscription Management / Proposal</div>
-          <div className={s.h1}>Upcoming subscription reminders</div>
-          <div className={s.row} style={{ marginTop: 6, fontSize: 11.5, color: "var(--t2)" }}>
-            <span className={c("chip c-violet")}>In review</span> Decision owner: Violet Hyun · Proposal owner: Jordan Lee
+    <Shell
+      on="proposals" crumbs={["Projects", "Subscription Management", "Upcoming subscription reminders"]} url="taskmaster.app/proposals/42"
+      head={
+          <div className={s.between} style={{ alignItems: "flex-start" }}>
+            <div>
+                            <div className={s.h1}>Upcoming subscription reminders</div>
+              <div className={s.row} style={{ marginTop: 6, fontSize: 11.5, color: "var(--t2)" }}>
+                <span className={c("chip c-violet")}>In review</span> Decision owner: Violet Hyun · Proposal owner: Jordan Lee
+              </div>
+            </div>
+            <div className={s.row}>
+              <span className={s.btn}>Copy link</span>
+              <span className={s.btn}>Request input</span>
+            </div>
           </div>
-        </div>
-        <div className={s.row}>
-          <span className={s.btn}>Copy link</span>
-          <span className={s.btn}>Request input</span>
-        </div>
-      </div>
+      }
+    >
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 260px", gap: 12, marginTop: 14 }}>
         <div style={{ display: "grid", gap: 12 }}>
           <div className={c("card panel")} data-pin="1" data-pin-at="tr">
@@ -777,21 +779,25 @@ export function TeamScreen() {
   ]
   const cols = { gridTemplateColumns: "150px minmax(0,1fr) 170px" }
   return (
-    <Shell on="team" crumbs={["Team"]} url="taskmaster.app/team">
-      <div className={s.between}>
-        <div>
-          <div className={s.eyebrow}>Personal Finance · 6 people · 33 of 38d planned · 5d on reviews and concerns</div>
-          <div className={s.h1}>Team</div>
-        </div>
-        <div className={s.row}>
-          <span className={s.btn}>
-            <Calendar /> Sprint 23 · Dec 14 to 24
-          </span>
-          <span className={s.btn}>
-            <Briefcase /> All projects
-          </span>
-        </div>
-      </div>
+    <Shell
+      on="team" crumbs={["Team"]} url="taskmaster.app/team"
+      head={
+          <div className={s.between}>
+            <div>
+              <div className={s.eyebrow}>Personal Finance · 6 people · 33 of 38d planned · 5d on reviews and concerns</div>
+              <div className={s.h1}>Team</div>
+            </div>
+            <div className={s.row}>
+              <span className={s.btn}>
+                <Calendar /> Sprint 23 · Dec 14 to 24
+              </span>
+              <span className={s.btn}>
+                <Briefcase /> All projects
+              </span>
+            </div>
+          </div>
+      }
+    >
       <div className={s.table} style={{ marginTop: 14 }}>
         <div className={c("tr th")} style={cols}>
           <span>Member</span>
@@ -800,7 +806,7 @@ export function TeamScreen() {
         </div>
         {T.map(([n, r, items, used, avail, label, tone]) => {
           const pct = avail ? Math.min(100, (used / avail) * 100) : 0
-          const fill = tone === "c-red" ? "#b0524a" : tone === "c-yellow" ? "#b39a5e" : "var(--dk)"
+          const fill = tone === "c-green" ? "#8e8c83" : "var(--dk)"
           return (
             <div key={n} className={s.tr} style={{ ...cols, alignItems: "start", padding: "11px 14px" }}>
               <span className={s.row}>
@@ -815,13 +821,13 @@ export function TeamScreen() {
                   const [head, ...rest] = it.split(" ")
                   const kind = /^(Concern|Review|Proposal|Decision)$/.test(head)
                   return (
-                    <span key={it} className={s.tag} style={kind ? { background: "#f4f3f8", borderColor: "#e6e4ee" } : undefined} {...(it === "Review Reminders 1d" ? { "data-pin": "3", "data-pin-at": "r" } : {})}>
+                    <span key={it} className={s.tag} style={kind ? { background: "var(--greige)", borderColor: "var(--greige)" } : undefined} {...(it === "Review Reminders 1d" ? { "data-pin": "3", "data-pin-at": "r" } : {})}>
                       <b>{head}</b> {rest.join(" ")}
                     </span>
                   )
                 })}
               </span>
-              <span style={{ display: "grid", gap: 6 }} {...(tone === "c-red" ? { "data-pin": "2", "data-pin-at": "tr" } : {})}>
+              <span style={{ display: "grid", gap: 6 }}>
                 <span className={s.between} style={{ gap: 8 }}>
                   <span className={s.cap} style={{ flex: 1, ...(avail ? {} : { backgroundImage: "repeating-linear-gradient(90deg,#e4e4e8 0 3px,transparent 3px 6px)" }) }}>
                     <i style={{ width: `${pct}%`, background: fill }} />
@@ -829,7 +835,7 @@ export function TeamScreen() {
                   <span style={{ fontSize: 10.5, color: "var(--t3)", width: 34, textAlign: "right" }}>{avail ? `${used} / ${avail}d` : "- / -"}</span>
                 </span>
                 <span className={s.between}>
-                  <span className={c("chip", tone)}>{label}</span>
+                  <span className={c("chip", tone)} {...(tone === "c-red" ? { "data-pin": "2", "data-pin-at": "r" } : {})}>{label}</span>
                   {tone === "c-red" ? <span className={s.btn} style={{ padding: "3px 8px", fontSize: 10.5 }}>Rebalance</span> : null}
                   {tone === "c-gray" ? <span className={s.btn} style={{ padding: "3px 8px", fontSize: 10.5 }}>Ask Dana</span> : null}
                 </span>
