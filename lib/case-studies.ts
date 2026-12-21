@@ -471,10 +471,10 @@ export const caseStudies: Record<string, CaseStudyData> = {
     slug: "vendelux",
     title: "Vendelux",
     subtitle:
-      "Product Intern on an AI-powered B2B event intelligence platform (public writeup stays high level on unreleased work)",
+      "Product Design Intern on an AI-powered B2B event intelligence platform (public writeup stays high level on unreleased work)",
     category: "Product design",
     year: "2026",
-    role: "Product Intern",
+    role: "Product Design Intern",
     duration: "March 2026 – ongoing",
     tools: ["Figma", "Claude Code", "Claude Design", "Linear", "Figma MCP"],
     image: "/images/vendelux-cover.png",

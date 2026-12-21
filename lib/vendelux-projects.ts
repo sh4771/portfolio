@@ -78,7 +78,7 @@ export const vendeluxProjects: VendeluxProject[] = [
       alt: "Vendelux segment builder showing job title and seniority filters with include/exclude toggles",
     },
     quickFacts: [
-      { label: "My Role", value: "Product Intern" },
+      { label: "My Role", value: "Product Design Intern" },
       { label: "Timeline", value: "Mar – May 2026" },
       { label: "Team", value: "5-person team · 1 team lead, 1 PM, 2 engineers" },
       { label: "Users", value: "Event marketers and campaign coordinators" },
@@ -91,7 +91,7 @@ export const vendeluxProjects: VendeluxProject[] = [
       label: "Before: a raw table of 40,000 attendees",
     },
     credit: {
-      text: "Product Internship, Vendelux",
+      text: "Product Design Internship, Vendelux",
       linkText: "view the case study deck",
       url: "https://www.google.com/goto?url=CAESVQHrOzAVS88RVlmY9mMD39AUyefsVkijSEV8TB3EvZcnlB3w67wF-TEZteaFv_zxDj4qFYkO0DfYkfuM6jEyINF1Mm46PeqxTFl8SYUVhVIbrRZFzRM",
     },
@@ -207,14 +207,14 @@ export const vendeluxProjects: VendeluxProject[] = [
       alt: "Vendelux campaign creation view showing sub-campaign setup",
     },
     quickFacts: [
-      { label: "My Role", value: "Product Intern" },
+      { label: "My Role", value: "Product Design Intern" },
       { label: "Timeline", value: "Jul – Aug 2026" },
       { label: "Team", value: "5-person team · 1 lead, 1 PM, 2 engineers" },
       { label: "Users", value: "Forward-deployed engineers" },
       { label: "User Goal", value: "Set up campaigns and related sub-campaigns for event teams" },
       { label: "Outcome", value: "Shipped; Duplicate cut repeated setup from 9 to 3 steps, and weekly sub-campaign edits rose 83% vs. the old tool" },
     ],
-    credit: { text: "Product Internship, Vendelux" },
+    credit: { text: "Product Design Internship, Vendelux" },
     role: [],
     boxes: [
       {
@@ -347,7 +347,7 @@ export const vendeluxProjects: VendeluxProject[] = [
       alt: "Budget and performance panel with Conversion and Close steps, and a Planner board card showing budget $59k, closed-won $455k and projected ROI 7.7x",
     },
     quickFacts: [
-      { label: "My Role", value: "Product Intern" },
+      { label: "My Role", value: "Product Design Intern" },
       { label: "Timeline", value: "Sep – Nov 2026" },
       { label: "Team", value: "PM, CEO and engineering" },
       { label: "Users", value: "Event marketers and budget owners" },
@@ -471,14 +471,14 @@ export const vendeluxProjects: VendeluxProject[] = [
       alt: "Vendelux Meetings dashboard showing campaigns and their status",
     },
     quickFacts: [
-      { label: "My Role", value: "Product Intern" },
+      { label: "My Role", value: "Product Design Intern" },
       { label: "Timeline", value: "Jul – Aug 2026" },
       { label: "Team", value: "5-person team · 1 team lead, 1 PM, 2 engineers" },
       { label: "Users", value: "Customers hosting events, setting outreach goals" },
       { label: "User Goal", value: "Find the right outreach audience and see predicted attendees for upcoming events" },
       { label: "Outcome", value: "In design review; not yet shipped to engineering or tested with customers" },
     ],
-    credit: { text: "Product Internship, Vendelux" },
+    credit: { text: "Product Design Internship, Vendelux" },
     role: [],
     boxes: [
       {

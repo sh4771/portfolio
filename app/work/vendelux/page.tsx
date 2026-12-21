@@ -32,7 +32,7 @@ export default function VendeluxPage() {
           <CaseHero
             slug="vendelux"
             title="Vendelux"
-            roles={["Product design", "Product Intern"]}
+            roles={["Product design", "Product Design Intern"]}
             tagline="An AI event-marketing platform that helps companies pick the right events, people and meetings."
             when="March 2026 – Present"
             forWhom="Vendelux, B2B event intelligence"

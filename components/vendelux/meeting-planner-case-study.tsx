@@ -148,11 +148,11 @@ export function MeetingPlannerCaseStudy() {
         <div className="space-y-1.5">
           <p className="cs-eyebrow">Vendelux · Meeting Planner</p>
           <h1 className="cs-h1">&ldquo;Expected Meetings: 36.&rdquo; Where did 36 come from?</h1>
-          <p className="text-sm text-foreground/60">Jul – Aug 2026 · Product Intern · In design review</p>
+          <p className="text-sm text-foreground/60">Jul – Aug 2026 · Product Design Intern · In design review</p>
         </div>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/50 bg-border/50 sm:grid-cols-4">
           {[
-            ["Role", "Product Intern, sole designer"],
+            ["Role", "Product Design Intern, sole designer"],
             ["Team", "PM, 2 engineers, team lead"],
             ["Users", "Customers planning event outreach"],
             ["Goal", "Plan outreach around a number they trust"],

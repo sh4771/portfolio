@@ -63,9 +63,9 @@ export function CampaignAdminCaseStudy() {
         eyebrow="Vendelux · Campaign Admin"
         title="Turning a cut feature into a faster setup flow"
         lead="Bulk editing was cut. Duplicate took setup from 9 steps to 3, and weekly edits rose 83%."
-        meta="Jul – Aug 2026 · Product Intern · Shipped"
+        meta="Jul – Aug 2026 · Product Design Intern · Shipped"
         facts={[
-          ["Role", "Product Intern, sole designer"],
+          ["Role", "Product Design Intern, sole designer"],
           ["Team", "PM, engineers, data lead"],
           ["Users", "Forward-deployed engineers (FDEs)"],
           ["Goal", "Set up related sub-campaigns fast"],

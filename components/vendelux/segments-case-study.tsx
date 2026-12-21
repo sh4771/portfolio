@@ -160,11 +160,11 @@ export function SegmentsCaseStudy() {
         <div className="space-y-1.5">
           <p className="cs-eyebrow">Segments</p>
           <h1 className="cs-h1">Guiding marketers to the right audience</h1>
-          <p className="text-sm text-foreground/60">Apr – Oct 2026 · Product Intern</p>
+          <p className="text-sm text-foreground/60">Apr – Oct 2026 · Product Design Intern</p>
         </div>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/50 bg-border/50 sm:grid-cols-4">
           {[
-            ["Role", "Product Intern"],
+            ["Role", "Product Design Intern"],
             ["Team", "PM, 2 engineers, team lead"],
             ["Users", "Event marketers"],
             ["Goal", "Build an audience once, reuse it everywhere"],
