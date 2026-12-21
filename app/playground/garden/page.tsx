@@ -12,11 +12,11 @@ export default function PlaygroundPage() {
   return (
     <>
       <Navigation />
-      <main className="pt-28 pb-28 lg:pt-36">
+      <main className="case-type pt-28 pb-28 lg:pt-36">
         <div className="site-col space-y-12">
           <header className="max-w-2xl space-y-3">
-            <p className="text-xs font-medium tracking-[0.16em] text-foreground/50 uppercase">Playground</p>
-            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Grow a flower</h1>
+            <p className="cs-eyebrow">Playground</p>
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight text-balance md:text-[2.5rem]">Grow a flower</h1>
             <p className="text-lg leading-snug text-foreground/65 text-pretty">
               Draw one, build one, or grow one from a word. Then plant it in the garden for the next visitor to find.
             </p>

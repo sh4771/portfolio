@@ -374,7 +374,7 @@ export function RoiCaseStudy() {
 
       {/* 5. In context */}
       <Section eyebrow="05 · In context" title="Marketers compare events, so the board stays visible">
-        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-muted/30 p-4">
+        <div data-mock className="relative overflow-hidden rounded-2xl border border-border/60 bg-muted/30 p-4">
           <div className="grid grid-cols-2 gap-3 pr-[38%] sm:grid-cols-3">
             {[
               { e: "Microsoft Ignite", b: "$59k", x: "7.7x", on: true },

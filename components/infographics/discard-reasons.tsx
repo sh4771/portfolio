@@ -74,7 +74,7 @@ function ReasonRow({
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex items-baseline justify-between gap-4">
             <span
-              className={`truncate text-sm md:text-base ${emphasized ? "font-medium text-foreground" : "text-foreground"}`}
+              className={`text-sm leading-snug md:text-base ${emphasized ? "font-medium text-foreground" : "text-foreground"}`}
             >
               {label}
             </span>
@@ -102,7 +102,7 @@ export default function DiscardReasons() {
   const proposalMax = Math.max(...proposalReasons.map((r) => r.percentage))
 
   return (
-    <div className="space-y-8">
+    <div data-mock className="space-y-8">
       <div className="space-y-2">
         <span className="cs-eyebrow">
           02 · Discard Reasons

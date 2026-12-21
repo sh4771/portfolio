@@ -73,7 +73,7 @@ function Tension() {
 
 function AwarenessDots() {
   return (
-    <div className={cn(card, "flex flex-col gap-4 p-5")}>
+    <div data-mock className={cn(card, "flex flex-col gap-4 p-5")}>
       <p className="cs-eyebrow">Who knows the normal range?<Cite n={1} /></p>
       <div className="grid grid-cols-2 gap-5">
         {[
@@ -111,7 +111,7 @@ function PriorityBars() {
         {PRIORITY.map(([I, label, v]) => {
           const low = label === "Hearing check"
           return (
-            <div key={label} className="grid grid-cols-[20px_110px_minmax(0,1fr)_36px] items-center gap-2.5 text-sm">
+            <div key={label} className="grid grid-cols-[20px_140px_minmax(0,1fr)_40px] items-center gap-2.5 text-sm">
               <I className={cn("h-4 w-4", low ? "text-red-600 dark:text-red-300" : "text-foreground/50")} aria-hidden />
               <span className={cn("truncate", low && "font-medium")}>{label}</span>
               <span className="h-2.5 overflow-hidden rounded-full bg-foreground/[0.06]">

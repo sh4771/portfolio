@@ -69,7 +69,7 @@ export default function ClothingLifecycle() {
   }, [paused])
 
   return (
-    <div className="w-full select-none">
+    <div data-mock className="w-full select-none">
       {/* Horizontal stage track */}
       <div className="relative flex items-stretch justify-between gap-0">
         {stages.map((stage, i) => {

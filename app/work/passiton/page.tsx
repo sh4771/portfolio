@@ -21,7 +21,7 @@ export default function Page() {
   return (
       <>
       <Navigation />
-      <main className="pt-32 pb-24">
+      <main className="case-type pt-32 pb-24">
         <div className="site-col  space-y-24">
 
           {/* Back Button */}
@@ -201,7 +201,7 @@ export default function Page() {
         {/* Reflection: learnings, time, next step */}
         <section id="reflection" className="relative scroll-mt-32">
           <div
-            className="pointer-events-none absolute -inset-x-8 -top-10 bottom-0 -z-10 rounded-[40px] opacity-90 blur-3xl"
+            className="pointer-events-none absolute inset-x-0 -top-10 sm:-inset-x-8 bottom-0 -z-10 rounded-[40px] opacity-90 blur-3xl"
             style={{
               background:
                 "radial-gradient(ellipse 80% 60% at 20% 30%, rgba(34, 197, 94, 0.12), transparent 50%), radial-gradient(ellipse 70% 50% at 85% 70%, rgba(59, 130, 246, 0.08), transparent 45%)",

@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <>
     <Navigation />
-      <main className="pt-32 pb-24">
+      <main className="case-type pt-32 pb-24">
       <div className="site-col  space-y-24">
 
         {/* Back Button */}

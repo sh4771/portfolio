@@ -38,7 +38,7 @@ export default async function CaseStudyPage({
   return (
     <>
       <Navigation />
-      <main className="pt-32 pb-12">
+      <main className="case-type pt-32 pb-12">
         <div className="site-col">
           {/* Back link */}
           <Link

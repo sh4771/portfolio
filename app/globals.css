@@ -148,22 +148,22 @@ body,
  */
 @layer components {
   .cs-eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground;
+    @apply text-[13px] font-medium uppercase tracking-[0.08em] text-muted-foreground;
   }
   .cs-h1 {
-    @apply text-2xl font-normal tracking-tight text-foreground md:text-3xl;
+    @apply text-3xl font-normal tracking-tight text-foreground md:text-4xl;
   }
   .cs-h2 {
-    @apply text-lg font-medium tracking-tight text-foreground md:text-xl;
+    @apply text-2xl font-medium tracking-tight text-foreground md:text-[28px] md:leading-tight;
   }
   .cs-h3 {
-    @apply text-base font-medium tracking-tight text-foreground;
+    @apply text-lg font-medium tracking-tight text-foreground;
   }
   .cs-body {
-    @apply text-sm leading-relaxed text-foreground/70;
+    @apply text-base leading-relaxed text-foreground/70;
   }
   .cs-caption {
-    @apply text-xs text-muted-foreground;
+    @apply text-sm text-muted-foreground;
   }
 }
 
@@ -487,4 +487,19 @@ html.embed main {
 .site-wide {
   width: 100%;
   padding-inline: clamp(24px, 4.2vw, 72px);
+}
+
+/* Case studies: narrative text follows the About scale (16 body, 14 small).
+   Mock UI inside a case study opts out with data-mock. */
+.case-type {
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+}
+.case-type [data-mock] {
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.4286;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.3333;
 }

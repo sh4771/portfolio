@@ -19,7 +19,7 @@ export default function VendeluxPage() {
   return (
     <>
       <Navigation />
-      <main className="pt-32 pb-24">
+      <main className="case-type pt-32 pb-24">
         <div className="site-col">
           <Link
             href="/#work"

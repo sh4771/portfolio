@@ -55,7 +55,7 @@ export default function Page() {
   return (
     <>
       <Navigation />
-      <main className="pt-32 pb-24">
+      <main className="case-type pt-32 pb-24">
         <div className="site-col space-y-24">
           <Link href="/#work" className="!mb-14 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
@@ -85,14 +85,13 @@ export default function Page() {
                   product approval, an engineering constraint could reopen the discussion for hours.
                 </p>
               </div>
-              <Figure src="problem.webp" alt="Product owns priority, design owns experience, engineering owns feasibility. Who owns alignment? Unclear." w={1800} h={871} />
+              <Figure src="problem.webp" alt="Product owns priority, design owns experience, engineering owns feasibility. Who owns alignment? Unclear." w={1720} h={721} />
             </div>
             <Figure
               src="who-knows.webp"
               alt="A grid of four product changes showing which of PM, designer, engineer and user knew about each one"
               w={1800}
               h={720}
-              caption="Who knows what? An illustrative reconstruction of my Vendelux experience."
             />
           </Section>
 

@@ -20,7 +20,7 @@ function Chapter({ n, title, children, id }: { n: string; title: string; childre
     <section id={id} className="scroll-mt-28 space-y-8">
       <div className="max-w-2xl space-y-2">
         <p className="cs-eyebrow">{n}</p>
-        <h2 className="text-2xl font-medium tracking-tight text-balance sm:text-3xl">{title}</h2>
+        <h2 className="cs-h2 text-balance">{title}</h2>
       </div>
       {children}
     </section>
@@ -99,7 +99,7 @@ export function AlongXRStory() {
       <header className="space-y-8">
         <div className="max-w-3xl space-y-4">
           <p className="cs-eyebrow">Along XR · Independent exploration · Spatial computing · 2026</p>
-          <h1 className="text-4xl font-medium tracking-tight text-balance sm:text-5xl">Along, beyond the screen.</h1>
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-balance md:text-[2.5rem]">Along, beyond the screen.</h1>
           <p className="max-w-[56ch] text-lg leading-relaxed text-foreground/70">An AR eyewear concept I explored on my own after our team&rsquo;s designathon project ended. Same walk, same Lolo, no phone in your hand.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
