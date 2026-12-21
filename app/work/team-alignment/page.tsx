@@ -1,11 +1,22 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { Plus_Jakarta_Sans } from "next/font/google"
 import { CaseHero } from "@/components/case-hero"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ContinueLink } from "@/components/continue-link"
+import { Annotated, IterationFlow, OwnershipGap, TaskVsProposal, WhoKnows, type Note } from "@/components/team-alignment/visuals"
+import {
+  CreateItemScreen,
+  HomeScreen,
+  NewProjectScreen,
+  ProjectDetailScreen,
+  ProjectsScreen,
+  ProposalDetailScreen,
+  TaskDetailScreen,
+  TeamScreen,
+} from "@/components/team-alignment/screens"
 
 export const metadata: Metadata = {
   title: "Designing for Alignment in Fast-Paced Product Teams · Violet Hyun",
@@ -13,18 +24,6 @@ export const metadata: Metadata = {
     "TaskMaster, a change-aware project management concept that helps product teams understand the impact of a change and coordinate next steps before execution gets disrupted.",
 }
 
-const IMG = "/images/team-alignment"
-
-function Figure({ src, alt, w, h, caption }: { src: string; alt: string; w: number; h: number; caption?: string }) {
-  return (
-    <figure className="space-y-3">
-      <div className="overflow-hidden rounded-3xl border border-border/60 bg-card">
-        <Image src={`${IMG}/${src}`} alt={alt} width={w} height={h} className="h-auto w-full" sizes="(min-width: 1024px) 1000px, 100vw" />
-      </div>
-      {caption ? <figcaption className="text-center text-xs text-foreground/50">{caption}</figcaption> : null}
-    </figure>
-  )
-}
 
 function Section({ id, n, eyebrow, title, children }: { id: string; n: string; eyebrow: string; title: string; children: React.ReactNode }) {
   return (
@@ -40,22 +39,106 @@ function Section({ id, n, eyebrow, title, children }: { id: string; n: string; e
   )
 }
 
-const SCREENS = [
-  { src: "home.webp", h: 1630, title: "Home", story: "Monday morning: Violet catches up and sees only the decisions that need her, the tasks she owns, and changes that affect her work." },
-  { src: "projects.webp", title: "Projects", story: "Open decisions sit next to delivery progress, sorted by urgency, so blockers surface before they hit a deadline." },
-  { src: "new-project.webp", title: "New project", story: "Goal first, then an owner, the team, and a review policy, so the team shares one objective before exploring solutions." },
-  { src: "create-work-item.webp", title: "Task or proposal", story: "Updating a status tag is a task. Payment reminders need input, so they start as a proposal with a decision owner and a deadline." },
-  { src: "project-detail.webp", h: 1630, title: "Project detail", story: "Committed tasks and open proposals live in the same project, with the shared objective and progress always in view." },
-  { src: "task-detail.webp", title: "Task detail", story: "Routine work moves fast and keeps affected teammates informed. If complexity shows up, the task converts into a proposal with its history." },
-  { src: "proposal-detail.webp", title: "Proposal detail", story: "Support wants reminders, engineering doubts date accuracy. Each concern gets an owner, and nothing commits until concerns are resolved." },
-  { src: "team-workload.webp", title: "Team workload", story: "Reviews and concerns count as work. Before asking Sam to investigate, Violet sees he is already over capacity." },
+const SCREENS: { title: string; story: string; width: number; screen: React.ReactNode; notes: Note[] }[] = [
+  {
+    title: "Home",
+    story: "Monday morning: Violet catches up and sees only the decisions that need her, the tasks she owns, and changes that affect her work.",
+    width: 1120,
+    screen: <HomeScreen />,
+    notes: [
+      { title: "Personalized workspace", text: "Organized around my responsibilities rather than my job title." },
+      { title: "Needs you", text: "Surface decisions that require my attention." },
+      { title: "Updates", text: "Stay informed without attending every discussion." },
+    ],
+  },
+  {
+    title: "Projects",
+    story: "Open decisions sit next to delivery progress, sorted by urgency, so blockers surface before they hit a deadline.",
+    width: 1120,
+    screen: <ProjectsScreen />,
+    notes: [
+      { title: "Early warning", text: "Identify potential blockers before they affect delivery." },
+      { title: "Most urgent first", text: "Prioritize attention across multiple projects." },
+      { title: "Open decisions", text: "See outstanding decisions alongside delivery progress." },
+    ],
+  },
+  {
+    title: "New project",
+    story: "Goal first, then an owner, the team, and a review policy, so the team shares one objective before exploring solutions.",
+    width: 780,
+    screen: <NewProjectScreen />,
+    notes: [
+      { title: "Goal first", text: "Establish a shared objective before exploring solutions." },
+      { title: "Owner", text: "Clarify ownership from the beginning." },
+      { title: "Team", text: "Identify relevant teammates early." },
+      { title: "Review policy", text: "Set expectations for stakeholder involvement." },
+    ],
+  },
+  {
+    title: "Task or proposal",
+    story: "Updating a status tag is a task. Payment reminders need input, so they start as a proposal with a decision owner and a deadline.",
+    width: 780,
+    screen: <CreateItemScreen />,
+    notes: [
+      { title: "Task or proposal", text: "Tasks move straight into execution. Proposals gather input before anyone commits." },
+      { title: "Input required", text: "Involve teammates whose expertise is necessary." },
+      { title: "Keep informed", text: "Maintain awareness without requiring active participation." },
+    ],
+  },
+  {
+    title: "Project detail",
+    story: "Committed tasks and open proposals live in the same project, with the shared objective and progress always in view.",
+    width: 1120,
+    screen: <ProjectDetailScreen />,
+    notes: [
+      { title: "Shared objective", text: "Keep the shared objective visible." },
+      { title: "Outline and progress", text: "Make progress updates easy to communicate." },
+      { title: "Tasks and proposals", text: "Separate committed work from ideas under consideration, in the same project." },
+    ],
+  },
+  {
+    title: "Task detail",
+    story: "Routine work moves fast and keeps affected teammates informed. If complexity shows up, the task converts into a proposal with its history.",
+    width: 780,
+    screen: <TaskDetailScreen />,
+    notes: [
+      { title: "Convert to proposal", text: "When unexpected complexity shows up, the task becomes a proposal. Its context and activity come with it." },
+      { title: "Keep informed", text: "Notify affected teammates without requiring approval." },
+      { title: "Why this task exists", text: "Preserve the reasoning behind each task." },
+    ],
+  },
+  {
+    title: "Proposal detail",
+    story: "Support wants reminders, engineering doubts date accuracy. Each concern gets an owner, and nothing commits until concerns are resolved.",
+    width: 1120,
+    screen: <ProposalDetailScreen />,
+    notes: [
+      { title: "User problem", text: "Ground discussions in the original customer need." },
+      { title: "Input required", text: "Clarify whose input is necessary." },
+      { title: "Concern owner", text: "Turn unresolved concerns into actionable responsibilities." },
+      { title: "Awaiting resolution", text: "Commit only when relevant concerns are addressed." },
+    ],
+  },
+  {
+    title: "Team workload",
+    story: "Reviews and concerns count as work. Before asking Sam to investigate, Violet sees he is already over capacity.",
+    width: 1120,
+    screen: <TeamScreen />,
+    notes: [
+      { title: "Across projects", text: "Surface responsibilities across multiple projects." },
+      { title: "At capacity", text: "Identify bottlenecks before assigning more work." },
+      { title: "Reviews count", text: "Recognize coordination as part of someone's workload." },
+    ],
+  },
 ]
+
+const tmFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-tm" })
 
 export default function Page() {
   return (
     <>
       <Navigation />
-      <main className="case-type pt-32 pb-24">
+      <main className={`case-type pt-32 pb-24 ${tmFont.variable}`}>
         <div className="site-col space-y-24">
           <Link href="/#work" className="!mb-14 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
@@ -85,14 +168,9 @@ export default function Page() {
                   product approval, an engineering constraint could reopen the discussion for hours.
                 </p>
               </div>
-              <Figure src="problem.webp" alt="Product owns priority, design owns experience, engineering owns feasibility. Who owns alignment? Unclear." w={1720} h={721} />
+              <OwnershipGap />
             </div>
-            <Figure
-              src="who-knows.webp"
-              alt="A grid of four product changes showing which of PM, designer, engineer and user knew about each one"
-              w={1800}
-              h={720}
-            />
+            <WhoKnows />
           </Section>
 
           <Section id="research" n="02" eyebrow="Research" title="How other teams handle it">
@@ -120,10 +198,10 @@ export default function Page() {
               My first idea gave every product change a shared space to discuss before execution. Thinking back to Vendelux, I realized that would
               stretch conversations and add the very coordination I wanted to cut. So I split the work in two.
             </p>
-            <Figure src="iteration.webp" alt="Initial direction: product change, collaborative proposal, execution. Revised: product change splits into task or proposal, then execution." w={1800} h={400} />
+            <IterationFlow />
             <div className="space-y-3">
               <h3 className="cs-h3">What if the level of collaboration adapted to the work itself?</h3>
-              <Figure src="task-vs-proposal.webp" alt="Task: routine changes with an assignee and due date. Proposal: complex decisions with a decision owner, required input and a deadline." w={1800} h={548} />
+              <TaskVsProposal />
             </div>
           </Section>
 
@@ -146,12 +224,14 @@ export default function Page() {
           <Section id="designs" n="05" eyebrow="Final designs" title="One project, two workflows">
             <div className="space-y-16">
               {SCREENS.map((sc) => (
-                <div key={sc.src} className="space-y-4">
+                <div key={sc.title} className="space-y-5">
                   <div className="max-w-2xl space-y-1">
                     <h3 className="cs-h3">{sc.title}</h3>
                     <p className="text-sm leading-relaxed text-foreground/65">{sc.story}</p>
                   </div>
-                  <Figure src={sc.src} alt={`TaskMaster ${sc.title} screen with annotations`} w={1800} h={sc.h ?? 1397} />
+                  <Annotated width={sc.width} notes={sc.notes}>
+                    {sc.screen}
+                  </Annotated>
                 </div>
               ))}
             </div>
