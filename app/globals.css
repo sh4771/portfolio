@@ -483,10 +483,12 @@ html.embed main {
 @keyframes flyin { 0% { opacity: 0; transform: translate(-120px, -80px) rotate(-20deg) } 20% { opacity: 1 } 60% { transform: translate(20px, -30px) rotate(10deg) } 100% { opacity: 1; transform: translate(calc(var(--w, 70px)), 10px) rotate(0) } }
 @keyframes rainfall { from { transform: translateY(0) } to { transform: translateY(520px) } }
 
-/* Homepage: same left/right edge as the hero copy */
+/* Homepage: same column as the About page */
 .site-wide {
   width: 100%;
-  padding-inline: clamp(24px, 4.2vw, 72px);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
 }
 
 /* Case studies: narrative text follows the About scale (16 body, 14 small).
