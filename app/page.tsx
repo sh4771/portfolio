@@ -11,7 +11,7 @@ export default function Home() {
         <Hero />
         <CaseStudyGrid />
       </main>
-      <Footer />
+      <Footer wide />
     </>
   )
 }

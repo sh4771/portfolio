@@ -460,7 +460,7 @@ export function CaseStudyGrid() {
 
   return (
     <section id="work" className="pb-24 pt-6">
-      <div className="site-col">
+      <div className="site-wide">
         <div ref={gridRef} className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           <div style={{ order: 0 }} className="sm:col-span-2 lg:col-span-3">
             <GroupedCaseStudy project={vendelux} />
