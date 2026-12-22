@@ -18,11 +18,12 @@ export const metadata = {
 }
 
 const FINAL_SCREENS = [
-  { src: "/images/greener-routes/proto-1-destination.png", caption: "Pick a destination" },
-  { src: "/images/greener-routes/proto-2-preferences.png", caption: "Set the detour limit" },
-  { src: "/images/greener-routes/proto-3-compare.png", caption: "Compare routes" },
-  { src: "/images/greener-routes/proto-4-directions.png", caption: "Walk it turn by turn" },
-  { src: "/images/greener-routes/proto-5-arrived.png", caption: "See what you gained" },
+  { src: "/images/greener-routes/v2/destination.webp", caption: "Pick a destination" },
+  { src: "/images/greener-routes/v2/prefs.webp", caption: "Set the detour limit" },
+  { src: "/images/greener-routes/v2/compare.webp", caption: "Compare routes" },
+  { src: "/images/greener-routes/v2/nav.webp", caption: "Walk it turn by turn" },
+  { src: "/images/greener-routes/v2/shade.webp", caption: "Find shade on the way" },
+  { src: "/images/greener-routes/v2/arrived.webp", caption: "See what you gained" },
 ]
 
 const NOTES = [
@@ -34,7 +35,7 @@ const NOTES = [
 function PhoneShot({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="overflow-hidden rounded-[1.75rem] border-[6px] border-foreground bg-background shadow-[0_24px_60px_rgba(0,0,0,0.12),0_8px_24px_rgba(0,0,0,0.08)]">
-      <Image src={src} alt={alt} width={640} height={1264} className="h-auto w-full" sizes="(max-width: 768px) 45vw, 180px" />
+      <Image src={src} alt={alt} width={780} height={1688} className="h-auto w-full" sizes="(max-width: 768px) 45vw, 180px" />
     </div>
   )
 }
@@ -45,7 +46,7 @@ export default function Page() {
       <Navigation />
       <main className="case-type pt-32 pb-24">
         <div
-          className="site-col  space-y-24 [--park-fill:#cfe0c3] [--park-ink:#2f4d38] [--park-tree:#9cc28a] [--route-green:#3f7a52] dark:[--park-fill:#2f4436] dark:[--park-ink:#cfe0c3] dark:[--park-tree:#3f5e48] dark:[--route-green:#86c29a] [--map-land:#ece8df] [--map-bldg:#dcd5c6] [--map-road:#fbfaf6] [--map-avenue:#ffffff] [--map-water:#b7d3e3] [--map-label:#7a7466] [--map-path:#e9e3cf] dark:[--map-land:#1b1b19] dark:[--map-bldg:#2a2a27] dark:[--map-road:#34332f] dark:[--map-avenue:#403f3a] dark:[--map-water:#1d3341] dark:[--map-label:#8f8b82] dark:[--map-path:#4a5a4d]"
+          className="site-col  space-y-24 [--park-fill:#cfe0c3] [--park-ink:#2f4d38] [--park-tree:#9cc28a] [--route-green:#4f9a58] dark:[--park-fill:#2f4436] dark:[--park-ink:#cfe0c3] dark:[--park-tree:#3f5e48] dark:[--route-green:#86c29a] [--map-land:#ece8df] [--map-bldg:#dcd5c6] [--map-road:#fbfaf6] [--map-avenue:#ffffff] [--map-water:#b7d3e3] [--map-label:#7a7466] [--map-path:#e9e3cf] dark:[--map-land:#1b1b19] dark:[--map-bldg:#2a2a27] dark:[--map-road:#34332f] dark:[--map-avenue:#403f3a] dark:[--map-water:#1d3341] dark:[--map-label:#8f8b82] dark:[--map-path:#4a5a4d]"
         >
           <Link
             href="/#work"
@@ -248,17 +249,42 @@ export default function Page() {
               <p className="cs-eyebrow">07 · Final designs</p>
               <h2 className="cs-h2">The full flow</h2>
               <p className="max-w-2xl text-sm leading-relaxed text-foreground/60 text-pretty">
-                Every step of the prototype above, start to finish. Each screen keeps the tradeoff visible: how
-                much green you gain, and what it costs in minutes.
+                Every step, start to finish. Each screen keeps the tradeoff visible: how much green you gain, and
+                what it costs in minutes.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6 md:gap-4">
               {FINAL_SCREENS.map((s) => (
                 <figure key={s.src} className="space-y-3">
                   <PhoneShot src={s.src} alt={s.caption} />
                   <figcaption className="text-center text-xs text-foreground/50">{s.caption}</figcaption>
                 </figure>
               ))}
+            </div>
+          </section>
+
+
+          {/* 08 On the street */}
+          <section id="on-the-street" className="space-y-8 scroll-mt-32">
+            <div className="space-y-2">
+              <p className="cs-eyebrow">08 · On the street</p>
+              <h2 className="cs-h2">Look up, not down, to find the shade</h2>
+              <p className="cs-body max-w-2xl text-pretty">
+                On a hot block, you want shade, not a map. The camera view marks shaded sidewalk ahead and keeps the next turn in sight.
+                The glasses version uses the same panels, so the route feels the same on any device.
+              </p>
+            </div>
+            <div className="grid items-start gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
+              <figure className="m-0 space-y-3">
+                <PhoneShot src="/images/greener-routes/v2/ar.webp" alt="Phone camera view with the route on the sidewalk and a shade marker 40 meters ahead" />
+                <figcaption className="text-center text-xs text-foreground/50">Phone AR</figcaption>
+              </figure>
+              <figure className="m-0 space-y-3">
+                <div className="overflow-hidden rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.12),0_8px_24px_rgba(0,0,0,0.08)]">
+                  <Image src="/images/greener-routes/v2/xr.webp" alt="Glasses view with floating turn, shade and route panels over a tree-lined street" width={2400} height={1350} className="h-auto w-full" sizes="(max-width: 768px) 100vw, 760px" />
+                </div>
+                <figcaption className="text-center text-xs text-foreground/50">XR glasses</figcaption>
+              </figure>
             </div>
           </section>
 

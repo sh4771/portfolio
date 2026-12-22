@@ -38,7 +38,7 @@ const DIRECTIONS: Record<RouteId, { icon: LucideIcon; text: string }[]> = {
 
 function Primary({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="mt-auto w-full rounded-full bg-foreground py-3.5 text-sm font-semibold text-background transition-opacity hover:opacity-85">
+    <button type="button" onClick={onClick} className="mt-auto w-full rounded-full bg-[#111] py-4 text-sm font-semibold text-white transition-opacity hover:opacity-85">
       {children}
     </button>
   )
@@ -104,10 +104,10 @@ export function PhonePrototype() {
 
   return (
     <div className="mx-auto w-full max-w-[340px]">
-      <div className="overflow-hidden rounded-[2.75rem] border-[10px] border-foreground bg-background shadow-[0_24px_60px_rgba(0,0,0,0.14)]">
-        <div className="flex h-12 items-end justify-between px-7 pb-1 text-[11px] font-semibold text-foreground">
+      <div className="overflow-hidden rounded-[2.75rem] border-[10px] border-[#111] bg-white text-[#111] shadow-[0_24px_60px_rgba(0,0,0,0.14)]">
+        <div className="flex h-12 items-end justify-between bg-white px-7 pb-1 text-[11px] font-semibold text-[#111]">
           <span>9:41</span>
-          <span className="h-4 w-16 rounded-full bg-foreground" aria-hidden="true" />
+          <span className="h-4 w-16 rounded-full bg-[#111]" aria-hidden="true" />
           <span className="w-7" />
         </div>
 
@@ -128,7 +128,7 @@ export function PhonePrototype() {
                 <h4 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground">Where to today?</h4>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Find a walk that works for you, not just the clock.</p>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-border/60 p-3">
+              <div className="flex items-center gap-3 rounded-2xl bg-[#f4f4f5] p-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: GREEN }}>
                   <Leaf className="h-4 w-4 text-background" aria-hidden />
                 </span>
@@ -147,7 +147,7 @@ export function PhonePrototype() {
                 <h4 className="text-xl font-semibold tracking-tight text-foreground">Route preferences</h4>
                 <p className="mt-1 text-xs text-muted-foreground">Going to {place}.</p>
               </div>
-              <div className="rounded-xl border border-border/60 p-4">
+              <div className="rounded-2xl bg-[#f4f4f5] p-4">
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm font-medium text-foreground">Maximum detour</span>
                   <span className="text-sm tabular-nums text-foreground">{maxDetour}%</span>
@@ -169,7 +169,7 @@ export function PhonePrototype() {
                   })}
                 </div>
               </div>
-              <button type="button" role="switch" aria-checked={preferGreen} onClick={() => setPreferGreen((v) => !v)} className="flex items-center justify-between gap-3 rounded-xl border border-border/60 p-4 text-left">
+              <button type="button" role="switch" aria-checked={preferGreen} onClick={() => setPreferGreen((v) => !v)} className="flex items-center justify-between gap-3 rounded-2xl bg-[#f4f4f5] p-4 text-left">
                 <span>
                   <span className="block text-sm font-medium text-foreground">Prioritize green space</span>
                   <span className="mt-1 block text-xs text-muted-foreground">Favor parks over minimizing time.</span>
@@ -178,7 +178,7 @@ export function PhonePrototype() {
                   <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform" style={{ transform: `translateX(${preferGreen ? 22 : 2}px)` }} />
                 </span>
               </button>
-              <div className="flex items-center justify-between rounded-xl bg-muted/40 px-4 py-3 text-xs text-foreground/80">
+              <div className="flex items-center justify-between rounded-2xl bg-[#f4f4f5] px-4 py-3 text-xs text-foreground/80">
                 <span>Green-space buffer</span>
                 <span>20 m (fixed)</span>
               </div>
@@ -210,7 +210,7 @@ export function PhonePrototype() {
                     type="button"
                     aria-pressed={chosen === r.id}
                     onClick={() => setChosen(r.id)}
-                    className={cn("w-full space-y-2 rounded-xl p-3 text-left transition-colors", chosen === r.id ? "border-2 border-foreground/70 bg-foreground/[0.03]" : "border border-border/60")}
+                    className={cn("w-full space-y-2 rounded-2xl p-3 text-left transition-colors", chosen === r.id ? "bg-white ring-2 ring-[#111]" : "bg-[#f4f4f5]")}
                   >
                     <span className="flex items-center justify-between">
                       <span className="text-sm font-medium text-foreground">{r.name}</span>
@@ -277,7 +277,7 @@ export function PhonePrototype() {
                 <p className="text-sm leading-relaxed text-foreground/70">You took the {route.name.toLowerCase()} route to {place}.</p>
               </div>
               {route.extraM > 0 && (
-                <div className="space-y-2.5 rounded-xl border border-border/60 p-4">
+                <div className="space-y-2.5 rounded-2xl bg-[#f4f4f5] p-4">
                   <p className="cs-eyebrow">Green along the way</p>
                   {[
                     [`${route.name}, yours`, route.exposure, false],
@@ -295,7 +295,7 @@ export function PhonePrototype() {
                 </div>
               )}
               <p className="text-center text-[11px] text-muted-foreground">A simulated walk. Nothing is tracked.</p>
-              <button type="button" onClick={reset} className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/20 py-3.5 text-sm font-semibold text-foreground">
+              <button type="button" onClick={reset} className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f4f4f5] py-4 text-sm font-semibold text-[#111]">
                 <RotateCcw className="h-4 w-4" />
                 Try another route
               </button>
