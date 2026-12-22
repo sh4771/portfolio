@@ -158,7 +158,7 @@ export default function Page() {
 
           <Section id="problem" n="01" eyebrow="Problem" title="When requirements change, shared context breaks first">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
-              <div className="space-y-4 text-[15px] leading-relaxed text-foreground/70">
+              <div className="cs-body space-y-4">
                 <p>
                   When product requirements evolve, cross-functional teams struggle to keep shared context and clear ownership. That creates delays
                   and coordination nobody needed.
@@ -186,7 +186,7 @@ export default function Page() {
                 </div>
               ))}
             </div>
-            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/70">
+            <p className="cs-body max-w-3xl">
               Slack fragments discussions. Jira supports planning and execution, but alignment still happens in separate conversations. The takeaway:
               different decisions need different levels of involvement. I wanted a workflow that keeps the team aligned{" "}
               <strong className="font-semibold text-foreground">without slowing down everyday work</strong>.
@@ -194,7 +194,7 @@ export default function Page() {
           </Section>
 
           <Section id="iteration" n="03" eyebrow="Iteration" title="Not every change needs a discussion">
-            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/70">
+            <p className="cs-body max-w-3xl">
               My first idea gave every product change a shared space to discuss before execution. Thinking back to Vendelux, I realized that would
               stretch conversations and add the very coordination I wanted to cut. So I split the work in two.
             </p>
@@ -221,7 +221,7 @@ export default function Page() {
             </div>
           </Section>
 
-          <Section id="designs" n="05" eyebrow="Final designs" title="One project, two workflows">
+          <Section id="designs" n="05" eyebrow="Final designs" title="Simplifying routine updates and aligning on larger decisions">
             <div className="space-y-16">
               {SCREENS.map((sc) => (
                 <div key={sc.title} className="space-y-5">
@@ -253,15 +253,18 @@ export default function Page() {
             </div>
           </Section>
 
-          <Section id="reflection" n="07" eyebrow="Reflection" title="What I learned">
+          <Section id="reflection" n="07" eyebrow="Reflection" title="Looking back">
             <div className="grid gap-8 md:grid-cols-2">
-              <p className="text-[15px] leading-relaxed text-foreground/70">
-                The brief asked me to be intentional about when to use AI. Brainstorming on my own first pushed me toward deeper questions about what
-                users need. I now know better when AI adds value and when to trust my own judgment.
-              </p>
+              <div className="space-y-2">
+                <h3 className="cs-h3">What I learned</h3>
+                <p className="cs-body">
+                  The brief asked me to be intentional about when to use AI. Brainstorming on my own first pushed me toward deeper questions about what
+                  users need. I now know better when AI adds value and when to trust my own judgment.
+                </p>
+              </div>
               <div className="space-y-2">
                 <h3 className="cs-h3">If I had more time</h3>
-                <p className="text-[15px] leading-relaxed text-foreground/70">
+                <p className="cs-body">
                   I would test with people from different product teams, build a fully interactive prototype, and check how naturally people move
                   between tasks and proposals. Most of all, I would validate whether TaskMaster really reduces coordination without adding another
                   layer of work.

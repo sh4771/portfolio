@@ -64,7 +64,7 @@ export default function Page() {
             when="July 2026 – Present"
             forWhom={
               <>
-                Columbia GSAPP, Palantir Design Challenge. Advised by Luc Wilson and{" "}
+                Palantir Design Challenge. Advised by Luc Wilson and{" "}
                 <a href="https://www.arch.columbia.edu/faculty/2411-meli-harvey" target="_blank" rel="noreferrer" className="underline decoration-foreground/20 underline-offset-4">
                   Meli Harvey
                 </a>
