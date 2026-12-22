@@ -107,7 +107,7 @@ const projects: CaseStudy[] = [
     description:
       "A walking-navigation prototype that recommends routes with higher green exposure, built for Computational Modeling at Columbia GSAPP, advised by Luc Wilson and Meli Harvey.",
     tags: ["2026", "Spatial Design", "In progress"],
-    context: "Columbia GSAPP, Computational Modeling",
+    context: "Columbia GSAPP, Palantir Design Challenge",
     category: "Spatial Design",
     softSkills: [],
     image: "/images/greener-routes/screen-route-choice.png",
