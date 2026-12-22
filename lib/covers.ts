@@ -4,7 +4,7 @@ import type { CoverSpec } from "@/components/project-cover"
 export const COVERS: Record<string, CoverSpec> = {
   "vendelux": { kind: "video", bg: "#e7ebf2", video: "/videos/vendelux-cover.mp4", screens: ["/images/vendelux-cover-poster.jpg"] },
   "passiton": { kind: "phone", bg: "#ece6dd", video: "/videos/covers/passiton.mp4", screens: ["/images/covers/posters/covers-passiton-poster.jpg"] },
-  "greener-routes": { kind: "phone", bg: "#e3ebe1", video: "/videos/covers/greener-routes.mp4", screens: ["/images/covers/posters/covers-greener-routes-poster.jpg"] },
+  "greener-routes": { kind: "video", bg: "#e3ebe1", video: "/videos/covers/greener-routes-xr.mp4", screens: ["/images/covers/posters/covers-greener-routes-xr-poster.jpg"] },
   "along": {
     kind: "phone",
     bg: "#f7dc6f",
