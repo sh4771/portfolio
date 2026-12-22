@@ -4,20 +4,7 @@ import type { CoverSpec } from "@/components/project-cover"
 export const COVERS: Record<string, CoverSpec> = {
   "vendelux": { kind: "video", bg: "#e7ebf2", video: "/videos/vendelux-cover.mp4", screens: ["/images/vendelux-cover-poster.jpg"] },
   "passiton": { kind: "phone", bg: "#ece6dd", video: "/videos/covers/passiton.mp4", screens: ["/images/covers/posters/covers-passiton-poster.jpg"] },
-  "greener-routes": {
-    kind: "phone",
-    bg: "#e3ebe1",
-    screens: ["/images/covers/greener-routes/g1.webp"],
-    flow: [
-      { src: "/images/covers/greener-routes/g1.webp", tap: [50, 93] },
-      { src: "/images/covers/greener-routes/g2.webp", tap: [50, 93] },
-      { src: "/images/covers/greener-routes/g3.webp", tap: [50, 75], hold: 900 },
-      { src: "/images/covers/greener-routes/g3b.webp", tap: [50, 93], hold: 700 },
-      { src: "/images/covers/greener-routes/g4.webp", hold: 1600 },
-      { src: "/images/covers/greener-routes/g5.webp", hold: 1800 },
-      { src: "/images/covers/greener-routes/g6.webp", hold: 1600 },
-    ],
-  },
+  "greener-routes": { kind: "phone", bg: "#e3ebe1", video: "/videos/covers/greener-routes.mp4", screens: ["/images/covers/posters/covers-greener-routes-poster.jpg"] },
   "along": {
     kind: "phone",
     bg: "#f7dc6f",
