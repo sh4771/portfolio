@@ -55,7 +55,7 @@ export const COVERS: Record<string, CoverSpec> = {
       { src: "/images/covers/mini-violet/2.webp", hold: 2000 },
     ],
   },
-  "reconcile": { kind: "phone", bg: "#e6e0fb", video: "/videos/covers/reconcile.mp4", screens: ["/images/covers/posters/covers-reconcile-poster.jpg"] },
+  "reconcile": { kind: "phone", bg: "#dfded7", video: "/videos/covers/reconcile.mp4", screens: ["/images/covers/posters/covers-reconcile-poster.jpg"] },
   "games4peace": { kind: "phone", bg: "#a3c2bb", video: "/videos/covers/games4peace.mp4", screens: ["/images/covers/posters/covers-games4peace-poster.jpg"] },
   "schedulink": {
     kind: "phone",

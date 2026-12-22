@@ -195,6 +195,69 @@ textarea{min-height:80px;margin-top:-8px;padding:12px;border:0;border-radius:8px
 .cause-btn.static{cursor:default}.rem-text{margin:-4px 0 12px}
 a.row-main{text-decoration:none}
 
+/* ===== Theme v2: warm gray canvas, white rounded cards, lemon + olive-black, Inter Tight ===== */
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(/fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+:root,[data-theme="light"]{
+  --font-sans:"Inter Tight",Inter,system-ui,sans-serif;
+  --background:#e9e8e3;--background-secondary:#ffffff;--background-tertiary:#f4f3ee;
+  --border-opaque:#dad8cf;--border-strong:#c4c2b8;--content-disabled:#b5b3a9;--content-tertiary:#9d9b91;--content-secondary:#67655c;--content-primary:#27251e;
+  --button-primary:#2d2b22;
+  --accent:#2d2b22;--accent-50:#f8f6c9;--accent-100:#f3f07a;--accent-300:#d8d466;--accent-600:#27251e;
+  --positive:#5d8a1c;--positive-50:#e9f5cf;--positive-100:#cdeb87;--positive-text:#3f5f10;
+  --warning:#c99309;--warning-50:#faf3cc;--warning-100:#f3f07a;--warning-text:#6e5304;
+  --negative:#a2463b;--amount-under:#8a5a12;--amount-over:#27251e;--timing:#c9c7be;
+  --chart-grid:#e3e1d9;--series-1:#2d2b22;--series-2:#d8d466;--series-3:#8fb74a;--series-4:#c99309;--series-5:#9d9b91;--series-6:#5d8a1c;
+  --radius300:12px;--radius400:20px;--radius500:24px;
+  --shadow400:0 1px 3px rgba(39,37,30,.12);
+}
+body{background:#dcdbd4;letter-spacing:-.01em}
+.screen{background:var(--background);box-shadow:0 0 0 10px #27251e,0 30px 60px rgba(39,37,30,.25)}
+.display{font-weight:400;letter-spacing:-.04em}
+.h1{font-weight:400;letter-spacing:-.035em}.h1.sm{font-weight:400}
+.h2{font-weight:500;letter-spacing:-.02em}.sheet h2{font-weight:500;letter-spacing:-.02em}
+.big,.mid{font-weight:400;letter-spacing:-.03em}
+.num{font-weight:500}
+.panel,.card-btn{background:#fff;box-shadow:none;border-radius:22px}
+.row{border-bottom-color:#dad8cf}.row:active,.row-main:active{background:#f4f3ee}.row-hl{background:#fff}
+.btn{border-radius:14px;font-weight:500}
+.btn-primary,.btn-accent{background:#2d2b22;color:#fff}
+.btn-secondary{background:#fff;color:#27251e;box-shadow:inset 0 0 0 1px #dad8cf}
+.btn-compact{border-radius:12px}
+.chip{background:transparent;color:#27251e;box-shadow:inset 0 0 0 1px #c9c7be;border-radius:12px}.chip.on{background:#fff;color:#27251e;box-shadow:none}
+.segs{background:#fff;border-radius:14px}.seg{border-radius:11px}.seg.on{background:#2d2b22;color:#fff;box-shadow:none}
+.tag{border-radius:9px}
+.tag-pos{background:var(--positive-100);color:#27251e}
+.tag-warn{background:var(--accent-100);color:#27251e}
+.tag-acc{background:#2d2b22;color:#fff}
+.tag-acc-o{background:#fff;color:#27251e;box-shadow:inset 0 0 0 1px #c9c7be}
+.tag-mono{background:#fff;color:#67655c}
+.banner{background:#fff;border-radius:18px}
+.banner-warning{background:var(--accent-50);color:#4a3a06}.banner-warning strong{color:#27251e}
+.banner-positive{background:var(--positive-50);color:var(--positive-text)}
+.bar{background:#efeee8;height:10px;border-radius:999px}.bar span{background:#2d2b22;border-radius:999px}
+.search,.kv,.note,textarea,.field input,.trio div{background:#fff;border-radius:14px}
+.kv.line{background:none;border-radius:0}
+.kv select{background:#f4f3ee;border-radius:10px}
+.field input:focus{box-shadow:inset 0 0 0 2px #2d2b22}
+.tabbar{background:#fff;border-top:0}.tabbar a.on{color:#27251e}
+.tabbar a.on svg{background:var(--accent-100);border-radius:10px;padding:3px;box-sizing:content-box;margin:-3px}
+.footer{background:var(--background);border-top:0}
+.sheet{background:var(--background);border-radius:28px 28px 0 0}
+.toast{background:#2d2b22;border-radius:16px}
+.logo-tile{background:#fff;color:#27251e;border-radius:12px}
+.avatar{background:#2d2b22;color:var(--accent-100)}
+.switch.on{background:#2d2b22}
+.rule-card{box-shadow:inset 0 0 0 1.5px var(--accent-100)}
+.rule{background:#fff;box-shadow:none;border-radius:18px}
+.splash{background:#2d2b22}
+.splash-name{font-weight:500;letter-spacing:-.04em}.splash-tag{color:#c9c7be}
+.btn-white{background:var(--accent-100);color:#27251e;border-radius:14px}
+.dot.on::after{background:#27251e}
+.sdot.ok{background:#2d2b22}
+.under{color:var(--amount-under)}
+
 </style>
 </head>
 <body>
@@ -241,7 +304,7 @@ a.row-main{text-decoration:none}
   var TAG = { matched: ["Matched", "pos", "check"], needs_review: ["Needs review", "warn", "dot"], investigating: ["Investigating", "acc", "dot"], explained: ["Explained", "mono", "check"], confirmed: ["Confirmed", "pos", "check"], likely: ["Likely", "acc-o", "dot"], hypothesis: ["Hypothesis", "warn", "alert"], timing: ["Timing", "mono", "clock"], delayed: ["Overdue", "warn", "alert"] };
   function tag(k) { var t = TAG[k]; return '<span class="tag tag-' + t[1] + '">' + ic(t[2], 12) + t[0] + "</span>"; }
   function mark(size, fg, acc, cls) {
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64" role="img" aria-label="Reconcile"><rect x="8" y="19" width="48" height="10" rx="5" fill="' + fg + '"/><rect x="8" y="35" width="31" height="10" rx="5" fill="' + fg + '"/><rect class="' + (cls || "") + '" x="42" y="35" width="14" height="10" rx="5" fill="' + acc + '"/></svg>';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64" role="img" aria-label="Reconcile"><path d="M6 8A22 22 0 0 1 28 30H18A12 12 0 0 0 6 18Z" fill="' + fg + '"/><path d="M6 34A22 22 0 0 1 28 56H18A12 12 0 0 0 6 44Z" fill="' + fg + '"/><path class="' + (cls || "") + '" d="M58 8A24 24 0 0 0 58 56V46A14 14 0 0 1 58 18Z" fill="' + acc + '"/></svg>';
   }
   function banner(kind, title, body) {
     var icon = kind === "warning" ? "alert" : kind === "positive" ? "check" : kind === "timing" ? "clock" : "lock";
@@ -325,19 +388,19 @@ a.row-main{text-decoration:none}
       ["Close it with evidence.", "Assign, add notes and mark explained. Reconcile reads your data and never changes an amount.", illus(2)]
     ], s = slides[S.slide];
     var dots = slides.map(function (_, i) { return '<button type="button" class="dot' + (i === S.slide ? " on" : "") + '" data-act="slide" data-k="' + i + '" aria-label="Slide ' + (i + 1) + '"' + (i === S.slide ? ' aria-current="true"' : "") + "></button>"; }).join("");
-    return '<div class="scroll intro"><div class="between center-y topnav">' + mark(28, "#000", "#5b3fd9") + '<button type="button" class="link tap plain" data-act="skipIntro">Skip</button></div>' +
+    return '<div class="scroll intro"><div class="between center-y topnav">' + mark(28, "#27251e", "#27251e") + '<button type="button" class="link tap plain" data-act="skipIntro">Skip</button></div>' +
       '<div class="illus-wrap" aria-hidden="true">' + s[2] + '</div><div class="stack-12 center-text"><h1 class="h1">' + s[0] + '</h1><p class="body2">' + s[1] + '</p></div><div class="dots">' + dots + "</div></div>" +
       '<div class="footer">' + (S.slide < 2 ? '<button type="button" class="btn btn-primary btn-full" data-act="slide" data-k="' + (S.slide + 1) + '">Next</button>' : '<button type="button" class="btn btn-primary btn-full" data-act="skipIntro">Set up my workspace</button>') + "</div>";
   }
   function illus(i) {
-    if (i === 0) return '<svg viewBox="0 0 280 180" width="280" height="180"><rect x="20" y="40" width="240" height="44" rx="12" fill="#f3f3f3"/><text x="40" y="67" font-size="14" fill="#5e5e5e">Expected</text><text x="240" y="67" font-size="15" font-weight="600" text-anchor="end" fill="#000">$1,192.87</text><rect x="20" y="96" width="240" height="44" rx="12" fill="#f3f3f3"/><text x="40" y="123" font-size="14" fill="#5e5e5e">Paid</text><text x="240" y="123" font-size="15" font-weight="600" text-anchor="end" fill="#000">$1,141.25</text><circle cx="140" cy="90" r="16" fill="#5b3fd9"/><path d="m133 90 5 5 9-10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    if (i === 1) return '<svg viewBox="0 0 280 180" width="280" height="180"><text x="20" y="34" font-size="13" fill="#5e5e5e">−$51.62 difference</text><rect x="20" y="48" width="160" height="28" rx="8" fill="#e8e8e8"/><text x="32" y="67" font-size="13" fill="#000">Timing · clears Nov 11</text><rect x="186" y="48" width="74" height="28" rx="8" fill="#e1dafd"/><text x="198" y="67" font-size="13" fill="#4a31b5">Refund</text><rect x="20" y="88" width="56" height="28" rx="8" fill="#fdeee5"/><text x="32" y="107" font-size="13" fill="#b4500a">Fee</text><g transform="translate(20 132)"><circle cx="8" cy="8" r="7" stroke="#07a35a" stroke-width="2" fill="none"/><path d="m4.5 8 2.5 2.5 4.5-5" stroke="#07a35a" stroke-width="2" fill="none" stroke-linecap="round"/><text x="22" y="13" font-size="13" fill="#5e5e5e">Causes add up to the difference</text></g></svg>';
-    return '<svg viewBox="0 0 280 180" width="280" height="180"><rect x="40" y="24" width="200" height="132" rx="16" fill="#f3f3f3"/><rect x="60" y="48" width="110" height="10" rx="5" fill="#000"/><rect x="60" y="68" width="150" height="8" rx="4" fill="#cbcbcb"/><rect x="60" y="84" width="130" height="8" rx="4" fill="#cbcbcb"/><rect x="60" y="112" width="96" height="28" rx="14" fill="#e6f6ee"/><text x="74" y="131" font-size="13" fill="#05764a">✓ Explained</text><circle cx="214" cy="128" r="18" fill="#5b3fd9"/><path d="M208 128v-4a6 6 0 0 1 12 0v4" stroke="#fff" stroke-width="2" fill="none"/><rect x="205" y="127" width="18" height="11" rx="2" fill="#fff"/></svg>';
+    if (i === 0) return '<svg viewBox="0 0 280 180" width="280" height="180"><rect x="20" y="40" width="240" height="44" rx="12" fill="#ffffff"/><text x="40" y="67" font-size="14" fill="#67655c">Expected</text><text x="240" y="67" font-size="15" font-weight="600" text-anchor="end" fill="#27251e">$1,192.87</text><rect x="20" y="96" width="240" height="44" rx="12" fill="#ffffff"/><text x="40" y="123" font-size="14" fill="#67655c">Paid</text><text x="240" y="123" font-size="15" font-weight="600" text-anchor="end" fill="#27251e">$1,141.25</text><circle cx="140" cy="90" r="16" fill="#2d2b22"/><path d="m133 90 5 5 9-10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    if (i === 1) return '<svg viewBox="0 0 280 180" width="280" height="180"><text x="20" y="34" font-size="13" fill="#67655c">−$51.62 difference</text><rect x="20" y="48" width="160" height="28" rx="8" fill="#f4f3ee"/><text x="32" y="67" font-size="13" fill="#27251e">Timing · clears Nov 11</text><rect x="186" y="48" width="74" height="28" rx="8" fill="#f3f07a"/><text x="198" y="67" font-size="13" fill="#27251e">Refund</text><rect x="20" y="88" width="56" height="28" rx="8" fill="#f8f6c9"/><text x="32" y="107" font-size="13" fill="#6e5304">Fee</text><g transform="translate(20 132)"><circle cx="8" cy="8" r="7" stroke="#5d8a1c" stroke-width="2" fill="none"/><path d="m4.5 8 2.5 2.5 4.5-5" stroke="#5d8a1c" stroke-width="2" fill="none" stroke-linecap="round"/><text x="22" y="13" font-size="13" fill="#67655c">Causes add up to the difference</text></g></svg>';
+    return '<svg viewBox="0 0 280 180" width="280" height="180"><rect x="40" y="24" width="200" height="132" rx="16" fill="#ffffff"/><rect x="60" y="48" width="110" height="10" rx="5" fill="#27251e"/><rect x="60" y="68" width="150" height="8" rx="4" fill="#d6d4cb"/><rect x="60" y="84" width="130" height="8" rx="4" fill="#d6d4cb"/><rect x="60" y="112" width="96" height="28" rx="14" fill="#e9f5cf"/><text x="74" y="131" font-size="13" fill="#3f5f10">✓ Explained</text><circle cx="214" cy="128" r="18" fill="#2d2b22"/><path d="M208 128v-4a6 6 0 0 1 12 0v4" stroke="#fff" stroke-width="2" fill="none"/><rect x="205" y="127" width="18" height="11" rx="2" fill="#fff"/></svg>';
   }
   function obSignin() {
     var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email) && S.pw.length >= 8;
     return '<div class="scroll">' + obTop(0, S.onboarded ? "Welcome back" : "Create your workspace", S.onboarded ? "Sign in to Fernhill Market." : "Use your work email. We’ll set up Fernhill Market for you.") +
-      '<button type="button" class="btn btn-secondary btn-full" data-act="google">' + '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#000" stroke-width="2"/><path d="M12 12h6" stroke="#000" stroke-width="2"/></svg>Continue with Google</button>' +
+      '<button type="button" class="btn btn-secondary btn-full" data-act="google">' + '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#27251e" stroke-width="2"/><path d="M12 12h6" stroke="#27251e" stroke-width="2"/></svg>Continue with Google</button>' +
       '<div class="or"><span>or</span></div>' +
       '<label class="field"><span>Work email</span><input id="email" type="email" autocomplete="email" data-input="email" value="' + esc(S.email) + '"></label>' +
       '<label class="field"><span>Password</span><input id="pw" type="password" autocomplete="' + (S.onboarded ? "current" : "new") + '-password" data-input="pw" value="' + esc(S.pw) + '" placeholder="At least 8 characters"></label>' +
@@ -422,7 +485,7 @@ a.row-main{text-decoration:none}
 
   // ---------- screens ----------
   function splash() {
-    return '<div class="splash"><div class="splash-mid">' + mark(112, "#fff", "#9c86f7", "slide") + '<div class="fade"><div class="splash-name">Reconcile</div><div class="splash-tag">Every dollar accounted for.</div></div></div>' +
+    return '<div class="splash"><div class="splash-mid">' + mark(112, "#f3f07a", "#ffffff", "slide") + '<div class="fade"><div class="splash-name">Reconcile</div><div class="splash-tag">Every dollar accounted for.</div></div></div>' +
       '<div class="fade splash-foot"><button type="button" class="btn-white" data-act="start">' + (S.onboarded ? "Sign in" : "Get started") + '</button>' + (S.onboarded ? "" : '<button type="button" class="btn-ghost-w" data-act="haveAcct">I already have an account</button>') + '<p>Fernhill Market · synthetic demo data</p></div></div>';
   }
   function cents(c) { return money(c).replace("−", ""); }
@@ -433,7 +496,7 @@ a.row-main{text-decoration:none}
     var openAmt = 202515 - (S.explained ? 5162 : 0) - (S.atExplained ? 417 : 0), timing = 51628 - (S.explained ? 4872 : 0);
     var last = S.atExplained ? "PO-30241 explained with a note." : S.explained ? "PO-30227 marked as explained." : "";
     var ruleCard = S.explained && !S.rule && !S.ruleNo ? '<div class="panel rule-card"><span class="flex4 cap accent">' + ic("check", 14) + ' Suggested rule</span><b>Cross-border card fees keep coming up</b><p class="cap">You’ve seen this 1.5% fee on 3 payouts this week, $10.44 in total. Explain it automatically from now on?</p><div class="flex8"><button type="button" class="btn btn-accent btn-compact" data-act="ruleOpen">Review rule</button><button type="button" class="btn btn-tertiary btn-compact" data-act="ruleNo">Not now</button></div></div>' : "";
-    return '<div class="scroll"><header class="hdr">' + mark(32, "#000", "#5b3fd9") + '<button type="button" class="avatar-btn" data-act="acct" aria-label="Account: Maya Chen"><span class="avatar">MC</span></button></header>' +
+    return '<div class="scroll"><header class="hdr">' + mark(32, "#27251e", "#27251e") + '<button type="button" class="avatar-btn" data-act="acct" aria-label="Account: Maya Chen"><span class="avatar">MC</span></button></header>' +
       (last ? banner("positive", last, "Reconciliation moved to " + pct + ". No amounts were edited.") : "") +
       (S.rule ? banner("info", "Rule on: cross-border card fees.", "It runs on new payouts from Nov 11. Past payouts stay as they are.") : "") +
       '<div><p class="cap">Tuesday, Nov 10 · Fernhill Market</p><h1 class="h1">Good morning, Maya</h1></div>' +

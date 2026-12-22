@@ -112,7 +112,7 @@ export function VersionA() {
               <StepVisual kind={s.visual} active={active === i} />
               {/* phone inline on small screens */}
               <div className="mx-auto mt-2 w-[220px] lg:hidden">
-                <div className="overflow-hidden rounded-[2rem] border-[6px] border-neutral-900 bg-white">
+                <div className="overflow-hidden rounded-[2rem] border-[6px] border-[#27251e] bg-white">
                   <Image src={s.shot} alt={s.title} width={780} height={1688} className="h-auto w-full" sizes="220px" />
                 </div>
               </div>
@@ -121,7 +121,7 @@ export function VersionA() {
         </div>
         <div className="hidden lg:block">
           <div className="sticky top-[12vh]">
-            <div className="relative overflow-hidden rounded-[2.4rem] border-[8px] border-neutral-900 bg-white shadow-[0_30px_80px_rgba(60,40,160,0.25)]" style={{ aspectRatio: "390 / 844" }}>
+            <div className="relative overflow-hidden rounded-[2.4rem] border-[8px] border-[#27251e] bg-white shadow-[0_30px_80px_rgba(39,37,30,0.22)]" style={{ aspectRatio: "390 / 844" }}>
               {STEPS.map((s, i) => (
                 <Image key={s.shot + i} src={s.shot} alt={s.title} fill className={cn("object-cover object-top transition-all duration-700", active === i ? "scale-100 opacity-100" : "scale-[1.03] opacity-0")} sizes="320px" />
               ))}

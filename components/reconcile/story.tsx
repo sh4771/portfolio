@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils"
 
 /* Reconcile's own palette, taken from its design system tokens */
 export const C = {
-  accent: "#5b3fd9",
-  accent50: "#f2effe",
-  accent100: "#e1dafd",
-  under: "#b4540b",
-  over: "#5b3fd9",
-  timing: "#a3a3a3",
-  positive: "#07a35a",
-  warn: "#ed6f0e",
+  accent: "#2d2b22",
+  accent50: "#f8f6c9",
+  accent100: "#f3f07a",
+  under: "#8a5a12",
+  over: "#2d2b22",
+  timing: "#c9c7be",
+  positive: "#5d8a1c",
+  warn: "#c99309",
 }
 
 export function useInView<T extends HTMLElement>(threshold = 0.3) {
@@ -179,9 +179,9 @@ export function chainOf(id: string) {
 
 const COLS: { title: string; nodes: Node[]; tint: string }[] = [
   { title: "Research", nodes: R, tint: "#f5f5f5" },
-  { title: "Hypothesis", nodes: HY, tint: "#fef3ec" },
+  { title: "Hypothesis", nodes: HY, tint: "#faf3cc" },
   { title: "Decision", nodes: DE, tint: C.accent50 },
-  { title: "Screen", nodes: SC, tint: "#ebf8f2" },
+  { title: "Screen", nodes: SC, tint: "#e9f5cf" },
 ]
 
 export function TraceMap() {
@@ -365,9 +365,9 @@ export function Bridge() {
  * ---------------------------------------------------------------- */
 
 const LEVELS = [
-  { name: "Confirmed", color: C.positive, bg: "#ebf8f2", can: "Closes on its own", example: "Fee matched to record adj_MC2M, to the cent" },
+  { name: "Confirmed", color: C.positive, bg: "#e9f5cf", can: "Closes on its own", example: "Fee matched to record adj_MC2M, to the cent" },
   { name: "Likely", color: C.accent, bg: C.accent50, can: "A person confirms it", example: "CAD rate gap. The processor doesn't publish its rate" },
-  { name: "Hypothesis", color: C.warn, bg: "#fef3ec", can: "Needs a written note", example: "A guess with no evidence. Closing logs it as a guess" },
+  { name: "Hypothesis", color: C.warn, bg: "#faf3cc", can: "Needs a written note", example: "A guess with no evidence. Closing logs it as a guess" },
 ]
 
 export function EvidenceLadder() {
