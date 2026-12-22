@@ -486,7 +486,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
     title: "Greener Walking Routes",
     subtitle:
       "A walking-navigation prototype that recommends routes with higher green exposure",
-    category: "Palantir Design Challenge",
+    category: "Columbia GSAPP, Computational Modeling",
     year: "2026",
     role: "Spatial Analysis, Grasshopper Scripting, Prototyping",
     duration: "July 2026 (in progress)",
