@@ -110,7 +110,7 @@ const projects: CaseStudy[] = [
     context: "Palantir Design Challenge",
     category: "Spatial Design",
     softSkills: [],
-    image: "/images/greener-routes/screen-route-choice.png",
+    image: "/images/greener-routes/v2/compare.webp",
     video: "/videos/greener-routes-cover.mp4",
   },
   {

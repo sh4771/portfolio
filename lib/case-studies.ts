@@ -491,7 +491,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
     role: "Spatial Analysis, Grasshopper Scripting, Prototyping",
     duration: "July 2026 (in progress)",
     tools: ["Rhino", "Grasshopper", "Claude Design", "NYC Parks Open Data"],
-    image: "/images/greener-routes/screen-route-choice.png",
+    image: "/images/greener-routes/v2/compare.webp",
     credit: {
       text: "Course project for Computational Modeling, advised by Luc Wilson and",
       name: "Meli Harvey",
@@ -559,7 +559,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       { image: "/images/greener-routes/screen-search.png", caption: "Search and recent destinations" },
       { image: "/images/greener-routes/screen-destination.png", caption: "Setting a destination" },
       { image: "/images/greener-routes/screen-preferences.png", caption: "Route preferences" },
-      { image: "/images/greener-routes/screen-route-choice.png", caption: "Choosing a route" },
+      { image: "/images/greener-routes/v2/compare.webp", caption: "Choosing a route" },
       { image: "/images/greener-routes/screen-compare.png", caption: "Comparing routes" },
       { image: "/images/greener-routes/screen-directions.png", caption: "Turn-by-turn directions" },
       { image: "/images/greener-routes/rhino-perspective.png", caption: "Rhino: route geometry against park boundaries" },
