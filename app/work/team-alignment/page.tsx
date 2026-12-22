@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { Outfit } from "next/font/google"
 import { CaseHero } from "@/components/case-hero"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -132,13 +131,11 @@ const SCREENS: { title: string; story: string; width: number; screen: React.Reac
   },
 ]
 
-const tmFont = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-tm" })
-
 export default function Page() {
   return (
     <>
       <Navigation />
-      <main className={`case-type pt-32 pb-24 ${tmFont.variable}`}>
+      <main className="case-type pt-32 pb-24">
         <div className="site-col space-y-24">
           <Link href="/#work" className="!mb-14 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
