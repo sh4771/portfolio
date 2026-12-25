@@ -1,13 +1,16 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { cleanWish, HOLIDAY_END, NEW_YEAR, WISH_MAX, type Wish } from "@/lib/wishes"
 
 const SAMPLES = ["Travel more", "Call mom every week", "Ship something I'm proud of", "Learn ceramics", "Be braver", "Read 24 books"]
 const LOCAL_KEY = "vh-wishes-2027"
-const COLORS = ["#8b7cf6", "#f2a65a", "#e889b5", "#6fb0e6", "#b9a6ff"]
+const COLORS = ["#8b7cf6", "#b9a6ff", "#d8c8f6", "#f1b9d6", "#f6cf9a"]
+
+/** Paper lantern: lilac paper lit warm from inside, dark cap, violet tassel. */
+const LANTERN = `<svg width="40" height="54" viewBox="0 0 34 46" style="display:block;margin:0 auto 4px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,196,130,.6)) drop-shadow(0 6px 14px rgba(139,124,246,.25))"><defs><radialGradient id="lp" cx=".5" cy=".6" r=".62"><stop offset="0" stop-color="#fff8e6"/><stop offset=".3" stop-color="#ffdfaa"/><stop offset=".68" stop-color="#ecbcd8"/><stop offset="1" stop-color="#a996ea"/></radialGradient><linearGradient id="lc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a4d70"/><stop offset="1" stop-color="#2e2640"/></linearGradient></defs><rect x="11" y="3" width="12" height="4" rx="2" fill="url(#lc)"/><path d="M7 10Q17 4 27 10Q32 21.5 27 33Q17 39 7 33Q2 21.5 7 10Z" fill="url(#lp)"/><g fill="none" stroke="#6b5a8e" stroke-opacity=".22" stroke-width=".8"><path d="M12 8.2Q8.5 21.5 12 35.2"/><path d="M17 7.4V36"/><path d="M22 8.2Q25.5 21.5 22 35.2"/><path d="M5 16Q17 19 29 16" stroke-opacity=".14"/><path d="M5 27Q17 30 29 27" stroke-opacity=".14"/></g><ellipse cx="11" cy="16" rx="2.2" ry="5" fill="#fff" opacity=".35" transform="rotate(12 11 16)"/><ellipse cx="17" cy="24" rx="4.5" ry="5.5" fill="#fff6dd" opacity=".75"/><rect x="12" y="35" width="10" height="3" rx="1.5" fill="url(#lc)"/><path d="M17 38v5" stroke="#8b7cf6" stroke-width="1.2" stroke-linecap="round"/><circle cx="17" cy="44" r="1.4" fill="#8b7cf6"/></svg>`
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string }
 
@@ -54,7 +57,7 @@ function useWishSky(on: boolean) {
       if (lanterns.length > 4) return
       const el = document.createElement("div")
       el.className = "pointer-events-none absolute w-[220px] text-center"
-      el.innerHTML = `<i style="display:block;width:22px;height:28px;margin:0 auto 5px;border-radius:10px 10px 7px 7px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb44d 60%,#e8763a);box-shadow:0 0 18px 5px rgba(255,170,80,.45)"></i><span style="font-size:12.5px;font-weight:${mine ? 600 : 500};color:${mine ? "#1f1b26" : "#3b3546"};white-space:nowrap;text-shadow:0 0 6px #f8f6fa,0 0 12px #f8f6fa,0 0 2px #fff"></span>`
+      el.innerHTML = `${LANTERN}<span style="font-size:12.5px;font-weight:${mine ? 600 : 500};color:${mine ? "#1f1b26" : "#3b3546"};white-space:nowrap;text-shadow:0 0 6px #f8f6fa,0 0 12px #f8f6fa,0 0 2px #fff"></span>`
       el.querySelector("span")!.textContent = t
       root.appendChild(el)
       lanterns.push({ el, x: mine ? Math.min(W - 110, Math.max(110, W * 0.3)) : Math.min(W - 110, Math.max(110, W * (0.15 + Math.random() * 0.7))), y: H - 10, t: 0, sway: Math.random() * 6, top: 26 + Math.random() * 30 })
@@ -127,36 +130,14 @@ function useWishSky(on: boolean) {
   return { sky, cv, send, shared, total, setTotal }
 }
 
-/** Puffy iridescent star, like a glossy inflated sticker. */
-function Sparkle({ className, size, tilt = 0 }: { className: string; size: number; tilt?: number }) {
-  const id = useId().replace(/:/g, "")
-  const P = "12.00,4.40 14.53,9.12 19.80,10.07 16.09,13.93 16.82,19.23 12.00,16.90 7.18,19.23 7.91,13.93 4.20,10.07 9.47,9.12"
+/** Soft violet blob, the same glossy morphing blob used across the site. */
+function Blob({ className, size, delay = 0 }: { className: string; size: number; delay?: number }) {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} className={className} style={{ transform: `rotate(${tilt}deg)`, overflow: "visible" }}>
-      <defs>
-        <linearGradient id={`${id}i`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f2b6e4" />
-          <stop offset=".35" stopColor="#b9a3ff" />
-          <stop offset=".6" stopColor="#93cff0" />
-          <stop offset=".8" stopColor="#d6f5e4" />
-          <stop offset="1" stopColor="#f3b8de" />
-        </linearGradient>
-        <radialGradient id={`${id}h`} cx=".38" cy=".3" r=".55">
-          <stop offset="0" stopColor="#fff" stopOpacity=".75" />
-          <stop offset=".4" stopColor="#fff" stopOpacity=".12" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <filter id={`${id}s`} x="-40%" y="-40%" width="180%" height="180%">
-          <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" floodColor="#9a7fd0" floodOpacity=".28" />
-        </filter>
-      </defs>
-      <g filter={`url(#${id}s)`}>
-        <polygon points={P} fill={`url(#${id}i)`} stroke={`url(#${id}i)`} strokeWidth="4.2" strokeLinejoin="round" />
-        <polygon points={P} fill={`url(#${id}h)`} stroke={`url(#${id}h)`} strokeWidth="4.2" strokeLinejoin="round" />
-        <polygon points={P} fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".7" strokeLinejoin="round" transform="translate(12 12.6) scale(1.16) translate(-12 -12.6)" />
-        <ellipse cx="9.2" cy="7.6" rx="1.6" ry=".8" fill="#fff" opacity=".9" transform="rotate(-35 9.2 7.6)" />
-      </g>
-    </svg>
+    <span
+      aria-hidden
+      className={`holiday-blob ${className}`}
+      style={{ width: size, height: size, animationDelay: `${delay}s, ${delay / 2}s` }}
+    />
   )
 }
 
@@ -236,10 +217,10 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
                 ))}
               </div>
             )}
-            <Sparkle size={52} tilt={-14} className="absolute -top-4 -left-6 sm:-left-16" />
-            <Sparkle size={30} tilt={12} className="absolute -top-4 -right-1 sm:-right-6" />
-            <Sparkle size={64} tilt={8} className="absolute top-[38%] -right-8 sm:-right-20" />
-            <Sparkle size={24} tilt={-20} className="absolute bottom-0 -left-1 hidden sm:-left-6 sm:block" />
+            <Blob size={46} delay={0} className="absolute -top-3 -left-5 sm:-left-14" />
+            <Blob size={22} delay={-3} className="absolute -top-5 right-0 sm:-right-4" />
+            <Blob size={58} delay={-6} className="absolute top-[40%] -right-7 sm:-right-20" />
+            <Blob size={18} delay={-1.5} className="absolute bottom-1 -left-1 hidden sm:-left-6 sm:block" />
           </div>
 
           {/* wish bar; lanterns rise from here */}

@@ -505,3 +505,9 @@ html.embed main {
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.3333;
 }
+
+/* Holiday footer blobs: glossy muted-violet, slowly morphing and floating. */
+.holiday-blob{display:block;pointer-events:none;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,#efe8fc 18%,#c9bbf3 52%,#9a88e4 88%,#8b7cf6 100%);box-shadow:inset -4px -6px 10px rgba(108,88,190,.28),inset 3px 4px 8px rgba(255,255,255,.7),0 8px 18px rgba(139,124,246,.22);animation:hb-morph 9s ease-in-out infinite,hb-float 6s ease-in-out infinite}
+@keyframes hb-morph{0%,100%{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}33%{border-radius:44% 56% 40% 60%/58% 44% 56% 42%}66%{border-radius:52% 48% 62% 38%/42% 52% 48% 58%}}
+@keyframes hb-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.holiday-blob{animation:none}}
