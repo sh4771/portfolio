@@ -7,7 +7,7 @@ export function Footer({ wide = false }: { wide?: boolean }) {
   const year = new Date().getFullYear()
 
   return (
-    <footer data-site-footer className="relative overflow-hidden border-t border-border/60 bg-background text-foreground">
+    <footer data-site-footer className="border-t border-border/60 bg-background text-foreground">
       <div className={wide ? "site-wide pt-16 pb-28" : "mx-auto w-full max-w-[1200px] px-6 pt-16 pb-28"}>
         <WishSky>
         <div className="grid items-center gap-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10">
