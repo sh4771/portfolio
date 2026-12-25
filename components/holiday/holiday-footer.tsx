@@ -212,9 +212,18 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
   }
 
   return (
-    <footer data-site-footer className="relative overflow-hidden bg-[#100f19] bg-[radial-gradient(120%_70%_at_50%_115%,#2a2340_0%,#17141f_55%,#100f19_100%)] text-white">
-      <Starfield />
-      <div className={`${wrap} relative pt-20 pb-28`}>
+    <footer data-site-footer className="holiday-night relative overflow-hidden text-white">
+      <div aria-hidden className="holiday-glow pointer-events-none absolute inset-0">
+        <span className="hg1" />
+        <span className="hg2" />
+        <span className="hg3" />
+        <span className="hg4" />
+      </div>
+      <div aria-hidden className="holiday-grain pointer-events-none absolute inset-0" />
+      <div className="holiday-stars pointer-events-none absolute inset-0">
+        <Starfield />
+      </div>
+      <div className={`${wrap} relative pt-[clamp(170px,19vw,230px)] pb-28`}>
         <div className="relative flex flex-col items-center">
           {/* big faded number */}
           <div className="relative select-none" aria-label={showYear ? "2027" : `${parts[0]} days ${parts[1]} hours ${parts[2]} minutes until 2027`}>
