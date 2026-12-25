@@ -1,0 +1,32 @@
+/* Tokens lifted from the final Pass It On prototype, so the case study shows the real system. */
+@font-face { font-family: "PIO Urbanist"; src: url("/fonts/pio-urbanist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "PIO Newsreader"; src: url("/fonts/pio-newsreader.woff2") format("woff2"); font-style: italic; font-weight: 200 800; font-display: swap; }
+
+.sys {
+  --surface: #f3f2ea; --card: #ffffff; --tile: #e8e7d7; --ink: #0b0f0c; --muted: #5a5848;
+  --forest: #071509; --accent: #becb50; --highlight: #fcf9a1; --alert: #aa4962; --mint: #e9f2ea; --mint-tile: #d7e4da;
+  font-family: "PIO Urbanist", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.mem { font-family: "PIO Newsreader", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.primary { background: var(--accent); color: var(--ink); }
+.dark { background: var(--forest); color: #fff; }
+.quiet { background: var(--card); color: var(--ink); }
+.chip { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--card); font-weight: 600; font-size: 13px; }
+.chipOn { background: var(--accent); }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--tile); font-size: 13px; font-weight: 600; }
+.seg span { padding: 8px 14px; border-radius: 999px; }
+.seg .on { background: var(--forest); color: #fff; }
+.toggle { width: 46px; height: 28px; border-radius: 999px; background: var(--forest); position: relative; display: inline-block; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.toggleOff { background: #5a5848; }
+.toggleOff::after { right: auto; left: 3px; background: #e8e7d7; }
+.ticket { display: grid; grid-template-columns: 40px 1fr; border-radius: 22px; overflow: hidden; background: var(--card); }
+.rail { background: var(--forest); color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: flex-end; padding: 12px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; }
+
+/* wireframes */
+.wf { background: #fafafa; border: 1px solid #e4e4e7; }
+.wfBox { background: #e4e4e7; border-radius: 6px; }
+.wfLine { background: #d4d4d8; border-radius: 999px; height: 6px; }

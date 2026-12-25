@@ -10,7 +10,9 @@ import CircularPricingModel from "@/components/infographics/circular-pricing-mod
 import ClothingLifecycle from "@/components/infographics/clothing-lifecycle"
 import PassitOnLivePrototypeSection from "@/components/passiton/live-prototype-nfc-section"
 import ProblemDownstreamImpact from "@/components/passiton/problem-downstream-impact"
-import HifiEvolution from "@/components/passiton/hifi-evolution"
+import PassitOnDecisions from "@/components/passiton/decisions"
+import PassitOnEvolution from "@/components/passiton/evolution"
+import PassitOnDesignSystem from "@/components/passiton/design-system"
 import { CaseHero } from "@/components/case-hero"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -173,29 +175,24 @@ export default function Page() {
           </p>
         </section>
 
+        <div id="decisions" className="scroll-mt-32">
+          <PassitOnDecisions />
+        </div>
+
+        <div id="process" className="scroll-mt-32">
+          <PassitOnEvolution />
+        </div>
+
+        <div id="design-system" className="scroll-mt-32">
+          <PassitOnDesignSystem />
+        </div>
+
         <div id="prototype" className="scroll-mt-32">
           <PassitOnLivePrototypeSection />
         </div>
 
-        {/* Solutions */}
-        <section id="solutions" className="space-y-16 md:space-y-20 scroll-mt-32">
-          {/* Section Header */}
-          <div className="space-y-2">
-            <p className="cs-eyebrow">Final designs</p>
-            <h2 className="cs-h2">
-              Solutions
-            </h2>
-            <p className="text-sm text-foreground/60 max-w-2xl text-pretty">
-              High-fidelity designs for extending garment lifecycles through transparency and engagement
-            </p>
-          </div>
-
-          <HifiEvolution />
-
-          <section>
-            <CircularPricingModel />
-          </section>
-
+        <section id="solutions" className="scroll-mt-32">
+          <CircularPricingModel />
         </section>
 
         {/* Reflection: learnings, time, next step */}

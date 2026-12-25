@@ -19,7 +19,8 @@ const LIVE_URL = "https://passit-on-lac.vercel.app"
 // narrower than this causes its own responsive layout to overlap, so we
 // render it at native width and scale the whole thing down visually instead.
 const NATIVE_WIDTH = 390
-const NATIVE_HEIGHT = 780
+const NATIVE_HEIGHT = 844
+const PROTO_URL = "/prototypes/passiton.html"
 
 const storyboardSteps = [
   {
@@ -70,9 +71,8 @@ export default function PassitOnLivePrototypeSection() {
           What scanning the tag opens
         </h2>
         <p className="max-w-2xl text-sm leading-relaxed text-foreground/60">
-          I shipped a working web build on Vercel and linked it from the physical NFC tags. The
-          storyboard below is how I explain the handoff from label to screen; the phone frame is
-          the actual hosted experience.
+          I shipped a web build on Vercel and linked it from physical NFC tags. Below: the handoff
+          from label to screen, then the final clickable prototype.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <a
@@ -131,17 +131,13 @@ export default function PassitOnLivePrototypeSection() {
             </Fragment>
           ))}
         </div>
-        <p className="mt-6 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          To use real storyboard art later, add frames under{" "}
-          <code className="rounded bg-muted px-1 py-0.5 text-[10px]">public/images/</code> and
-          replace a step with <code className="rounded bg-muted px-1 py-0.5 text-[10px]">Image</code>.
-        </p>
+
       </div>
 
       {/* Live embed */}
       <div className="space-y-4">
         <p className="cs-eyebrow">
-          Hosted experience (live)
+          Final prototype · try it
         </p>
         <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:justify-center lg:gap-12">
           <div className="w-full max-w-[300px] shrink-0">
@@ -151,7 +147,7 @@ export default function PassitOnLivePrototypeSection() {
             >
               <div
                 ref={frameRef}
-                className="relative aspect-[9/18] w-full overflow-hidden rounded-[1.35rem] bg-muted"
+                className="relative aspect-[390/844] w-full overflow-hidden rounded-[1.35rem] bg-[#f3f2ea]"
               >
                 <div
                   style={{
@@ -162,8 +158,8 @@ export default function PassitOnLivePrototypeSection() {
                   }}
                 >
                   <iframe
-                    src={LIVE_URL}
-                    title="PASSIT ON live prototype at passit-on-lac.vercel.app"
+                    src={PROTO_URL}
+                    title="PASSIT ON final clickable prototype"
                     className="border-0"
                     style={{ width: NATIVE_WIDTH, height: NATIVE_HEIGHT }}
                     loading="lazy"
@@ -173,33 +169,34 @@ export default function PassitOnLivePrototypeSection() {
               </div>
             </div>
             <p className="mt-3 text-center text-xs text-muted-foreground">
-              Same URL the NFC tag resolves to.{" "}
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground/70 underline underline-offset-2 hover:text-foreground"
-              >
-                Open full tab
+              <a href={PROTO_URL} target="_blank" rel="noopener noreferrer" className="text-foreground/70 underline underline-offset-2 hover:text-foreground">
+                Open full screen
               </a>
-              {" "}if the preview is blank (some browsers block embeds).
             </p>
           </div>
-          <div className="max-w-md space-y-3 rounded-2xl border border-border/60 bg-muted/20 p-5 text-sm text-foreground/65">
-            <p>
-              Repo:{" "}
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground/90 underline-offset-2 hover:underline"
-              >
-                github.com/sh4771/PassitOn
+          <div className="max-w-md space-y-4 rounded-2xl border border-border/60 bg-muted/20 p-5 text-sm text-foreground/65">
+            <p className="m-0 font-medium text-foreground/90">Paths to try</p>
+            <ol className="m-0 list-none space-y-2.5 p-0">
+              {[
+                ["Find", "Browse first, open a garment, read its chain, send a request."],
+                ["Scan", "Tap Scan, hold the ring, land on the passport."],
+                ["Pass on", "Closet, pick a piece, set price and condition, publish. An offer arrives."],
+                ["Hand over", "Bag, open the exchange, confirm receipt. The chain gains a chapter."],
+              ].map(([k, v], i) => (
+                <li key={k} className="grid grid-cols-[20px_1fr] gap-2">
+                  <span className="font-mono text-[11px] text-foreground/40">0{i + 1}</span>
+                  <span>
+                    <b className="font-medium text-foreground/85">{k}.</b> {v}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="m-0 border-t border-border/60 pt-3 text-xs">
+              The course build on real NFC tags lives at{" "}
+              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                passit-on-lac.vercel.app
               </a>
-            </p>
-            <p>
-              This Next.js app is what loads after a scan. I use it to demo the idea with a real URL
-              on real tags, not only static mocks.
+              .
             </p>
           </div>
         </div>
