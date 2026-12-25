@@ -87,11 +87,11 @@ export function WishBar({ fallback }: { fallback: React.ReactNode }) {
     const release = (t: string, mine = false) => {
       if (lanterns.length > 4) return
       const el = document.createElement("div")
-      el.className = "pointer-events-none absolute w-[160px] text-center text-[11px] text-[#3b3546]"
-      el.innerHTML = `<i style="display:block;width:22px;height:28px;margin:0 auto 4px;border-radius:10px 10px 7px 7px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb44d 60%,#e8763a);box-shadow:0 0 18px 5px rgba(255,170,80,.45)"></i><span style="background:rgba(255,255,255,.9);border:1px solid ${mine ? "#8b7cf6" : "#e0d9e8"};padding:2px 8px;border-radius:999px;white-space:nowrap"></span>`
+      el.className = "pointer-events-none absolute w-[220px] text-center"
+      el.innerHTML = `<i style="display:block;width:22px;height:28px;margin:0 auto 5px;border-radius:10px 10px 7px 7px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb44d 60%,#e8763a);box-shadow:0 0 18px 5px rgba(255,170,80,.45)"></i><span style="font-size:12.5px;font-weight:${mine ? 600 : 500};color:${mine ? "#1f1b26" : "#3b3546"};white-space:nowrap;text-shadow:0 0 6px #f8f6fa,0 0 12px #f8f6fa,0 0 2px #fff"></span>`
       el.querySelector("span")!.textContent = t
       root.appendChild(el)
-      lanterns.push({ el, x: mine ? Math.min(W - 90, Math.max(90, W * 0.3)) : W * (0.15 + Math.random() * 0.7), y: H - 10, t: 0, sway: Math.random() * 6, top: 26 + Math.random() * 30 })
+      lanterns.push({ el, x: mine ? Math.min(W - 110, Math.max(110, W * 0.3)) : Math.min(W - 110, Math.max(110, W * (0.15 + Math.random() * 0.7))), y: H - 10, t: 0, sway: Math.random() * 6, top: 26 + Math.random() * 30 })
     }
     send.current = release
 
@@ -105,7 +105,7 @@ export function WishBar({ fallback }: { fallback: React.ReactNode }) {
         l.t++
         l.y -= reduce ? 0 : 0.55
         const x = l.x + Math.sin(l.t / 36 + l.sway) * 10
-        l.el.style.transform = `translate(${(x - 80).toFixed(1)}px, ${(l.y - 34).toFixed(1)}px)`
+        l.el.style.transform = `translate(${(x - 110).toFixed(1)}px, ${(l.y - 34).toFixed(1)}px)`
         l.el.style.opacity = String(Math.min(1, l.t / 20))
         if (l.y < l.top || (reduce && l.t > 200)) {
           if (!reduce) boom(x, l.y - 18)
