@@ -5,7 +5,7 @@ import { cleanWish, HOLIDAY_END, NEW_YEAR, WISH_MAX, type Wish } from "@/lib/wis
 
 const SAMPLES = ["Travel more", "Call mom every week", "Ship something I'm proud of", "Learn ceramics", "Be braver", "Read 24 books"]
 const LOCAL_KEY = "vh-wishes-2027"
-const COLORS = ["#cfc8ff", "#ffd36e", "#ffb4d2", "#a9ecff", "#ffffff"]
+const COLORS = ["#8b7cf6", "#f2a65a", "#e889b5", "#6fb0e6", "#b9a6ff"]
 
 type Lantern = { el: HTMLDivElement; x: number; y: number; t: number; sway: number; top: number }
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string }
@@ -26,7 +26,7 @@ function left(now: number) {
  * then bursts into a firework. Wishes are shared across devices once the Blob store is
  * connected. At midnight New York time every lantern bursts. Hides itself after Jan 2.
  */
-export function WishSky() {
+export function WishSky({ children }: { children: React.ReactNode }) {
   const [visible, setVisible] = useState(false)
   const [count, setCount] = useState(() => left(Date.now()))
   const [shared, setShared] = useState(false)
@@ -76,7 +76,7 @@ export function WishSky() {
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(root)
-    const stars = Array.from({ length: 110 }, () => [Math.random(), Math.random() * 0.8, Math.random() * 1.3 + 0.3, Math.random() * 6])
+    const stars = Array.from({ length: 70 }, () => [Math.random(), Math.random() * 0.8, Math.random() * 1.3 + 0.3, Math.random() * 6])
     const lanterns: Lantern[] = []
     const sparks: Spark[] = []
     let inView = false
@@ -93,13 +93,13 @@ export function WishSky() {
       }
     }
     const release = (t: string, mine = false) => {
-      if (lanterns.length > 14) return
+      if (lanterns.length > 8) return
       const el = document.createElement("div")
-      el.className = "pointer-events-none absolute z-[1] w-[120px] text-center text-[11px] text-white"
-      el.innerHTML = `<i style="display:block;width:26px;height:33px;margin:0 auto 5px;border-radius:12px 12px 8px 8px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb44d 60%,#e8763a);box-shadow:0 0 24px 7px rgba(255,190,90,.5)"></i><span style="background:rgba(0,0,0,.28);padding:3px 8px;border-radius:999px;white-space:nowrap;${mine ? "outline:1px solid rgba(255,255,255,.6)" : ""}"></span>`
+      el.className = "pointer-events-none absolute z-[1] w-[140px] text-center text-[11px] text-[#3b3546]"
+      el.innerHTML = `<i style="display:block;width:26px;height:33px;margin:0 auto 5px;border-radius:12px 12px 8px 8px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb44d 60%,#e8763a);box-shadow:0 0 22px 6px rgba(255,170,80,.45)"></i><span style="background:rgba(255,255,255,.85);border:1px solid ${mine ? "#8b7cf6" : "#e0d9e8"};padding:3px 9px;border-radius:999px;white-space:nowrap"></span>`
       el.querySelector("span")!.textContent = t
       root.appendChild(el)
-      lanterns.push({ el, x: W * (0.08 + Math.random() * 0.84), y: H - 20, t: 0, sway: Math.random() * 6, top: 24 + Math.random() * 70 })
+      lanterns.push({ el, x: W * (0.06 + Math.random() * 0.88), y: H + 10, t: 0, sway: Math.random() * 6, top: 30 + Math.random() * H * 0.25 })
     }
     const burstAll = () => {
       lanterns.splice(0).forEach((l) => {
@@ -116,10 +116,10 @@ export function WishSky() {
       if (!inView) return
       g.clearRect(0, 0, W, H)
       for (const [sx, sy, r, p] of stars) {
-        g.globalAlpha = reduce ? 0.7 : 0.35 + 0.65 * Math.abs(Math.sin(t / 900 + p))
-        g.fillStyle = "#fff"
+        g.globalAlpha = (reduce ? 0.5 : 0.15 + 0.5 * Math.abs(Math.sin(t / 900 + p)))
+        g.fillStyle = "#b5a8e6"
         g.beginPath()
-        g.arc(sx * W, sy * H, r, 0, 7)
+        g.arc(sx * W, sy * H, r * 0.8, 0, 7)
         g.fill()
       }
       g.globalAlpha = 1
@@ -146,7 +146,7 @@ export function WishSky() {
         p.life--
         g.globalAlpha = Math.max(0, p.life / 100)
         g.fillStyle = p.c
-        g.fillRect(p.x, p.y, 2, 2)
+        g.fillRect(p.x, p.y, 2.4, 2.4)
       }
       g.globalAlpha = 1
       for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1)
@@ -191,8 +191,6 @@ export function WishSky() {
     }
   }, [visible])
 
-  if (!visible) return null
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const t = cleanWish(text || "A good year")
@@ -220,46 +218,48 @@ export function WishSky() {
   }
 
   return (
-    <div
-      ref={box}
-      className="relative mb-16 h-[420px] overflow-hidden rounded-[28px] bg-[linear-gradient(#141126,#2a2350_55%,#5a4a96)] text-white sm:h-[380px]"
-      aria-label="Make a wish for 2027"
-    >
-      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
-      <div className="relative z-[2] flex h-full flex-col justify-between gap-6 p-6 sm:p-9">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <div>
-            <p className="m-0 text-[13px] tracking-[0.12em] text-white/60 uppercase">{count.done ? "Happy New Year" : "Before you go"}</p>
-            <p className="m-0 mt-2 text-[clamp(1.6rem,3vw,2.3rem)] leading-tight font-semibold tracking-tight">
-              {count.done ? "Happy 2027 ✦" : "Make a wish for 2027"}
+    <div ref={box} className="relative">
+      {visible && (
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-x-[-50vw] top-[-40px] bottom-[-112px] bg-[linear-gradient(180deg,rgba(248,246,250,0)_0%,#f1ecfa_45%,#f6eaf2_100%)]" />
+          <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+        </>
+      )}
+      <div className="relative z-[2] grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="min-w-0">{children}</div>
+        {visible && (
+          <div className="min-w-0 rounded-3xl border border-border/60 bg-background/70 p-5 backdrop-blur-sm sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+              <div>
+                <p className="m-0 text-[13px] tracking-[0.1em] text-foreground/50 uppercase">{count.done ? "Happy New Year" : "Before you go"}</p>
+                <p className="m-0 mt-1 text-xl font-semibold tracking-tight">{count.done ? "Happy 2027 ✦" : "Make a wish for 2027"}</p>
+              </div>
+              {!count.done && (
+                <div className="sm:text-right">
+                  <p className="m-0 text-lg leading-tight font-semibold tabular-nums">{count.text}</p>
+                  <p className="m-0 text-xs text-foreground/50">until 2027 · NYC</p>
+                </div>
+              )}
+            </div>
+            <p className="m-0 mt-2 text-sm text-foreground/60">
+              {count.done ? "Every wish turns into a firework now." : "It floats up with everyone else's, then bursts into a firework."}
             </p>
-            <p className="m-0 mt-2 max-w-[38ch] text-[15px] text-[#cfc8ff]">
-              {count.done ? "Every wish turns into a firework now." : "Your wish floats up with everyone else's, then bursts into a firework."}
+            <form onSubmit={submit} className="mt-4 flex gap-2">
+              <input
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                maxLength={WISH_MAX}
+                placeholder="My wish for 2027 is…"
+                aria-label="Your wish for 2027"
+                className="min-w-0 flex-1 rounded-full border border-border/70 bg-background px-4 py-2.5 text-[15px] outline-none placeholder:text-foreground/40 focus:border-foreground/40"
+              />
+              <button className="rounded-full bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-85">Release</button>
+            </form>
+            <p className="m-0 mt-2 min-h-5 text-[13px] text-foreground/50" aria-live="polite">
+              {msg || (shared && total ? `${total.toLocaleString()} wishes released so far` : "")}
             </p>
           </div>
-          {!count.done && (
-            <div className="sm:text-right">
-              <p className="m-0 text-[clamp(1.8rem,4vw,3rem)] leading-none font-semibold tracking-tight tabular-nums">{count.text}</p>
-              <p className="m-0 mt-2 text-[13px] text-white/60">until 2027 in New York</p>
-            </div>
-          )}
-        </div>
-        <div>
-          <form onSubmit={submit} className="flex max-w-[460px] gap-2">
-            <input
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              maxLength={WISH_MAX}
-              placeholder="My wish for 2027 is…"
-              aria-label="Your wish for 2027"
-              className="min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/55 outline-none focus:border-white/60"
-            />
-            <button className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#1f1b26] transition-opacity hover:opacity-90">Release</button>
-          </form>
-          <p className="m-0 mt-3 min-h-5 text-[13px] text-white/60" aria-live="polite">
-            {msg || (shared && total ? `${total.toLocaleString()} wishes released so far` : "")}
-          </p>
-        </div>
+        )}
       </div>
     </div>
   )
