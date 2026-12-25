@@ -512,4 +512,6 @@ html.embed main {
 @keyframes hb-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .holiday-star{display:block;pointer-events:none;animation:hb-float 6s ease-in-out infinite,hb-tilt 9s ease-in-out infinite}
 @keyframes hb-tilt{0%,100%{rotate:-8deg}50%{rotate:8deg}}
-@media (prefers-reduced-motion:reduce){.holiday-blob,.holiday-star{animation:none}}
+.holiday-twinkle{animation:hb-twinkle 4s ease-in-out infinite}
+@keyframes hb-twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.holiday-blob,.holiday-star,.holiday-twinkle{animation:none}}

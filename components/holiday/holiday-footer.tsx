@@ -1,16 +1,16 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { cleanWish, HOLIDAY_END, NEW_YEAR, WISH_MAX, type Wish } from "@/lib/wishes"
 
 const SAMPLES = ["Travel more", "Call mom every week", "Ship something I'm proud of", "Learn ceramics", "Be braver", "Read 24 books"]
 const LOCAL_KEY = "vh-wishes-2027"
-const COLORS = ["#8b7cf6", "#b9a6ff", "#d8c8f6", "#f1b9d6", "#f6cf9a"]
+const COLORS = ["#fff4dc", "#ffd9a0", "#f6c08a", "#d9ceff"]
 
 /** Sky lantern: warm paper tapering to an open base, with a small flame inside. */
-const LANTERN = `<svg width="38" height="50" viewBox="0 0 30 40" style="display:block;margin:0 auto 4px;overflow:visible;filter:drop-shadow(0 0 9px rgba(255,170,80,.7)) drop-shadow(0 0 22px rgba(255,190,120,.35))"><defs><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".55" stop-color="#ffbe6e"/><stop offset="1" stop-color="#f08d4c"/></linearGradient><radialGradient id="sg" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe3a6" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient></defs><path d="M5 5Q15 0 25 5L22.5 31Q15 33.5 7.5 31Z" fill="url(#sl)"/><path d="M5 5Q15 0 25 5L22.5 31Q15 33.5 7.5 31Z" fill="url(#sg)"/><g fill="none" stroke="#c9682f" stroke-opacity=".28" stroke-width=".7"><path d="M11 3.2L11.6 32.4"/><path d="M15 2.4V33"/><path d="M19 3.2L18.4 32.4"/></g><path d="M5 5Q15 0 25 5" fill="none" stroke="#fff4d6" stroke-width=".9" stroke-opacity=".8"/><ellipse cx="15" cy="31.6" rx="7.6" ry="1.5" fill="#a5532a"/><ellipse cx="15" cy="31.3" rx="6.4" ry="1" fill="#ffd98a"/><path d="M15 26.5Q17.2 29.4 15 31.2Q12.8 29.4 15 26.5Z" fill="#fff3c0"/><ellipse cx="9" cy="12" rx="1.3" ry="5" fill="#fff" opacity=".35" transform="rotate(-6 9 12)"/></svg>`
+const LANTERN = `<svg width="30" height="40" viewBox="0 0 30 40" style="display:block;margin:0 auto 4px;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,176,92,.75)) drop-shadow(0 0 20px rgba(255,170,90,.35))"><defs><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".55" stop-color="#ffbe6e"/><stop offset="1" stop-color="#f08d4c"/></linearGradient><radialGradient id="sg" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe3a6" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient></defs><path d="M5 5Q15 0 25 5L22.5 31Q15 33.5 7.5 31Z" fill="url(#sl)"/><path d="M5 5Q15 0 25 5L22.5 31Q15 33.5 7.5 31Z" fill="url(#sg)"/><g fill="none" stroke="#c9682f" stroke-opacity=".28" stroke-width=".7"><path d="M11 3.2L11.6 32.4"/><path d="M15 2.4V33"/><path d="M19 3.2L18.4 32.4"/></g><path d="M5 5Q15 0 25 5" fill="none" stroke="#fff4d6" stroke-width=".9" stroke-opacity=".8"/><ellipse cx="15" cy="31.6" rx="7.6" ry="1.5" fill="#a5532a"/><ellipse cx="15" cy="31.3" rx="6.4" ry="1" fill="#ffd98a"/><path d="M15 26.5Q17.2 29.4 15 31.2Q12.8 29.4 15 26.5Z" fill="#fff3c0"/><ellipse cx="9" cy="12" rx="1.3" ry="5" fill="#fff" opacity=".35" transform="rotate(-6 9 12)"/></svg>`
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string }
 
@@ -57,7 +57,7 @@ function useWishSky(on: boolean) {
       if (lanterns.length > 4) return
       const el = document.createElement("div")
       el.className = "pointer-events-none absolute w-[220px] text-center"
-      el.innerHTML = `${LANTERN}<span style="font-size:12.5px;font-weight:${mine ? 600 : 500};color:${mine ? "#1f1b26" : "#3b3546"};white-space:nowrap;text-shadow:0 0 6px #f8f6fa,0 0 12px #f8f6fa,0 0 2px #fff"></span>`
+      el.innerHTML = `${LANTERN}<span style="font-size:12.5px;font-weight:${mine ? 600 : 500};color:${mine ? "#fff" : "rgba(255,255,255,.72)"};white-space:nowrap;letter-spacing:.01em"></span>`
       el.querySelector("span")!.textContent = t
       root.appendChild(el)
       const pick = () => Math.min(W - 110, Math.max(110, W * (0.15 + Math.random() * 0.7)))
@@ -94,7 +94,9 @@ function useWishSky(on: boolean) {
         p.life--
         g.globalAlpha = Math.max(0, p.life / 85)
         g.fillStyle = p.c
-        g.fillRect(p.x, p.y, 2.2, 2.2)
+        g.beginPath()
+        g.arc(p.x, p.y, 1.1, 0, Math.PI * 2)
+        g.fill()
       }
       g.globalAlpha = 1
       for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1)
@@ -133,31 +135,24 @@ function useWishSky(on: boolean) {
   return { sky, cv, send, shared, total, setTotal }
 }
 
-/** Glossy lavender puffy star that floats gently. */
-function Blob({ className, size, delay = 0 }: { className: string; size: number; delay?: number }) {
-  const id = useId().replace(/:/g, "")
-  const P = "12.00,4.40 14.59,9.04 19.80,10.07 16.18,13.96 16.82,19.23 12.00,17.00 7.18,19.23 7.82,13.96 4.20,10.07 9.41,9.04"
+/** Quiet starfield: fixed positions from a seeded random, a few stars twinkle. */
+const STARS = (() => {
+  let seed = 7
+  const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  return Array.from({ length: 110 }, (_, i) => ({ x: r() * 100, y: r() * 100, s: r() < 0.12 ? 2 : r() < 0.5 ? 1.4 : 1, o: 0.25 + r() * 0.6, tw: i % 8 === 0, d: r() * 6 }))
+})()
+
+function Starfield() {
   return (
-    <span aria-hidden className={`holiday-star ${className}`} style={{ width: size, height: size, animationDelay: `${delay}s` }}>
-      <svg viewBox="0 0 24 24" width={size} height={size} style={{ overflow: "visible" }}>
-        <defs>
-          <radialGradient id={`${id}b`} cx=".36" cy=".3" r=".8">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset=".2" stopColor="#efe8fc" />
-            <stop offset=".55" stopColor="#c9bbf3" />
-            <stop offset=".9" stopColor="#9a88e4" />
-            <stop offset="1" stopColor="#8b7cf6" />
-          </radialGradient>
-          <filter id={`${id}s`} x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow dx="0" dy="2" stdDeviation="1.6" floodColor="#8b7cf6" floodOpacity=".25" />
-          </filter>
-        </defs>
-        <g filter={`url(#${id}s)`}>
-          <polygon points={P} fill={`url(#${id}b)`} stroke={`url(#${id}b)`} strokeWidth="4.4" strokeLinejoin="round" />
-          <ellipse cx="9.4" cy="8.4" rx="1.8" ry="1" fill="#fff" opacity=".9" transform="rotate(-30 9.4 8.4)" />
-        </g>
-      </svg>
-    </span>
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {STARS.map((st, i) => (
+        <span
+          key={i}
+          className={st.tw ? "holiday-twinkle absolute rounded-full bg-white" : "absolute rounded-full bg-white"}
+          style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.s, height: st.s, opacity: st.o, animationDelay: `${-st.d}s` }}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -217,30 +212,27 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
   }
 
   return (
-    <footer data-site-footer className="border-t border-border/60 bg-background text-foreground">
-      <div className={`${wrap} pt-14 pb-28`}>
+    <footer data-site-footer className="relative overflow-hidden bg-[#100f19] bg-[radial-gradient(120%_70%_at_50%_115%,#2a2340_0%,#17141f_55%,#100f19_100%)] text-white">
+      <Starfield />
+      <div className={`${wrap} relative pt-20 pb-28`}>
         <div className="relative flex flex-col items-center">
           {/* big faded number */}
           <div className="relative select-none" aria-label={showYear ? "2027" : `${parts[0]} days ${parts[1]} hours ${parts[2]} minutes until 2027`}>
             {showYear ? (
-              <p className="m-0 text-[clamp(5.5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.05em] text-[#e5e0ed]">2027</p>
+              <p className="m-0 text-[clamp(5.5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.05em] text-white/[0.1]">2027</p>
             ) : (
-              <div className="flex items-start gap-[clamp(0.35rem,1.6vw,1.25rem)] text-[#e5e0ed]">
+              <div className="flex items-start gap-[clamp(0.35rem,1.6vw,1.25rem)] text-white/[0.1]">
                 {parts.map((n, i) => (
                   <div key={units[i]} className="flex items-start gap-[clamp(0.35rem,1.6vw,1.25rem)]">
                     <div className="text-center">
                       <p className="m-0 text-[clamp(2.75rem,8vw,6rem)] leading-[0.9] font-light tracking-[-0.04em] tabular-nums">{pad(n)}</p>
-                      <p className="m-0 mt-1 text-[10px] tracking-[0.2em] text-foreground/40 uppercase">{units[i]}</p>
+                      <p className="m-0 mt-1 text-[10px] tracking-[0.2em] text-white/35 uppercase">{units[i]}</p>
                     </div>
                     {i < 3 && <p className="m-0 text-[clamp(2.4rem,7vw,5.25rem)] leading-[0.9] font-light">:</p>}
                   </div>
                 ))}
               </div>
             )}
-            <Blob size={46} delay={0} className="absolute -top-3 -left-5 sm:-left-14" />
-            <Blob size={22} delay={-3} className="absolute -top-5 right-0 sm:-right-4" />
-            <Blob size={58} delay={-6} className="absolute top-[40%] -right-7 sm:-right-20" />
-            <Blob size={18} delay={-1.5} className="absolute bottom-1 -left-1 hidden sm:-left-6 sm:block" />
           </div>
 
           {/* wish bar; lanterns rise from here */}
@@ -248,7 +240,7 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
             <div ref={sky} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-[220px] sm:inset-x-[-120px]">
               <canvas ref={cv} className="absolute inset-0 h-full w-full" />
             </div>
-            <form onSubmit={submit} className="flex items-center gap-2 rounded-full border border-border bg-white/80 py-1.5 pr-1.5 pl-5 transition-colors focus-within:border-foreground/30">
+            <form onSubmit={submit} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pr-1.5 pl-5 backdrop-blur-sm transition-colors focus-within:border-white/35">
               <input
                 value={text}
                 onChange={(e) => {
@@ -258,26 +250,26 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
                 maxLength={WISH_MAX}
                 placeholder={done ? "One wish for the new year…" : "One wish before midnight…"}
                 aria-label="Make a wish for 2027"
-                className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-foreground/45"
+                className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none text-white placeholder:text-white/45"
               />
-              <button aria-label="Send your wish up as a lantern" className="grid h-9 w-9 flex-none place-items-center rounded-full text-foreground/70 transition-colors hover:bg-card hover:text-foreground">
+              <button aria-label="Send your wish up as a lantern" className="grid h-9 w-9 flex-none place-items-center rounded-full bg-white text-[#100f19] transition-opacity hover:opacity-85">
                 <ArrowUp className="h-[18px] w-[18px]" />
               </button>
             </form>
-            <p className="m-0 mt-2 min-h-5 text-center text-xs text-foreground/45" aria-live="polite">
+            <p className="m-0 mt-2 min-h-5 text-center text-xs text-white/45" aria-live="polite">
               {hint || (shared && total ? `${total.toLocaleString()} lanterns sent up` : "")}
             </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-5 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <span className="block h-14 w-14 flex-none overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#f6efff,#e2d3f3_70%)]">
               <Image src="/images/mini-violet/head.webp" alt="Mini Violet" width={56} height={56} className="h-full w-full object-cover" />
             </span>
             <div>
               <p className="m-0 text-base font-medium">Making complicated things feel simple.</p>
-              <p className="m-0 mt-0.5 text-sm text-foreground/55">Especially with good people ♡</p>
+              <p className="m-0 mt-0.5 text-sm text-white/55">Especially with good people ♡</p>
             </div>
           </div>
           <div className="flex items-center gap-5 text-sm font-medium">
@@ -289,7 +281,7 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fall
             </a>
           </div>
         </div>
-        <p className="m-0 mt-6 text-center text-xs text-foreground/45">violethyun@nyu.edu · © Violet Hyun 2026</p>
+        <p className="m-0 mt-6 text-center text-xs text-white/40">violethyun@nyu.edu · © Violet Hyun 2026</p>
       </div>
     </footer>
   )
