@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import Image from "next/image"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { cleanWish, HOLIDAY_END, NEW_YEAR, WISH_MAX, type Wish } from "@/lib/wishes"
@@ -127,10 +127,35 @@ function useWishSky(on: boolean) {
   return { sky, cv, send, shared, total, setTotal }
 }
 
-function Sparkle({ className, size }: { className: string; size: number }) {
+/** Puffy iridescent star, like a glossy inflated sticker. */
+function Sparkle({ className, size, tilt = 0 }: { className: string; size: number; tilt?: number }) {
+  const id = useId().replace(/:/g, "")
+  const P = "12.00,4.40 14.53,9.12 19.80,10.07 16.09,13.93 16.82,19.23 12.00,16.90 7.18,19.23 7.91,13.93 4.20,10.07 9.47,9.12"
   return (
-    <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} className={className}>
-      <path d="M12 0C12.6 6.6 17.4 11.4 24 12 17.4 12.6 12.6 17.4 12 24 11.4 17.4 6.6 12.6 0 12 6.6 11.4 11.4 6.6 12 0Z" fill="currentColor" />
+    <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} className={className} style={{ transform: `rotate(${tilt}deg)`, overflow: "visible" }}>
+      <defs>
+        <linearGradient id={`${id}i`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f2b6e4" />
+          <stop offset=".35" stopColor="#b9a3ff" />
+          <stop offset=".6" stopColor="#93cff0" />
+          <stop offset=".8" stopColor="#d6f5e4" />
+          <stop offset="1" stopColor="#f3b8de" />
+        </linearGradient>
+        <radialGradient id={`${id}h`} cx=".38" cy=".3" r=".55">
+          <stop offset="0" stopColor="#fff" stopOpacity=".75" />
+          <stop offset=".4" stopColor="#fff" stopOpacity=".12" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <filter id={`${id}s`} x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" floodColor="#9a7fd0" floodOpacity=".28" />
+        </filter>
+      </defs>
+      <g filter={`url(#${id}s)`}>
+        <polygon points={P} fill={`url(#${id}i)`} stroke={`url(#${id}i)`} strokeWidth="4.2" strokeLinejoin="round" />
+        <polygon points={P} fill={`url(#${id}h)`} stroke={`url(#${id}h)`} strokeWidth="4.2" strokeLinejoin="round" />
+        <polygon points={P} fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".7" strokeLinejoin="round" transform="translate(12 12.6) scale(1.16) translate(-12 -12.6)" />
+        <ellipse cx="9.2" cy="7.6" rx="1.6" ry=".8" fill="#fff" opacity=".9" transform="rotate(-35 9.2 7.6)" />
+      </g>
     </svg>
   )
 }
@@ -140,7 +165,7 @@ function Sparkle({ className, size }: { className: string; size: number }) {
  * as lanterns through the big number and pop into small fireworks. Below a hairline sits the
  * usual sign-off. After Jan 2 it renders the normal footer (`fallback`).
  */
-export function HolidayFooter({ fallback, wrap, mode: initial = "countdown" }: { fallback: React.ReactNode; wrap: string; mode?: "countdown" | "year" }) {
+export function HolidayFooter({ fallback, wrap, mode: initial = "year" }: { fallback: React.ReactNode; wrap: string; mode?: "countdown" | "year" }) {
   const [on, setOn] = useState(false)
   const [mode, setMode] = useState(initial)
   const [text, setText] = useState("")
@@ -150,7 +175,7 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "countdown" }: {
 
   useEffect(() => {
     setOn(Date.now() < HOLIDAY_END)
-    if (new URLSearchParams(location.search).get("footer") === "year") setMode("year")
+    if (new URLSearchParams(location.search).get("footer") === "countdown") setMode("countdown")
   }, [])
   useEffect(() => {
     if (!on) return
@@ -211,9 +236,10 @@ export function HolidayFooter({ fallback, wrap, mode: initial = "countdown" }: {
                 ))}
               </div>
             )}
-            <Sparkle size={22} className="absolute -top-1 -left-3 sm:-left-8 text-[#c4a46a]" />
-            <Sparkle size={14} className="absolute -top-2 -right-2 sm:-right-6 text-[#c4a46a]/80" />
-            <Sparkle size={26} className="absolute top-1/2 -right-4 sm:-right-12 text-[#c4a46a]" />
+            <Sparkle size={52} tilt={-14} className="absolute -top-4 -left-6 sm:-left-16" />
+            <Sparkle size={30} tilt={12} className="absolute -top-4 -right-1 sm:-right-6" />
+            <Sparkle size={64} tilt={8} className="absolute top-[38%] -right-8 sm:-right-20" />
+            <Sparkle size={24} tilt={-20} className="absolute bottom-0 -left-1 hidden sm:-left-6 sm:block" />
           </div>
 
           {/* wish bar; lanterns rise from here */}
