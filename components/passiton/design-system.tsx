@@ -40,7 +40,7 @@ export default function PassitOnDesignSystem() {
     <section className="space-y-10">
       <div className="max-w-3xl space-y-3">
         <p className="cs-eyebrow">Design system</p>
-        <h2 className="cs-h2">Tokens built around the garment’s record</h2>
+        <h2 className="cs-h2">Design system built on the ReLeaf record</h2>
         <p className="cs-body text-foreground/60">
           I started from the ReLeaf record, the part testers cared about, and gave it its own color, type and shape. Everything else stays quiet.
         </p>

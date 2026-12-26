@@ -68,7 +68,7 @@ export default function PassitOnLivePrototypeSection() {
       <div className="space-y-4">
         <p className="cs-eyebrow">Live prototype · NFC</p>
         <h2 className="cs-h2">
-          What scanning the tag opens
+          From NFC tag to garment passport
         </h2>
         <p className="max-w-2xl text-sm leading-relaxed text-foreground/60">
           I shipped a web build on Vercel and linked it from physical NFC tags. Below: the handoff
