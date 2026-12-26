@@ -13,6 +13,7 @@ import ProblemDownstreamImpact from "@/components/passiton/problem-downstream-im
 import PassitOnDecisions from "@/components/passiton/decisions"
 import PassitOnEvolution from "@/components/passiton/evolution"
 import PassitOnDesignSystem from "@/components/passiton/design-system"
+import PassitOnAnnotatedScreens from "@/components/passiton/annotated-screens"
 import { CaseHero } from "@/components/case-hero"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -185,6 +186,10 @@ export default function Page() {
 
         <div id="design-system" className="scroll-mt-32">
           <PassitOnDesignSystem />
+        </div>
+
+        <div id="key-screens" className="scroll-mt-32">
+          <PassitOnAnnotatedScreens />
         </div>
 
         <div id="prototype" className="scroll-mt-32">
