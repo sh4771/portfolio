@@ -163,8 +163,8 @@ export default function PassitOnAnnotatedScreens() {
   return (
     <section className="space-y-12">
       <div className="max-w-3xl space-y-3">
-        <p className="cs-eyebrow">Key screens</p>
-        <h2 className="cs-h2">5 major screens, annotated</h2>
+        <p className="cs-eyebrow">Design decisions</p>
+        <h2 className="cs-h2">Design decisions, screen by screen</h2>
       </div>
       <div className="space-y-20 rounded-[32px] bg-[#f3f2ea] px-5 py-12 md:py-16">
         {SCREENS.map((s) => (
