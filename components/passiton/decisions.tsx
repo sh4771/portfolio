@@ -77,7 +77,7 @@ export default function PassitOnDecisions() {
     <section className="space-y-10">
       <div className="max-w-3xl space-y-3">
         <p className="cs-eyebrow">Hypotheses</p>
-        <h2 className="cs-h2">6 bets, each tied to a signal</h2>
+        <h2 className="cs-h2">6 bets each tied to a signal</h2>
         <p className="cs-body text-foreground/60">Four come from the 50-person survey and the v1 test. Two are principles I held the design to.</p>
       </div>
 
